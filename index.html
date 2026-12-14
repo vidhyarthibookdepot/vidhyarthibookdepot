@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="hi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>विद्यार्थी बुक डिपो (Vidhyarthi Book Depot) | सुरियावां, भदोही — Est. 1985</title>
+    <meta name="description" content="Vidhyarthi Book Depot सुरियावां (भदोही) का 1985 से भरोसेमंद बुक स्टोर। NCERT, UP Board, CBSE किताबें, नवोदय/CHS/सैनिक स्कूल व प्रतियोगी परीक्षा पुस्तकें, स्वनिर्मित प्रीमियम नोटबुक्स तथा CSC व प्रिंटिंग सेवाएं।" />
+    <link rel="icon" id="site-favicon" type="image/png" href="./icon-192.png" />
+
+    <!-- Google Fonts: Noto Sans Devanagari + Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        electricViolet: '#6D28D9',
+                        deepViolet: '#4C1D95',
+                        saffron: '#FF7A18',
+                        marigold: '#FFD54F',
+                        skyBright: '#0EA5E9',
+                        emeraldFresh: '#10B981',
+                        coralPink: '#F43F5E',
+                        sunnyCream: '#FFFDF5'
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans Devanagari"', '"Plus Jakarta Sans"', 'sans-serif'],
+                        latin: ['"Plus Jakarta Sans"', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'colorful': '0 12px 32px -8px rgba(109, 40, 217, 0.14), 0 4px 12px -4px rgba(255, 122, 24, 0.10)',
+                        'colorful-hover': '0 22px 42px -10px rgba(109, 40, 217, 0.22)'
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        .hero-vibrant-mesh {
+            background-color: #FFFDF7;
+            background-image:
+                radial-gradient(at 8% 12%, rgba(255, 213, 79, 0.34) 0px, transparent 48%),
+                radial-gradient(at 92% 14%, rgba(14, 165, 233, 0.24) 0px, transparent 48%),
+                radial-gradient(at 82% 88%, rgba(244, 63, 94, 0.18) 0px, transparent 46%),
+                radial-gradient(at 15% 86%, rgba(109, 40, 217, 0.18) 0px, transparent 48%),
+                radial-gradient(rgba(109, 40, 217, 0.08) 1.2px, transparent 1.2px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+        }
+        .logo-ring-sm {
+            border-radius: 9999px;
+            padding: 3px;
+            background: linear-gradient(135deg, #FF7A18 0%, #FFD54F 35%, #F43F5E 68%, #6D28D9 100%);
+            box-shadow: 0 8px 18px -4px rgba(109, 40, 217, 0.28);
+        }
+        .logo-ring-lg {
+            border-radius: 9999px;
+            padding: 5px;
+            background: linear-gradient(135deg, #FF7A18 0%, #FFD54F 30%, #10B981 55%, #0EA5E9 78%, #6D28D9 100%);
+            box-shadow: 0 18px 36px -8px rgba(109, 40, 217, 0.28), 0 0 0 8px rgba(255, 213, 79, 0.22);
+        }
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .animate-float-slow { animation: gentleFloat 4.2s ease-in-out infinite; }
+        .animate-float-delayed { animation: gentleFloat 5s ease-in-out 1.2s infinite; }
+        @keyframes shimmerSweep {
+            0% { transform: translateX(-130%) skewX(-20deg); }
+            60%, 100% { transform: translateX(230%) skewX(-20deg); }
+        }
+        .btn-shimmer { position: relative; overflow: hidden; }
+        .btn-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 42%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+            animation: shimmerSweep 3.2s infinite ease-in-out;
+            pointer-events: none;
+        }
+    </style>
+
+    <!-- Unified PWA App Manifest & Icons -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#1E1B4B">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Vidhyarthi App">
+    <link rel="icon" type="image/png" href="./icon-192.png">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+    <style id="vbd-unified-app-shell-css">
+      .vbd-app-topbar {
+        background: linear-gradient(90deg, #1E1B4B 0%, #2E2870 50%, #1E1B4B 100%);
+        color: #FFFFFF;
+        border-bottom: 2px solid #FBBF24;
+        font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+        position: relative;
+        z-index: 99997;
+      }
+      .vbd-app-topbar-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 8px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .vbd-app-brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        text-decoration: none;
+        color: #FFFFFF;
+        font-weight: 800;
+        font-size: 13px;
+        letter-spacing: 0.2px;
+        white-space: nowrap;
+      }
+      .vbd-app-brand img {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 1.5px solid #FBBF24;
+        object-fit: cover;
+        background: #FFF8E1;
+      }
+      .vbd-app-navlinks {
+        display: none;
+        align-items: center;
+        gap: 6px;
+      }
+      @media (min-width: 900px) {
+        .vbd-app-navlinks {
+          display: flex;
+        }
+      }
+      .vbd-app-pill {
+        text-decoration: none;
+        color: #E0E7FF;
+        font-size: 12.5px;
+        font-weight: 700;
+        padding: 6px 13px;
+        border-radius: 9999px;
+        border: 1px solid rgba(255,255,255,0.14);
+        background: rgba(255,255,255,0.06);
+        transition: all 0.2s ease;
+        white-space: nowrap;
+      }
+      .vbd-app-pill:hover {
+        background: rgba(255,255,255,0.16);
+        color: #FFFFFF;
+      }
+      .vbd-app-pill.active {
+        background: linear-gradient(135deg, #FBBF24 0%, #EA580C 100%);
+        color: #1E1B4B;
+        font-weight: 800;
+        border-color: #FDE68A;
+        box-shadow: 0 3px 10px rgba(234, 88, 12, 0.35);
+      }
+      .vbd-install-trigger {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: linear-gradient(135deg, #EA580C 0%, #F59E0B 100%);
+        color: #FFFFFF;
+        border: 1.5px solid #FDE68A;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 800;
+        padding: 6px 13px;
+        border-radius: 9999px;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(234, 88, 12, 0.35);
+        white-space: nowrap;
+        transition: transform 0.15s ease;
+      }
+      .vbd-install-trigger:hover {
+        transform: scale(1.03);
+      }
+      .vbd-bottom-tabbar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 99998;
+        background: #1E1B4B;
+        border-top: 2px solid #FBBF24;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        padding: 5px 4px calc(6px + env(safe-area-inset-bottom, 0px)) 4px;
+        box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.28);
+        font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+      }
+      @media (min-width: 900px) {
+        .vbd-bottom-tabbar {
+          display: none;
+        }
+      }
+      .vbd-tab-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        text-decoration: none;
+        color: #CBD5E1;
+        font-size: 10.5px;
+        font-weight: 700;
+        padding: 4px 2px;
+        border-radius: 10px;
+        transition: all 0.15s ease;
+      }
+      .vbd-tab-item .vbd-tab-ico {
+        font-size: 16px;
+        line-height: 1.1;
+      }
+      .vbd-tab-item.active {
+        color: #FBBF24;
+        background: rgba(251, 191, 36, 0.14);
+        font-weight: 800;
+      }
+      @media (max-width: 899px) {
+        body {
+          padding-bottom: 76px !important;
+        }
+      }
+      #vbd-install-help-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 100001;
+        background: rgba(15, 23, 42, 0.72);
+        backdrop-filter: blur(4px);
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+      }
+      #vbd-install-help-modal.open {
+        display: flex;
+      }
+    </style>
+
+</head>
+<body class="bg-sunnyCream text-slate-900 font-sans antialiased overflow-x-hidden selection:bg-amber-200 selection:text-deepViolet">
+
+    <!-- UNIFIED VIDHYARTHI APP TOP BAR -->
+    <div class="vbd-app-topbar" role="navigation" aria-label="App Navigation">
+      <div class="vbd-app-topbar-inner">
+        <a href="./index.html" class="vbd-app-brand">
+          <img src="./icon-512.png" alt="VBD" onerror="this.style.display='none'">
+          <span>Vidhyarthi App</span>
+        </a>
+        <div class="vbd-app-navlinks">
+          <a href="./index.html" class="vbd-app-pill active">🏠 Home</a>
+<a href="./services.html" class="vbd-app-pill ">🛠️ Services</a>
+<a href="./offer.html" class="vbd-app-pill ">🎁 ₹299 Offer</a>
+<a href="./feedback.html" class="vbd-app-pill ">⭐ Reviews</a>
+<a href="./idcard.html" class="vbd-app-pill ">🪪 ID Card</a>
+        </div>
+        <button type="button" id="vbdUnifiedInstallBtn" class="vbd-install-trigger">
+          <span>📲 Install App</span>
+        </button>
+      </div>
+    </div>
+
+    
+
+    <!-- 1. Top Live Store Status Bar -->
+    <div class="bg-gradient-to-r from-deepViolet via-electricViolet to-saffron text-white text-xs sm:text-sm font-bold py-2.5 px-4 shadow-xs">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span class="relative flex h-2.5 w-2.5 shrink-0">
+                    <span id="status-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
+                    <span id="status-dot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-300"></span>
+                </span>
+                <span id="store-status-text">दुकान अभी खुली है • सुबह 06:00 – रात 09:30 (प्रतिदिन)</span>
+            </div>
+            <div class="flex items-center gap-3 sm:gap-4 ml-auto">
+                <a href="https://www.google.com/maps/search/vidhyarthi+book+depot/@25.4613755,82.4268447,21z?entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D"
+                   target="_blank" rel="noopener noreferrer"
+                   class="hover:text-marigold flex items-center gap-1 transition">
+                    <span>📍</span>
+                    <span class="hidden sm:inline">रामबाग, सुरियावां, भदोही (221404)</span>
+                    <span class="sm:hidden">लोकेशन देखें</span>
+                </a>
+                <a href="tel:+918726707145"
+                   class="inline-flex items-center gap-1.5 bg-marigold hover:bg-yellow-300 text-deepViolet px-3 py-1 rounded-full text-xs font-black transition shadow-xs">
+                    <span>📞 087267 07145</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Sticky Glassmorphic Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-amber-200/80 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+            <a href="#top" class="flex items-center gap-3 group min-w-0">
+                <div class="logo-ring-sm w-[54px] h-[54px] sm:w-[60px] sm:h-[60px] shrink-0 transition-transform duration-300 group-hover:scale-105">
+                    <div class="w-full h-full rounded-full overflow-hidden bg-[#FAF4E4]">
+                        <img src="./icon-512.png" alt="विद्यार्थी बुक डिपो आधिकारिक लोगो"
+                             class="official-logo-img w-full h-full object-cover rounded-full scale-[1.03]"
+                             referrerpolicy="no-referrer" />
+                    </div>
+                </div>
+                <div class="truncate">
+                    <span class="block text-base sm:text-xl font-black bg-gradient-to-r from-deepViolet via-electricViolet to-saffron bg-clip-text text-transparent leading-tight truncate">
+                        विद्यार्थी बुक डिपो
+                    </span>
+                    <span class="block font-latin text-[10px] sm:text-xs font-extrabold text-coralPink tracking-wide uppercase truncate">
+                        Vidhyarthi Book Depot &bull; Est. 1985
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links (Direct In-App Pages) -->
+            <nav class="hidden lg:flex items-center gap-5 text-sm font-extrabold text-slate-700">
+                <a href="#catalog" class="hover:text-electricViolet transition-colors">किताबें व श्रेणी</a>
+                <a href="./services.html" class="hover:text-skyBright transition-colors">🛠️ हमारी सेवाएं</a>
+                <a href="./idcard.html" class="hover:text-electricViolet transition-colors">🪪 ID Card Studio</a>
+                <a href="./feedback.html" class="hover:text-amber-600 transition-colors">⭐ Reviews</a>
+                <a href="./offer.html"
+                   class="inline-flex items-center gap-1.5 bg-gradient-to-r from-coralPink via-saffron to-amber-500 hover:brightness-105 text-white font-black px-4 py-2 rounded-full shadow-md transition hover:-translate-y-0.5">
+                    <span>🎁 Student Offer</span>
+                </a>
+            </nav>
+
+            <!-- Action Buttons: Order Bag + WhatsApp -->
+            <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                <button type="button" onclick="openBagModal()"
+                        class="inline-flex items-center gap-1.5 sm:gap-2 bg-violet-50 hover:bg-violet-100 text-deepViolet border-2 border-violet-200 font-extrabold text-xs sm:text-sm px-3 sm:px-4 py-2 rounded-xl transition active:scale-95 cursor-pointer">
+                    <span>🎒 मेरा बैग</span>
+                    <span id="header-bag-count" class="inline-flex items-center justify-center min-w-[22px] h-5 px-1.5 rounded-full bg-gradient-to-r from-electricViolet to-coralPink text-white text-xs font-black">
+                        0
+                    </span>
+                </button>
+                <a href="https://wa.me/918726707145?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%B5%E0%A4%BF%E0%A4%A6%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A5%E0%A5%80%20%E0%A4%AC%E0%A5%81%E0%A4%95%20%E0%A4%A1%E0%A4%BF%E0%A4%AA%E0%A5%8B%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%95%E0%A4%BF%E0%A4%A4%E0%A4%BE%E0%A4%AC%E0%A5%8B%E0%A4%82%2C%20%E0%A4%A8%E0%A5%8B%E0%A4%9F%E0%A4%AC%E0%A5%81%E0%A4%95%E0%A5%8D%E0%A4%B8%20%E0%A4%AF%E0%A4%BE%20CSC%20%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%BE%E0%A4%93%E0%A4%82%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4"
+                   target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-extrabold text-xs sm:text-sm px-3.5 sm:px-4 py-2.5 rounded-xl shadow-sm transition">
+                    <span>💬 WhatsApp</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Mobile Quick Strip -->
+        <div class="lg:hidden border-t border-amber-100 bg-gradient-to-r from-violet-50 via-amber-50 to-sky-50 px-4 py-2 flex items-center justify-between gap-2 text-xs font-extrabold">
+            <a href="#catalog" class="text-electricViolet">📚 सभी श्रेणियां</a>
+            <a href="./idcard.html" class="text-indigo-900">🪪 ID Card</a>
+            <a href="./offer.html"
+               class="inline-flex items-center gap-1 bg-gradient-to-r from-coralPink to-saffron text-white font-black px-3 py-1 rounded-full shadow-xs">
+                <span>🎁 ₹299 Offer &rarr;</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- 3. Vibrant Colourful Student-Friendly Hero Section -->
+    <section id="top" class="relative overflow-hidden hero-vibrant-mesh border-b-2 border-amber-200/70 py-12 sm:py-20 px-4 sm:px-6 lg:px-8">
+        <div class="pointer-events-none hidden xl:flex items-center justify-center w-12 h-12 rounded-2xl bg-amber-100/90 border border-amber-300 shadow-md text-2xl absolute top-10 left-8 animate-float-slow">📚</div>
+        <div class="pointer-events-none hidden xl:flex items-center justify-center w-12 h-12 rounded-2xl bg-sky-100/90 border border-sky-300 shadow-md text-2xl absolute bottom-12 left-12 animate-float-delayed">✏️</div>
+        <div class="pointer-events-none hidden xl:flex items-center justify-center w-12 h-12 rounded-2xl bg-rose-100/90 border border-rose-300 shadow-md text-2xl absolute top-12 right-10 animate-float-delayed">🏆</div>
+        <div class="pointer-events-none hidden xl:flex items-center justify-center w-12 h-12 rounded-2xl bg-emerald-100/90 border border-emerald-300 shadow-md text-2xl absolute bottom-10 right-12 animate-float-slow">🎨</div>
+
+        <div class="relative max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 bg-white/95 border-2 border-amber-300 shadow-sm px-4 py-1.5 rounded-full text-deepViolet text-xs sm:text-sm font-extrabold">
+                    <span class="text-base">✨</span>
+                    <span>1985 से सुरियावां का भरोसेमंद शिक्षा एवं डिजिटल सेवा केंद्र</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] font-black leading-[1.2] tracking-tight text-slate-900">
+                    विद्यार्थियों की सफलता का रंगीन साथी —
+                    <span class="bg-gradient-to-r from-electricViolet via-coralPink to-saffron bg-clip-text text-transparent">
+                        किताबें, स्वनिर्मित नोटबुक्स, स्टेशनरी व CSC सेवाएं
+                    </span>
+                </h1>
+
+                <p class="text-slate-700 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                    सुरियावां (भदोही) का प्रतिष्ठित बुक स्टोर, जहाँ उपलब्ध हैं <strong class="text-saffron">सुरियावां के अपने पहले ब्रांड की प्रीमियम नोटबुक्स</strong>, <strong class="text-electricViolet">NCERT, UP Board, CBSE</strong> की सभी पुस्तकें, <strong class="text-coralPink">नवोदय/CHS/सैनिक स्कूल व प्रतियोगी परीक्षाओं</strong> की गाइड्स तथा संपूर्ण <strong class="text-skyBright">CSC व प्रिंटिंग सेवाएं</strong>।
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                    <a href="#catalog"
+                       class="btn-shimmer w-full sm:w-auto text-center bg-gradient-to-r from-electricViolet via-purple-600 to-coralPink hover:brightness-110 text-white font-black text-sm sm:text-base px-7 py-4 rounded-2xl shadow-lg shadow-purple-500/30 transition hover:-translate-y-0.5">
+                        📚 किताबें व CSC सेवाएं चुनें
+                    </a>
+                    <a href="./idcard.html"
+                       class="w-full sm:w-auto text-center bg-gradient-to-r from-indigo-900 to-indigo-700 hover:brightness-110 text-amber-300 font-black text-sm sm:text-base px-7 py-4 rounded-2xl shadow-lg transition hover:-translate-y-0.5">
+                        🪪 School ID Card Portal
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-5 max-w-xl mx-auto lg:mx-0">
+                    <div class="bg-gradient-to-br from-amber-400 to-orange-500 text-white rounded-2xl p-3.5 shadow-md border-b-4 border-orange-700/40">
+                        <p class="text-lg sm:text-2xl font-black">40+ वर्ष</p>
+                        <p class="text-[11px] sm:text-xs font-bold text-amber-50 mt-0.5">1985 से अटूट विश्वास</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-electricViolet to-fuchsia-600 text-white rounded-2xl p-3.5 shadow-md border-b-4 border-purple-900/40">
+                        <p class="text-lg sm:text-2xl font-black">पहला ब्रांड</p>
+                        <p class="text-[11px] sm:text-xs font-bold text-purple-100 mt-0.5">सुरियावां की नोटबुक्स</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-skyBright to-teal-500 text-white rounded-2xl p-3.5 shadow-md border-b-4 border-teal-800/40">
+                        <p class="text-base sm:text-xl font-black leading-tight">सुबह 6 – 9:30</p>
+                        <p class="text-[11px] sm:text-xs font-bold text-sky-50 mt-0.5">प्रतिदिन खुली सेवा</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-4">
+                <div class="bg-white/95 backdrop-blur-xs rounded-3xl p-6 sm:p-7 border-2 border-amber-200/90 shadow-colorful text-center relative overflow-hidden">
+                    <div class="absolute inset-x-0 top-0 h-2 bg-gradient-to-r from-saffron via-marigold via-emeraldFresh to-electricViolet"></div>
+                    <div class="flex justify-center mt-1 mb-4">
+                        <div class="logo-ring-lg w-36 h-36 sm:w-44 sm:h-44 animate-float-slow">
+                            <div class="w-full h-full rounded-full overflow-hidden bg-[#FAF4E4]">
+                                <img src="./icon-512.png" alt="Vidhyarthi Book Depot Official Emblem"
+                                     class="official-logo-img w-full h-full object-cover rounded-full scale-[1.03]"
+                                     referrerpolicy="no-referrer" />
+                            </div>
+                        </div>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-black text-deepViolet">विद्यार्थी बुक डिपो, सुरियावां</h2>
+                    <p class="font-latin text-xs font-extrabold tracking-widest uppercase bg-gradient-to-r from-electricViolet to-coralPink bg-clip-text text-transparent mt-0.5">
+                        Empowering Education &bull; Since 1985
+                    </p>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-2">
+                        स्कूल किताबें, स्वनिर्मित प्रीमियम नोटबुक्स, स्टेशनरी और डिजिटल CSC सेवाओं का संपूर्ण केंद्र
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3">
+                    <button type="button" onclick="jumpToCategory('notebooks')"
+                            class="w-full text-left bg-gradient-to-r from-amber-50 to-orange-100/90 hover:from-amber-100 hover:to-orange-200/80 border-2 border-amber-300/80 rounded-2xl p-3.5 flex items-center gap-3.5 transition shadow-xs cursor-pointer">
+                        <span class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 to-saffron text-white flex items-center justify-center text-xl shrink-0 shadow-sm">📓</span>
+                        <div>
+                            <div class="text-sm font-black text-amber-950">स्वनिर्मित प्रीमियम नोटबुक्स</div>
+                            <div class="text-xs font-medium text-amber-900/80">सुरियावां का अपना पहला ब्रांड — थोक व फुटकर</div>
+                        </div>
+                    </button>
+
+                    <button type="button" onclick="jumpToCategory('competitive')"
+                            class="w-full text-left bg-gradient-to-r from-purple-50 to-pink-100/90 hover:from-purple-100 hover:to-pink-200/80 border-2 border-purple-300/80 rounded-2xl p-3.5 flex items-center gap-3.5 transition shadow-xs cursor-pointer">
+                        <span class="w-11 h-11 rounded-xl bg-gradient-to-br from-electricViolet to-coralPink text-white flex items-center justify-center text-xl shrink-0 shadow-sm">🎯</span>
+                        <div>
+                            <div class="text-sm font-black text-deepViolet">NCERT, UP, CBSE व प्रतियोगी परीक्षाएं</div>
+                            <div class="text-xs font-medium text-purple-900/80">नवोदय, CHS, सैनिक स्कूल, SSC, Police व TET गाइड्स</div>
+                        </div>
+                    </button>
+
+                    <a href="./services.html"
+                       class="w-full text-left bg-gradient-to-r from-sky-50 to-teal-100/90 hover:from-sky-100 hover:to-teal-200/80 border-2 border-cyan-300/80 rounded-2xl p-3.5 flex items-center gap-3.5 transition shadow-xs">
+                        <span class="w-11 h-11 rounded-xl bg-gradient-to-br from-skyBright to-emeraldFresh text-white flex items-center justify-center text-xl shrink-0 shadow-sm">🖥️</span>
+                        <div>
+                            <div class="text-sm font-black text-cyan-950">सभी 11 CSC Work व प्रिंटिंग सेवाएं देखें &rarr;</div>
+                            <div class="text-xs font-medium text-cyan-900/80">AEPS बैंकिंग, LIC, PVC कार्ड, Book Printing व फोटो फ्रेम</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Catchy Multi-Colour Student Offer Banner -->
+    <section class="px-4 sm:px-6 lg:px-8 mt-8 sm:mt-10 max-w-7xl mx-auto">
+        <div class="bg-gradient-to-r from-electricViolet via-coralPink to-saffron text-white rounded-3xl p-5 sm:p-7 shadow-xl shadow-pink-500/20 border-2 border-marigold/60 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex flex-col sm:flex-row items-center gap-3.5 text-center sm:text-left">
+                <span class="inline-flex items-center gap-1.5 bg-marigold text-deepViolet text-xs font-black px-4 py-1.5 rounded-full shrink-0 shadow-sm">
+                    🔥 धमाका छात्र ऑफर
+                </span>
+                <div>
+                    <h2 class="text-base sm:text-xl font-black text-white leading-snug">
+                        3 Spiral Notebooks सिर्फ ₹299/- में + FREE Photo Keychain!
+                    </h2>
+                    <p class="text-xs sm:text-sm text-amber-50 font-medium mt-0.5">
+                        अपनी फोटो लगाकर लाइव प्रिव्यू देखें और ₹111/- तक की भारी बचत पाएं।
+                    </p>
+                </div>
+            </div>
+            <a href="./offer.html"
+               class="btn-shimmer shrink-0 inline-flex items-center gap-2 bg-marigold hover:bg-yellow-300 text-deepViolet font-black text-xs sm:text-sm px-6 py-3.5 rounded-2xl shadow-lg shadow-amber-900/20 transition hover:-translate-y-0.5">
+                <span>🎁 Student Offer पेज पर जाएं &rarr;</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- 5. Interactive Catalog, Live Search & Colour-Coded Category Filter Section -->
+    <section id="catalog" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-8">
+            <span class="inline-block bg-gradient-to-r from-violet-100 via-pink-100 to-amber-100 text-deepViolet border border-violet-200 text-xs sm:text-sm font-extrabold px-4 py-1.5 rounded-full mb-3">
+                ✨ संपूर्ण शैक्षणिक, स्टेशनरी एवं CSC सेवा सूची
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-black text-slate-900">
+                अपनी श्रेणी चुनें और <span class="text-electricViolet">ऑर्डर बैग</span> में जोड़ें
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
+                अपनी ज़रूरत की किताबें, कॉपियां या सेवाएं खोजें, <strong class="text-coralPink">"+ बैग में जोड़ें"</strong> पर क्लिक करें और सीधे WhatsApp पर लिस्ट भेजें।
+            </p>
+        </div>
+
+        <div class="max-w-xl mx-auto mb-7">
+            <div class="relative">
+                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-electricViolet text-lg">🔍</span>
+                <input id="catalog-search" type="search" oninput="renderCatalog(activeCategory)"
+                       placeholder="किताब, परीक्षा या सेवा खोजें (उदा. NCERT, नवोदय, UP Board, PVC, नोटबुक)..."
+                       class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white border-2 border-violet-200 text-sm font-semibold text-slate-900 shadow-sm focus:outline-none focus:ring-4 focus:ring-amber-300/50 focus:border-saffron transition" />
+            </div>
+        </div>
+
+        <div id="category-tabs" class="flex flex-wrap items-center justify-center gap-2.5 mb-10">
+            <button type="button" data-cat="all" onclick="filterCategory('all')" class="cat-btn cursor-pointer">✨ सभी श्रेणियां</button>
+            <button type="button" data-cat="ncert" onclick="filterCategory('ncert')" class="cat-btn cursor-pointer">📘 NCERT व स्कूल (कक्षा 1–12)</button>
+            <button type="button" data-cat="board" onclick="filterCategory('board')" class="cat-btn cursor-pointer">🏫 UP Board व CBSE</button>
+            <button type="button" data-cat="competitive" onclick="filterCategory('competitive')" class="cat-btn cursor-pointer">🎯 प्रतियोगी व प्रवेश परीक्षाएं</button>
+            <button type="button" data-cat="notebooks" onclick="filterCategory('notebooks')" class="cat-btn cursor-pointer">📓 स्वनिर्मित प्रीमियम नोटबुक्स</button>
+            <button type="button" data-cat="stationery" onclick="filterCategory('stationery')" class="cat-btn cursor-pointer">✏️ स्कूल व ऑफिस स्टेशनरी</button>
+            <button type="button" data-cat="csc" onclick="filterCategory('csc')" class="cat-btn cursor-pointer">🖥️ CSC Work व प्रिंटिंग</button>
+        </div>
+
+        <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- 6. Self-Manufactured Notebooks Spotlight -->
+    <section id="notebooks-spotlight" class="py-14 sm:py-16 bg-gradient-to-br from-amber-100/80 via-orange-50 to-rose-50 border-y-2 border-amber-200/90 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-colorful border-2 border-amber-200 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                    <span class="inline-block bg-gradient-to-r from-amber-400 to-saffron text-white font-black text-xs px-4 py-1.5 rounded-full shadow-xs">
+                        ⭐ सुरियावां का गौरव • लोकल मैन्युफैक्चरिंग
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-deepViolet leading-snug">
+                        विद्यार्थी ब्रांड की स्वनिर्मित नोटबुक्स और रजिस्टर्स (थोक व फुटकर)
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        हम सुरियावां में स्वयं बेहतरीन क्वालिटी की कॉपियां, लॉन्ग रजिस्टर, स्पाइरल/हार्डबाउंड रजिस्टर और प्रैक्टिकल नोटबुक्स तैयार करते हैं। सीधे निर्माण इकाई से मिलने के कारण आपको सबसे किफायती दरों पर मोटा, चमकदार और स्मूद कागज मिलता है।
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs sm:text-sm font-extrabold">
+                        <div class="bg-amber-50 border-2 border-amber-300/80 text-amber-950 p-3.5 rounded-2xl">📘 सिंगल लाइन, चार लाइन व मैथ्स कॉपियां</div>
+                        <div class="bg-sky-50 border-2 border-sky-300/80 text-sky-950 p-3.5 rounded-2xl">📒 A4 व फुलस्केप स्पाइरल / हार्डबाउंड रजिस्टर</div>
+                        <div class="bg-purple-50 border-2 border-purple-300/80 text-purple-950 p-3.5 rounded-2xl">🏫 स्कूल व कोचिंग के नाम से कस्टम प्रिंटिंग</div>
+                        <div class="bg-emerald-50 border-2 border-emerald-300/80 text-emerald-950 p-3.5 rounded-2xl">📦 थोक (Wholesale) व फुटकर दोनों उपलब्ध</div>
+                    </div>
+                    <div class="pt-3 flex flex-wrap gap-3">
+                        <button type="button" onclick="addToBag('विद्यार्थी स्वनिर्मित प्रीमियम नोटबुक्स सेट (थोक/फुटकर)')"
+                                class="bg-gradient-to-r from-electricViolet to-purple-700 hover:brightness-110 text-white font-extrabold text-sm px-5 py-3.5 rounded-xl transition cursor-pointer shadow-md">
+                            + नोटबुक सेट बैग में जोड़ें
+                        </button>
+                        <a href="https://wa.me/918726707145?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%A8%E0%A4%BF%E0%A4%B0%E0%A5%8D%E0%A4%AE%E0%A4%BF%E0%A4%A4%20%E0%A4%A8%E0%A5%8B%E0%A4%9F%E0%A4%AC%E0%A5%81%E0%A4%95%E0%A5%8D%E0%A4%B8%20%E0%A4%95%E0%A5%87%20%E0%A4%A5%E0%A5%8B%E0%A4%95%20%E0%A4%B0%E0%A5%87%E0%A4%9F%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%A8%E0%A5%87%20%E0%A4%B9%E0%A5%88%E0%A4%82%E0%A5%A4"
+                           target="_blank" rel="noopener noreferrer"
+                           class="bg-gradient-to-r from-saffron to-amber-500 hover:brightness-105 text-white font-extrabold text-sm px-5 py-3.5 rounded-xl transition shadow-md">
+                            📞 थोक ऑर्डर रेट पूछें
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div class="bg-gradient-to-br from-deepViolet via-electricViolet to-sky-700 text-white p-6 sm:p-7 rounded-3xl border-2 border-marigold shadow-xl space-y-4">
+                        <div class="flex items-center justify-between border-b border-white/20 pb-3">
+                            <span class="text-marigold font-black text-sm sm:text-base">दुकान की सुविधाएं व भुगतान</span>
+                            <span class="bg-marigold text-deepViolet text-xs font-black px-3 py-1 rounded-full">1985 से</span>
+                        </div>
+                        <ul class="space-y-3 text-xs sm:text-sm text-white/95 font-semibold">
+                            <li class="flex items-center justify-between gap-2"><span>🏪 इन-स्टोर शॉपिंग व तुरंत पिकअप</span><span class="font-black text-emerald-300">✓ उपलब्ध</span></li>
+                            <li class="flex items-center justify-between gap-2"><span>🚚 होम डिलीवरी सुविधा (सुरियावां)</span><span class="font-black text-emerald-300">✓ उपलब्ध</span></li>
+                            <li class="flex items-center justify-between gap-2"><span>📱 Google Pay / UPI / मोबाइल NFC</span><span class="font-black text-emerald-300">✓ स्वीकार्य</span></li>
+                            <li class="flex items-center justify-between gap-2"><span>💳 डेबिट / क्रेडिट कार्ड (Debit / Credit Card)</span><span class="font-black text-emerald-300">✓ स्वीकार्य</span></li>
+                            <li class="flex items-center justify-between gap-2"><span>💵 नकद (Cash) भुगतान</span><span class="font-black text-emerald-300">✓ स्वीकार्य</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Location, Contact & Live Google Map Section -->
+    <section id="location" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <div class="lg:col-span-5 bg-white p-6 sm:p-8 rounded-3xl border-2 border-sky-200/80 shadow-colorful flex flex-col justify-between space-y-6">
+                <div class="space-y-4">
+                    <span class="inline-block bg-gradient-to-r from-sky-100 to-teal-100 text-sky-900 border border-sky-200 text-xs font-extrabold px-3.5 py-1 rounded-full">
+                        📍 हमारी दुकान पर पधारें
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-deepViolet">विद्यार्थी बुक डिपो, सुरियावां</h2>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        सभी कक्षाओं की मूल किताबों, स्वनिर्मित नोटबुक्स, स्टेशनरी और त्वरित CSC व प्रिंटिंग सेवाओं के लिए सुरियावां-कटवार रोड स्थित हमारी दुकान पर पधारें।
+                    </p>
+                    <div class="space-y-3 pt-1 text-sm">
+                        <div class="flex items-start gap-3 p-3.5 bg-amber-50/90 border border-amber-200 rounded-2xl">
+                            <span class="text-xl">🏠</span>
+                            <div>
+                                <div class="font-extrabold text-deepViolet">पूरा पता:</div>
+                                <div class="text-slate-700 font-medium mt-0.5">रामबाग, सुरियावां, भदोही, उत्तर प्रदेश — 221404</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3.5 bg-violet-50/90 border border-violet-200 rounded-2xl">
+                            <span class="text-xl">⏰</span>
+                            <div>
+                                <div class="font-extrabold text-deepViolet">खुलने का समय:</div>
+                                <div class="text-slate-700 font-medium mt-0.5">रविवार से शनिवार: सुबह 06:00 बजे – रात 09:30 बजे तक</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3.5 bg-emerald-50/90 border border-emerald-200 rounded-2xl">
+                            <span class="text-xl">📞</span>
+                            <div>
+                                <div class="font-extrabold text-deepViolet">फ़ोन व WhatsApp:</div>
+                                <a href="tel:+918726707145" class="text-saffron font-black text-base hover:underline mt-0.5 inline-block">087267 07145</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                    <a href="https://www.google.com/maps/search/vidhyarthi+book+depot/@25.4613755,82.4268447,21z?entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D"
+                       target="_blank" rel="noopener noreferrer"
+                       class="text-center bg-gradient-to-r from-electricViolet to-skyBright hover:brightness-110 text-white font-extrabold text-xs sm:text-sm py-3.5 px-4 rounded-xl transition shadow-sm">
+                        🗺️ Google Maps पर देखें
+                    </a>
+                    <a href="https://wa.me/918726707145"
+                       target="_blank" rel="noopener noreferrer"
+                       class="text-center bg-gradient-to-r from-emerald-500 to-teal-600 hover:brightness-105 text-white font-extrabold text-xs sm:text-sm py-3.5 px-4 rounded-xl transition shadow-sm">
+                        💬 WhatsApp चैट करें
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 rounded-3xl overflow-hidden border-2 border-violet-200/80 shadow-colorful min-h-[360px] bg-violet-50">
+                <iframe title="विद्यार्थी बुक डिपो सुरियावां लाइव लोकेशन मैप"
+                        src="https://maps.google.com/maps?q=25.4613755,82.4268447&z=19&output=embed"
+                        class="w-full h-full min-h-[360px] border-0"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Footer -->
+    <div class="h-1.5 w-full bg-gradient-to-r from-saffron via-marigold via-coralPink to-skyBright"></div>
+    <footer class="bg-gradient-to-r from-deepViolet via-[#3B1678] to-indigo-950 text-purple-100 py-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left text-xs sm:text-sm">
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+                <div class="logo-ring-sm w-[58px] h-[58px] shrink-0">
+                    <div class="w-full h-full rounded-full overflow-hidden bg-[#FAF4E4]">
+                        <img src="./icon-512.png" alt="विद्यार्थी बुक डिपो आधिकारिक लोगो"
+                             class="official-logo-img w-full h-full object-cover rounded-full scale-[1.03]"
+                             referrerpolicy="no-referrer" />
+                    </div>
+                </div>
+                <div>
+                    <p class="font-black text-marigold text-base sm:text-lg">विद्यार्थी बुक डिपो (Vidhyarthi Book Depot)</p>
+                    <p class="text-purple-200/85 mt-1">रामबाग, सुरियावां, भदोही (उ.प्र.) — 221404 &bull; 1985 से शिक्षा की सेवा में</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4 font-extrabold">
+                <a href="./services.html" class="hover:text-marigold transition">🛠️ Services</a>
+                <a href="./offer.html" class="text-marigold hover:text-yellow-200 transition">🎁 Student Offer</a>
+                <a href="./feedback.html" class="hover:text-marigold transition">⭐ Reviews</a>
+                <a href="./idcard.html" class="hover:text-marigold transition">🪪 ID Card Studio</a>
+                <a href="tel:+918726707145" class="hover:text-marigold transition">कॉल: 087267 07145</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 9. Bottom-Right Floating Order Bag Button (Positioned safely above mobile tabbar) -->
+    <button type="button" onclick="openBagModal()"
+            class="fixed bottom-20 lg:bottom-5 right-4 sm:right-5 z-40 inline-flex items-center gap-2.5 bg-gradient-to-r from-electricViolet via-coralPink to-saffron hover:brightness-110 text-white border-2 border-marigold shadow-2xl px-4 sm:px-5 py-3 rounded-full font-black text-xs sm:text-sm transition transform hover:scale-105 cursor-pointer">
+        <span>🎒 ऑर्डर बैग</span>
+        <span id="floating-bag-count" class="bg-marigold text-deepViolet font-black text-xs px-2.5 py-0.5 rounded-full">0</span>
+    </button>
+
+    <!-- Interactive Order Bag Modal -->
+    <div id="bag-modal" class="fixed inset-0 z-[100000] hidden bg-deepViolet/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="bag-modal-title">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border-2 border-amber-200 space-y-5 max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between border-b border-violet-100 pb-3.5">
+                <div>
+                    <h3 id="bag-modal-title" class="text-lg sm:text-xl font-black text-deepViolet">🎒 आपकी ऑर्डर व पूछताछ स्लिप</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">चुनी गई किताबें, नोटबुक्स या CSC सेवाएं सीधे WhatsApp पर भेजें</p>
+                </div>
+                <button type="button" onclick="closeBagModal()" aria-label="बंद करें"
+                        class="w-9 h-9 rounded-full bg-violet-50 hover:bg-violet-100 text-deepViolet font-black transition cursor-pointer">✕</button>
+            </div>
+            <div class="overflow-y-auto space-y-4 pr-1 flex-1">
+                <div id="bag-items-list" class="space-y-2 text-sm"></div>
+                <div>
+                    <label for="custom-note" class="block text-xs font-extrabold text-deepViolet mb-1.5">
+                        अतिरिक्त विवरण लिखें (कक्षा, विषय, प्रकाशन या ग्राहक का नाम):
+                    </label>
+                    <textarea id="custom-note" rows="3"
+                              placeholder="उदा. कक्षा 10 UP Board विज्ञान व गणित, नवोदय कक्षा 6 गाइड, या 2 PVC कार्ड प्रिंटिंग..."
+                              class="w-full border-2 border-violet-200 rounded-2xl px-3.5 py-2.5 text-sm bg-sunnyCream focus:bg-white focus:outline-none focus:ring-2 focus:ring-saffron/60 focus:border-saffron"></textarea>
+                </div>
+                <div id="bag-error-box" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-300 text-rose-700 text-xs font-bold">
+                    ⚠️ कृपया WhatsApp पर भेजने से पहले कम से कम एक आइटम चुनें या ऊपर बॉक्स में विवरण लिखें।
+                </div>
+            </div>
+            <div class="flex items-center gap-3 pt-2 border-t border-violet-100">
+                <button type="button" onclick="clearBag()"
+                        class="px-4 py-3 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm transition cursor-pointer">खाली करें</button>
+                <button type="button" onclick="sendWhatsAppOrder()"
+                        class="flex-1 bg-gradient-to-r from-emerald-500 to-teal-600 hover:brightness-105 text-white font-extrabold text-xs sm:text-sm py-3.5 px-4 rounded-xl shadow-md transition cursor-pointer">
+                    📲 WhatsApp पर लिस्ट भेजें
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-32 lg:bottom-20 right-5 z-50 hidden bg-deepViolet text-marigold text-xs sm:text-sm font-bold px-4 py-3 rounded-xl shadow-xl border-2 border-marigold/70">
+        ✅ आइटम आपके ऑर्डर बैग में जोड़ दिया गया!
+    </div>
+
+    <script>
+        const TAB_STYLES = {
+            all: { active: 'bg-gradient-to-r from-electricViolet to-indigo-600 text-white shadow-md border-transparent', inactive: 'bg-white hover:bg-violet-50 text-deepViolet border-violet-200' },
+            ncert: { active: 'bg-gradient-to-r from-skyBright to-blue-600 text-white shadow-md border-transparent', inactive: 'bg-white hover:bg-sky-50 text-sky-900 border-sky-200' },
+            board: { active: 'bg-gradient-to-r from-emeraldFresh to-teal-600 text-white shadow-md border-transparent', inactive: 'bg-white hover:bg-emerald-50 text-emerald-900 border-emerald-200' },
+            competitive: { active: 'bg-gradient-to-r from-coralPink to-saffron text-white shadow-md border-transparent', inactive: 'bg-white hover:bg-rose-50 text-rose-900 border-rose-200' },
+            notebooks: { active: 'bg-gradient-to-r from-amber-500 to-saffron text-white shadow-md border-transparent', inactive: 'bg-white hover:bg-amber-50 text-amber-950 border-amber-200' },
+            stationery: { active: 'bg-gradient-to-r from-pink-500 to-orange-500 text-white shadow-md border-transparent', inactive: 'bg-white hover:bg-pink-50 text-pink-900 border-pink-200' },
+            csc: { active: 'bg-gradient-to-r from-cyan-500 to-electricViolet text-white shadow-md border-transparent', inactive: 'bg-white hover:bg-cyan-50 text-cyan-950 border-cyan-200' }
+        };
+
+        const catalogItems = [
+            { category: 'ncert', icon: '📘', badge: 'NCERT कक्षा 1–12', badgeClass: 'bg-sky-100 text-sky-900', barClass: 'from-sky-400 to-blue-600', btnClass: 'from-skyBright to-blue-600', title: 'NCERT संपूर्ण पाठ्यपुस्तकें (कक्षा 1 से 12 — हिंदी व अंग्रेजी माध्यम)', desc: 'कला, विज्ञान एवं वाणिज्य वर्ग की सभी मूल एनसीईआरटी पाठ्यपुस्तकें और नवीनतम संस्करण की किताबें।' },
+            { category: 'ncert', icon: '📖', badge: 'सहायक स्कूल पुस्तकें', badgeClass: 'bg-indigo-100 text-indigo-900', barClass: 'from-blue-500 to-indigo-600', btnClass: 'from-blue-600 to-indigo-600', title: 'NCERT एग्जम्पलर (Exemplar), एटलस, व्याकरण व शब्दकोश', desc: 'सभी कक्षाओं के लिए NCERT Exemplar, हिंदी-अंग्रेजी व्याकरण, निबंध, ऑक्सफोर्ड डिक्शनरी व मानचित्र पुस्तिकाएं।' },
+            { category: 'board', icon: '🏫', badge: 'UP Board (कक्षा 1–8)', badgeClass: 'bg-emerald-100 text-emerald-900', barClass: 'from-emerald-400 to-green-600', btnClass: 'from-emeraldFresh to-green-600', title: 'UP Board कक्षा 1 से 8 तक की सभी पाठ्यपुस्तकें', desc: 'प्राथमिक एवं जूनियर स्तर की सभी सरकारी व निजी विद्यालयों की पाठ्यपुस्तकें, कार्यपुस्तिकाएं व अभ्यास किताबें।' },
+            { category: 'board', icon: '📗', badge: 'UP Board (कक्षा 9–12)', badgeClass: 'bg-teal-100 text-teal-900', barClass: 'from-teal-400 to-emerald-600', btnClass: 'from-teal-500 to-emerald-600', title: 'UP Board कक्षा 9 से 12 (हिंदी व अंग्रेजी माध्यम सभी विषय)', desc: 'भौतिकी, रसायन, जीव विज्ञान, गणित, हिंदी, अंग्रेजी, इतिहास, भूगोल व कॉमर्स की सभी प्रमुख प्रकाशनों की किताबें।' },
+            { category: 'board', icon: '📚', badge: 'CBSE रेफरेंस बुक्स', badgeClass: 'bg-green-100 text-green-900', barClass: 'from-green-500 to-teal-600', btnClass: 'from-green-600 to-teal-600', title: 'CBSE कक्षा 1 से 12 ऑल सब्जेक्ट व रेफरेंस बुक्स', desc: 'RD Sharma, RS Aggarwal, Lakhmir Singh, All-in-One, Golden सहित सभी निजी स्कूलों की सिलेबस पुस्तकें।' },
+            { category: 'board', icon: '📝', badge: 'बोर्ड परीक्षा स्पेशल', badgeClass: 'bg-lime-100 text-lime-900', barClass: 'from-lime-500 to-emerald-600', btnClass: 'from-emerald-500 to-teal-600', title: 'UP Board व CBSE क्वेश्चन बैंक, मॉडल पेपर, अनसॉल्व्ड व प्रैक्टिकल', desc: 'विद्या, अवतार, मास्टरमाइंड, ओसवाल (Oswaal) सैंपल पेपर, पिछले वर्षों के अनसॉल्व्ड पेपर व प्रैक्टिकल फाइलें।' },
+            { category: 'competitive', icon: '🏆', badge: 'स्कूल प्रवेश परीक्षाएं', badgeClass: 'bg-amber-100 text-amber-950', barClass: 'from-amber-400 to-saffron', btnClass: 'from-saffron to-coralPink', title: 'नवोदय विद्यालय (JNVST), CHS (BHU) व सैनिक स्कूल (AISSEE)', desc: 'कक्षा 6, 9 व 11 प्रवेश परीक्षाओं के लिए संपूर्ण स्टडी गाइड्स, मानसिक योग्यता, गणित, सॉल्व्ड पेपर व प्रैक्टिस सेट।' },
+            { category: 'competitive', icon: '🎯', badge: 'वन-डे भर्ती परीक्षाएं', badgeClass: 'bg-rose-100 text-rose-900', barClass: 'from-coralPink to-saffron', btnClass: 'from-coralPink to-orange-500', title: 'SSC, UP Police, Railway, UPSSSC PET व लेखपाल गाइड्स', desc: 'सामान्य ज्ञान (Lucent GK), गणित, रीजनिंग, हिंदी व करंट अफेयर्स की नवीनतम पुस्तकें और प्रैक्टिस सेट।' },
+            { category: 'competitive', icon: '🎓', badge: 'शिक्षक व उच्च प्रवेश परीक्षा', badgeClass: 'bg-purple-100 text-purple-900', barClass: 'from-electricViolet to-fuchsia-600', btnClass: 'from-electricViolet to-fuchsia-600', title: 'UPTET, CTET, Super TET, CUET, NEET व JEE तैयारी सेट', desc: 'शिक्षक पात्रता परीक्षा तथा विश्वविद्यालय, मेडिकल एवं इंजीनियरिंग प्रवेश परीक्षाओं की प्रमाणिक पुस्तकें।' },
+            { category: 'notebooks', icon: '📓', badge: 'सुरियावां का अपना ब्रांड', badgeClass: 'bg-amber-100 text-amber-950', barClass: 'from-marigold to-saffron', btnClass: 'from-amber-500 to-saffron', title: 'स्वनिर्मित प्रीमियम नोटबुक्स, लॉन्ग व स्पाइरल/हार्डबाउंड रजिस्टर्स', desc: 'सुरियावां में निर्मित चमकदार सफेद पेपर और मजबूत बाइंडिंग वाले रजिस्टर व स्कूल कॉपियां (थोक व फुटकर)।' },
+            { category: 'notebooks', icon: '📒', badge: 'प्रैक्टिकल व प्रोजेक्ट', badgeClass: 'bg-yellow-100 text-yellow-950', barClass: 'from-yellow-400 to-orange-500', btnClass: 'from-amber-500 to-orange-600', title: 'प्रैक्टिकल कॉपी, ग्राफ बुक, ड्राइंग कॉपी व प्रोजेक्ट फाइल्स', desc: 'हाईस्कूल व इंटरमीडिएट विज्ञान और कला वर्ग के सभी विषयों की प्रैक्टिकल कॉपियां और आकर्षक प्रोजेक्ट फाइल्स।' },
+            { category: 'stationery', icon: '✏️', badge: 'स्कूल व ऑफिस स्टेशनरी', badgeClass: 'bg-pink-100 text-pink-900', barClass: 'from-pink-500 to-saffron', btnClass: 'from-pink-500 to-orange-500', title: 'पेन, पेंसिल, ज्योमेट्री बॉक्स, आर्ट सामग्री, बैग व ऑफिस सामान', desc: 'ब्रांडेड पेन, कलर किट, चार्ट पेपर, स्कूल बैग, ज्योमेट्री बॉक्स, फाइल फोल्डर व ऑफिस लेजर का संपूर्ण संग्रह।' },
+            { category: 'csc', icon: '🏦', badge: 'CSC बैंकिंग व बीमा', badgeClass: 'bg-cyan-100 text-cyan-950', barClass: 'from-cyan-400 to-sky-600', btnClass: 'from-cyan-500 to-blue-600', title: 'AEPS (आधार बैंकिंग) व LIC प्रीमियम सेवाएं', desc: 'आधार कार्ड व फिंगरप्रिंट से कैश निकासी, बैलेंस जांच, मनी ट्रांसफर तथा सभी LIC प्रीमियम किस्त भुगतान व रसीद।' },
+            { category: 'csc', icon: '🖨️', badge: 'प्रिंटिंग व जनसेवा केंद्र', badgeClass: 'bg-violet-100 text-violet-950', barClass: 'from-electricViolet to-skyBright', btnClass: 'from-electricViolet to-indigo-600', title: 'Book Printing, PVC Card Printing व सभी ऑनलाइन CSC सेवाएं', desc: 'PDF नोट्स व किताबों की प्रिंटिंग/बाइंडिंग, प्लास्टिक PVC कार्ड प्रिंट, आय-जाति-निवास, पैन कार्ड व ऑनलाइन फॉर्म।' },
+            { category: 'csc', icon: '🖼️', badge: 'फोटो व गिफ्ट स्टूडियो', badgeClass: 'bg-fuchsia-100 text-fuchsia-950', barClass: 'from-fuchsia-500 to-coralPink', btnClass: 'from-fuchsia-500 to-coralPink', title: 'Photo Framing, Photo Keychain व तत्काल पासपोर्ट फोटो', desc: 'प्रीमियम फोटो फ्रेमिंग, मनपसंद फोटो वाला कस्टम Photo Keychain, पासपोर्ट साइज फोटो व लैमिनेशन की सुविधा।' }
+        ];
+
+        let orderBag = [];
+        let activeCategory = 'all';
+
+        function renderCatalog(category = 'all') {
+            activeCategory = category;
+            const grid = document.getElementById('catalog-grid');
+            const searchInput = document.getElementById('catalog-search');
+            const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+
+            let items = category === 'all' ? catalogItems : catalogItems.filter(item => item.category === category);
+            if (query) {
+                items = items.filter(item =>
+                    item.title.toLowerCase().includes(query) ||
+                    item.desc.toLowerCase().includes(query) ||
+                    item.badge.toLowerCase().includes(query)
+                );
+            }
+
+            if (items.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-3xl border-2 border-violet-200 p-10 text-center space-y-3 shadow-sm">
+                        <div class="text-4xl">🔎</div>
+                        <h3 class="text-lg font-black text-deepViolet">कोई आइटम नहीं मिला</h3>
+                        <p class="text-sm text-slate-600">कृपया दूसरा शब्द लिखें या सीधे अपने ऑर्डर बैग में किताब का नाम लिखकर WhatsApp भेजें।</p>
+                        <button type="button" onclick="openBagModal()" class="mt-2 bg-gradient-to-r from-electricViolet to-coralPink text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl cursor-pointer">
+                            ✍️ कस्टम लिस्ट भेजें
+                        </button>
+                    </div>`;
+            } else {
+                grid.innerHTML = items.map(item => {
+                    const escapedTitle = item.title.replace(/'/g, "\\'");
+                    const existing = orderBag.find(entry => entry.title === item.title);
+                    const countBadge = existing ? ` (${existing.qty} बैग में)` : '';
+                    return `
+                        <article class="bg-white rounded-3xl border border-slate-200/90 shadow-colorful hover:shadow-colorful-hover transition-all duration-300 overflow-hidden flex flex-col justify-between hover:-translate-y-1.5">
+                            <div>
+                                <div class="h-2.5 w-full bg-gradient-to-r ${item.barClass}"></div>
+                                <div class="p-6">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="w-9 h-9 rounded-xl ${item.badgeClass} flex items-center justify-center text-lg shrink-0">${item.icon}</span>
+                                        <span class="inline-block ${item.badgeClass} text-xs font-extrabold px-3 py-1 rounded-full">${item.badge}</span>
+                                    </div>
+                                    <h3 class="text-lg font-black text-slate-900 mt-3.5 leading-snug">${item.title}</h3>
+                                    <p class="text-slate-600 text-xs sm:text-sm mt-2 leading-relaxed">${item.desc}</p>
+                                </div>
+                            </div>
+                            <div class="px-6 pb-6 pt-2">
+                                <button type="button" onclick="addToBag('${escapedTitle}')"
+                                        class="w-full bg-gradient-to-r ${item.btnClass} hover:brightness-110 text-white font-extrabold text-xs sm:text-sm py-3 px-4 rounded-xl shadow-sm transition cursor-pointer">
+                                    + बैग में जोड़ें${countBadge}
+                                </button>
+                            </div>
+                        </article>`;
+                }).join('');
+            }
+
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                const catKey = btn.getAttribute('data-cat');
+                const styleSet = TAB_STYLES[catKey] || TAB_STYLES.all;
+                const stateClasses = (catKey === category) ? styleSet.active : styleSet.inactive;
+                btn.className = `cat-btn border-2 font-extrabold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-full transition cursor-pointer ${stateClasses}`;
+            });
+        }
+
+        function filterCategory(category) { renderCatalog(category); }
+        function jumpToCategory(category) {
+            const searchInput = document.getElementById('catalog-search');
+            if (searchInput) searchInput.value = '';
+            filterCategory(category);
+            document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+        }
+        function addToBag(itemTitle) {
+            const existing = orderBag.find(entry => entry.title === itemTitle);
+            if (existing) existing.qty += 1;
+            else orderBag.push({ title: itemTitle, qty: 1 });
+            updateBagUI();
+            renderCatalog(activeCategory);
+            showToast();
+        }
+        function changeQty(index, delta) {
+            if (!orderBag[index]) return;
+            orderBag[index].qty += delta;
+            if (orderBag[index].qty <= 0) orderBag.splice(index, 1);
+            updateBagUI();
+            renderCatalog(activeCategory);
+        }
+        function clearBag() {
+            orderBag = [];
+            document.getElementById('bag-error-box').classList.add('hidden');
+            updateBagUI();
+            renderCatalog(activeCategory);
+        }
+        function updateBagUI() {
+            const totalQty = orderBag.reduce((sum, entry) => sum + entry.qty, 0);
+            document.getElementById('header-bag-count').textContent = totalQty;
+            document.getElementById('floating-bag-count').textContent = totalQty;
+            const listEl = document.getElementById('bag-items-list');
+            if (orderBag.length === 0) {
+                listEl.innerHTML = `
+                    <div class="p-5 rounded-2xl bg-amber-50 border-2 border-dashed border-amber-300 text-center">
+                        <p class="text-sm font-black text-deepViolet">आपका ऑर्डर बैग अभी खाली है</p>
+                        <p class="text-xs text-slate-600 mt-1">ऊपर सूची से "+ बैग में जोड़ें" पर क्लिक करें या नीचे बॉक्स में अपनी लिस्ट लिखें।</p>
+                    </div>`;
+                return;
+            }
+            listEl.innerHTML = orderBag.map((entry, idx) => `
+                <div class="flex items-center justify-between gap-2 bg-violet-50/70 border border-violet-200 px-3.5 py-2.5 rounded-2xl">
+                    <span class="font-bold text-slate-800 text-xs sm:text-sm leading-snug">${idx + 1}. ${entry.title}</span>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="changeQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-white border border-violet-300 text-deepViolet font-black text-xs hover:bg-rose-50 hover:text-rose-600 cursor-pointer">−</button>
+                        <span class="w-6 text-center text-xs font-black text-deepViolet">${entry.qty}</span>
+                        <button type="button" onclick="changeQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-electricViolet text-white font-black text-xs hover:bg-saffron cursor-pointer">+</button>
+                    </div>
+                </div>`).join('');
+        }
+        function openBagModal() {
+            document.getElementById('bag-error-box').classList.add('hidden');
+            document.getElementById('bag-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeBagModal() {
+            document.getElementById('bag-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+        document.getElementById('bag-modal').addEventListener('click', (e) => { if (e.target.id === 'bag-modal') closeBagModal(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeBagModal(); });
+        function showToast(customMessage) {
+            const toast = document.getElementById('toast');
+            toast.textContent = customMessage || '✅ आइटम आपके ऑर्डर बैग में जोड़ दिया गया!';
+            toast.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => { toast.classList.add('hidden'); }, 2200);
+        }
+        function sendWhatsAppOrder() {
+            const note = document.getElementById('custom-note').value.trim();
+            const errorBox = document.getElementById('bag-error-box');
+            if (orderBag.length === 0 && !note) { errorBox.classList.remove('hidden'); return; }
+            errorBox.classList.add('hidden');
+            let message = '*नमस्ते विद्यार्थी बुक डिपो (सुरियावां)!* 📚\nमुझे निम्नलिखित किताबों / नोटबुक्स / CSC सेवाओं की जानकारी व ऑर्डर चाहिए:\n\n';
+            if (orderBag.length > 0) orderBag.forEach((entry, i) => { message += `${i + 1}. ${entry.title} — *मात्रा: ${entry.qty}*\n`; });
+            if (note) message += `\n*अतिरिक्त विवरण:*\n${note}\n`;
+            message += '\nकृपया उपलब्धता और रेट की जानकारी दें। धन्यवाद!';
+            window.open(`https://wa.me/918726707145?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+        }
+        function updateLiveStoreStatus() {
+            try {
+                const now = new Date();
+                const totalMinutes = now.getHours() * 60 + now.getMinutes();
+                const pingEl = document.getElementById('status-ping');
+                const dotEl = document.getElementById('status-dot');
+                const textEl = document.getElementById('store-status-text');
+                if (totalMinutes >= 360 && totalMinutes <= 1290) {
+                    pingEl.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75';
+                    dotEl.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-300';
+                    textEl.textContent = 'दुकान अभी खुली है • सुबह 06:00 – रात 09:30 (प्रतिदिन)';
+                } else {
+                    pingEl.className = 'hidden';
+                    dotEl.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-300';
+                    textEl.textContent = 'दुकान अभी बंद है • खुलने का समय: सुबह 06:00 – रात 09:30';
+                }
+            } catch (e) {}
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCatalog('all');
+            updateBagUI();
+            updateLiveStoreStatus();
+            setInterval(updateLiveStoreStatus, 60000);
+        });
+    </script>
+<!-- MOBILE BOTTOM APP TAB BAR -->
+    <nav class="vbd-bottom-tabbar" aria-label="Mobile App Tabs">
+      <a href="./index.html" class="vbd-tab-item active"><span class="vbd-tab-ico">🏠</span><span>Home</span></a>
+<a href="./services.html" class="vbd-tab-item "><span class="vbd-tab-ico">🛠️</span><span>Services</span></a>
+<a href="./offer.html" class="vbd-tab-item "><span class="vbd-tab-ico">🎁</span><span>Offer</span></a>
+<a href="./feedback.html" class="vbd-tab-item "><span class="vbd-tab-ico">⭐</span><span>Reviews</span></a>
+<a href="./idcard.html" class="vbd-tab-item "><span class="vbd-tab-ico">🪪</span><span>ID Card</span></a>
+    </nav>
+
+    <!-- INSTALL GUIDE MODAL -->
+    <div id="vbd-install-help-modal" role="dialog" aria-modal="true">
+      <div style="background:#FFFFFF;border-radius:24px;max-width:390px;width:100%;padding:22px;border:2px solid #FBBF24;box-shadow:0 20px 45px rgba(0,0,0,0.35);color:#1E1B4B;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="./icon-512.png" alt="Logo" style="width:42px;height:42px;border-radius:50%;border:2px solid #EA580C;object-fit:cover;">
+            <div>
+              <div style="font-weight:800;font-size:15px;color:#1E1B4B;">Vidhyarthi Book Depot App</div>
+              <div style="font-size:11px;color:#EA580C;font-weight:700;">100% Free • No Ads • Fast Access</div>
+            </div>
+          </div>
+          <button type="button" onclick="document.getElementById('vbd-install-help-modal').classList.remove('open')" style="background:#F1F5F9;border:none;width:30px;height:30px;border-radius:50%;font-weight:800;cursor:pointer;">✕</button>
+        </div>
+        <div style="font-size:13px;line-height:1.6;color:#334155;background:#FAF7F2;padding:12px 14px;border-radius:14px;border:1px solid #FDE68A;margin-bottom:14px;">
+          <p style="margin:0 0 8px 0;"><strong>Android (Chrome):</strong> Upar right kone me <strong>⋮ (3 dots)</strong> par tap karein aur <strong>"Install app"</strong> ya <strong>"Add to Home screen"</strong> chunein.</p>
+          <p style="margin:0;"><strong>iPhone (Safari):</strong> Niche <strong>Share (⬆️)</strong> button par tap karein aur <strong>"Add to Home Screen"</strong> par tap karein.</p>
+        </div>
+        <button type="button" onclick="document.getElementById('vbd-install-help-modal').classList.remove('open')" style="width:100%;padding:11px;border-radius:12px;border:none;background:linear-gradient(135deg,#1E1B4B,#5B14E5);color:#FBBF24;font-weight:800;font-size:13px;cursor:pointer;">
+          ठीक है, समझ गया ✓
+        </button>
+      </div>
+    </div>
+
+    <script id="vbd-unified-pwa-script">
+      (function() {
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('load', function() {
+            navigator.serviceWorker.register('./sw.js').catch(function() {});
+          });
+        }
+        var deferredPrompt = null;
+        window.addEventListener('beforeinstallprompt', function(e) {
+          e.preventDefault();
+          deferredPrompt = e;
+          var btn = document.getElementById('vbdUnifiedInstallBtn');
+          if (btn) btn.innerHTML = '<span>📲 Install App Now</span>';
+        });
+        var installBtn = document.getElementById('vbdUnifiedInstallBtn');
+        if (installBtn) {
+          installBtn.addEventListener('click', async function() {
+            if (deferredPrompt) {
+              deferredPrompt.prompt();
+              try { await deferredPrompt.userChoice; } catch (_) {}
+              deferredPrompt = null;
+            } else {
+              var modal = document.getElementById('vbd-install-help-modal');
+              if (modal) modal.classList.add('open');
+            }
+          });
+        }
+      })();
+    </script>
+
+</body>
+</html>

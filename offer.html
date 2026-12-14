@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="hi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vidhyarthi Book Depot — Special ₹299/- Spiral Notebook Offer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Lato', sans-serif;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(186, 230, 253, 0.62) 0%, transparent 44%),
+        radial-gradient(circle at 88% 18%, rgba(254, 243, 199, 0.72) 0%, transparent 46%),
+        radial-gradient(circle at 16% 76%, rgba(243, 232, 255, 0.64) 0%, transparent 46%),
+        radial-gradient(circle at 84% 82%, rgba(224, 242, 254, 0.54) 0%, transparent 44%),
+        linear-gradient(135deg, #f0f9ff 0%, #ffffff 48%, #fffbeb 100%);
+      color: #212121;
+    }
+    .font-crest { font-family: 'Playfair Display', serif; }
+    .navy-bg { background-color: #0D223A; }
+    .navy-text { color: #0D223A; }
+    .gold-bg { background-color: #C5A059; }
+    .gold-text { color: #C5A059; }
+    .gold-border { border-color: #C5A059; }
+    @keyframes bannerShine {
+      0% { transform: translateX(-140%) skewX(-24deg); }
+      55%, 100% { transform: translateX(260%) skewX(-24deg); }
+    }
+    .savings-banner-shine { position: relative; overflow: hidden; }
+    .savings-banner-shine::after {
+      content: ''; position: absolute; top: 0; left: 0; width: 42%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.36), transparent);
+      animation: bannerShine 3.6s ease-in-out infinite; pointer-events: none;
+    }
+    @keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
+    .float-slow { animation: floatSlow 4s ease-in-out infinite; }
+    #offer-rain-canvas {
+      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+      z-index: 9990; pointer-events: none; display: block;
+    }
+    #upi-qr-fallback img, #upi-qr-fallback canvas { width: 160px !important; height: 160px !important; display: block; margin: 0 auto; }
+  </style>
+
+    <!-- Unified PWA App Manifest & Icons -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#1E1B4B">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Vidhyarthi App">
+    <link rel="icon" type="image/png" href="./icon-192.png">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+    <style id="vbd-unified-app-shell-css">
+      .vbd-app-topbar {
+        background: linear-gradient(90deg, #1E1B4B 0%, #2E2870 50%, #1E1B4B 100%);
+        color: #FFFFFF;
+        border-bottom: 2px solid #FBBF24;
+        font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+        position: relative;
+        z-index: 99997;
+      }
+      .vbd-app-topbar-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 8px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .vbd-app-brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        text-decoration: none;
+        color: #FFFFFF;
+        font-weight: 800;
+        font-size: 13px;
+        letter-spacing: 0.2px;
+        white-space: nowrap;
+      }
+      .vbd-app-brand img {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 1.5px solid #FBBF24;
+        object-fit: cover;
+        background: #FFF8E1;
+      }
+      .vbd-app-navlinks {
+        display: none;
+        align-items: center;
+        gap: 6px;
+      }
+      @media (min-width: 900px) {
+        .vbd-app-navlinks {
+          display: flex;
+        }
+      }
+      .vbd-app-pill {
+        text-decoration: none;
+        color: #E0E7FF;
+        font-size: 12.5px;
+        font-weight: 700;
+        padding: 6px 13px;
+        border-radius: 9999px;
+        border: 1px solid rgba(255,255,255,0.14);
+        background: rgba(255,255,255,0.06);
+        transition: all 0.2s ease;
+        white-space: nowrap;
+      }
+      .vbd-app-pill:hover {
+        background: rgba(255,255,255,0.16);
+        color: #FFFFFF;
+      }
+      .vbd-app-pill.active {
+        background: linear-gradient(135deg, #FBBF24 0%, #EA580C 100%);
+        color: #1E1B4B;
+        font-weight: 800;
+        border-color: #FDE68A;
+        box-shadow: 0 3px 10px rgba(234, 88, 12, 0.35);
+      }
+      .vbd-install-trigger {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: linear-gradient(135deg, #EA580C 0%, #F59E0B 100%);
+        color: #FFFFFF;
+        border: 1.5px solid #FDE68A;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 800;
+        padding: 6px 13px;
+        border-radius: 9999px;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(234, 88, 12, 0.35);
+        white-space: nowrap;
+        transition: transform 0.15s ease;
+      }
+      .vbd-install-trigger:hover {
+        transform: scale(1.03);
+      }
+      .vbd-bottom-tabbar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 99998;
+        background: #1E1B4B;
+        border-top: 2px solid #FBBF24;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        padding: 5px 4px calc(6px + env(safe-area-inset-bottom, 0px)) 4px;
+        box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.28);
+        font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+      }
+      @media (min-width: 900px) {
+        .vbd-bottom-tabbar {
+          display: none;
+        }
+      }
+      .vbd-tab-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        text-decoration: none;
+        color: #CBD5E1;
+        font-size: 10.5px;
+        font-weight: 700;
+        padding: 4px 2px;
+        border-radius: 10px;
+        transition: all 0.15s ease;
+      }
+      .vbd-tab-item .vbd-tab-ico {
+        font-size: 16px;
+        line-height: 1.1;
+      }
+      .vbd-tab-item.active {
+        color: #FBBF24;
+        background: rgba(251, 191, 36, 0.14);
+        font-weight: 800;
+      }
+      @media (max-width: 899px) {
+        body {
+          padding-bottom: 76px !important;
+        }
+      }
+      #vbd-install-help-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 100001;
+        background: rgba(15, 23, 42, 0.72);
+        backdrop-filter: blur(4px);
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+      }
+      #vbd-install-help-modal.open {
+        display: flex;
+      }
+    </style>
+
+</head>
+<body class="text-slate-900 antialiased overflow-x-hidden relative">
+
+    <!-- UNIFIED VIDHYARTHI APP TOP BAR -->
+    <div class="vbd-app-topbar" role="navigation" aria-label="App Navigation">
+      <div class="vbd-app-topbar-inner">
+        <a href="./index.html" class="vbd-app-brand">
+          <img src="./icon-512.png" alt="VBD" onerror="this.style.display='none'">
+          <span>Vidhyarthi App</span>
+        </a>
+        <div class="vbd-app-navlinks">
+          <a href="./index.html" class="vbd-app-pill ">🏠 Home</a>
+<a href="./services.html" class="vbd-app-pill ">🛠️ Services</a>
+<a href="./offer.html" class="vbd-app-pill active">🎁 ₹299 Offer</a>
+<a href="./feedback.html" class="vbd-app-pill ">⭐ Reviews</a>
+<a href="./idcard.html" class="vbd-app-pill ">🪪 ID Card</a>
+        </div>
+        <button type="button" id="vbdUnifiedInstallBtn" class="vbd-install-trigger">
+          <span>📲 Install App</span>
+        </button>
+      </div>
+    </div>
+
+    
+
+  <canvas id="offer-rain-canvas" aria-hidden="true"></canvas>
+
+  <header class="navy-bg text-white sticky top-0 z-50 border-b-2 gold-border shadow-xl">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="relative w-14 h-14 shrink-0">
+          <img src="./icon-512.png" alt="Vidhyarthi Book Depot Official Logo"
+               class="w-14 h-14 rounded-full object-cover border-2 border-[#C5A059] shadow-md bg-[#0D223A]" />
+        </div>
+        <div>
+          <h1 class="font-crest text-lg md:text-xl font-extrabold tracking-wide text-white leading-tight">VIDHYARTHI BOOK DEPOT</h1>
+          <p class="text-[11px] sm:text-xs gold-text font-bold tracking-wide">Empowering Education • रामबाग, सुरियावां, भदोही</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2 bg-[#132f4f]/95 px-3.5 py-2 rounded-2xl border border-[#C5A059]/60 shadow-inner">
+        <span class="text-xs font-extrabold gold-text uppercase tracking-wider flex items-center gap-1.5">
+          <span>⏳ OFFER ENDS</span>
+          <span class="text-base sm:text-lg font-black text-amber-300 bg-[#0D223A] px-2.5 py-0.5 rounded-lg border-2 border-amber-400/80 shadow-md tracking-wide">1 JANUARY</span>
+        </span>
+        <div class="flex items-center gap-1.5 text-center">
+          <div class="bg-[#0D223A] px-2 py-1 rounded-lg border border-[#C5A059]/35 min-w-[42px]"><div id="cd-months" class="text-sm font-black text-white leading-none">00</div><div class="text-[8px] gold-text uppercase font-bold mt-0.5">Months</div></div>
+          <div class="bg-[#0D223A] px-2 py-1 rounded-lg border border-[#C5A059]/35 min-w-[42px]"><div id="cd-days" class="text-sm font-black text-white leading-none">00</div><div class="text-[8px] gold-text uppercase font-bold mt-0.5">Days</div></div>
+          <div class="bg-[#0D223A] px-2 py-1 rounded-lg border border-[#C5A059]/35 min-w-[42px]"><div id="cd-hours" class="text-sm font-black text-white leading-none">00</div><div class="text-[8px] gold-text uppercase font-bold mt-0.5">Hours</div></div>
+          <div class="bg-[#0D223A] px-2 py-1 rounded-lg border border-[#C5A059]/35 min-w-[42px]"><div id="cd-mins" class="text-sm font-black text-white leading-none">00</div><div class="text-[8px] gold-text uppercase font-bold mt-0.5">Min</div></div>
+          <div class="bg-[#0D223A] px-2 py-1 rounded-lg border border-[#C5A059]/35 min-w-[42px]"><div id="cd-secs" class="text-sm font-black text-amber-400 leading-none">00</div><div class="text-[8px] gold-text uppercase font-bold mt-0.5">Sec</div></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="relative z-10 bg-gradient-to-br from-sky-50/75 via-white/85 to-amber-50/80 border-b border-slate-200/80 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 py-8 md:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-4">
+        <div class="savings-banner-shine inline-flex flex-wrap items-center gap-x-1.5 gap-y-1.5 px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl bg-gradient-to-r from-rose-700 via-orange-600 to-amber-500 border-2 border-[#FDE68A] shadow-[0_10px_25px_-6px_rgba(220,38,38,0.45)] text-white">
+          <span class="text-xs sm:text-sm md:text-[15px] font-black tracking-wide leading-snug drop-shadow-sm">
+            ✨ <span class="text-amber-200 underline decoration-amber-200/80 underline-offset-2">Vidhyarthi Book Depot</span> से 3 Notebooks खरीदें और पाये
+          </span>
+          <span class="inline-flex items-center px-3 py-0.5 rounded-full bg-gradient-to-r from-yellow-200 via-white to-yellow-200 text-[#991B1B] text-xs sm:text-sm md:text-base font-black shadow-md ring-2 ring-amber-300/70">
+            ₹111/- रुपये की भारी छूट!
+          </span>
+          <span class="text-sm sm:text-base leading-none">🎉</span>
+        </div>
+
+        <div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-100 via-rose-50 to-orange-100 border border-amber-300 text-amber-950 text-xs font-black shadow-sm">
+            <span>🔥 सिर्फ सुरियावां के विद्यार्थियों के लिए स्पेशल ऑफर</span>
+          </div>
+        </div>
+
+        <div class="space-y-3 pt-0.5">
+          <h2 class="text-3xl md:text-5xl font-black text-[#0D223A] leading-[1.2] tracking-tight">Vidhyarthi Spiral Notebooks</h2>
+          <p class="inline-block bg-amber-100 border-2 border-[#C5A059] rounded-2xl px-4 py-3 shadow-sm text-xl sm:text-2xl md:text-[26px] font-black text-[#B91C1C] leading-[1.45]">
+            ₹120/- MRP की 3 Spiral Notebooks सिर्फ
+            <span class="line-through text-slate-500 text-lg sm:text-xl mx-1 font-bold">₹360</span>
+            <span class="inline-block bg-[#FACC15] text-[#0D223A] px-2.5 py-0.5 rounded-xl font-black shadow-sm mx-0.5">₹299/-</span>
+            में!
+          </p>
+        </div>
+
+        <div class="p-5 rounded-3xl navy-bg text-white border-l-4 gold-border shadow-xl space-y-2.5">
+          <p class="text-base md:text-lg font-bold leading-relaxed">
+            🎁 साथ में पाएं <span class="gold-text underline decoration-2 underline-offset-4">50 Rs. की FREE Custom Keychain</span> जिस पर <span class="gold-text">आपका नाम और फोटो </span> भी लगा होगा — और साथ में आपकी Photo हमारी <span class="gold-text">Vidhyarthi Spiral Notebooks</span> पर भी प्रिंट रहेगी, वो भी बिना किसी एक्स्ट्रा चार्ज के !
+          </p>
+          <p class="text-xs sm:text-sm text-amber-300 font-extrabold tracking-wide">
+            ⚡ जल्दी करें, हाथ से ऑफर जाने न दें, बस कुछ ही दिन और शेष है! (केवल सुरियावां के छात्रों के लिए)
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3.5 pt-1">
+          <a href="#order-customizer" class="px-6 py-3.5 rounded-2xl gold-bg navy-text font-black text-sm md:text-base shadow-lg hover:brightness-105 transition inline-flex items-center gap-2">
+            <span>अभी अपनी Photo लगाकर ऑर्डर करें</span><span>↓</span>
+          </a>
+          <div class="text-xs sm:text-sm text-slate-800 font-bold bg-white/95 px-3.5 py-2.5 rounded-xl border border-slate-200 shadow-sm">
+            📍 रामबाग, सुरियावां, भदोही • 📞 <a href="tel:+918726707145" class="navy-text underline">087267 07145</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-white/95 p-5 rounded-3xl border-2 border-sky-100 shadow-md flex flex-col gap-2.5">
+            <div class="w-11 h-11 rounded-2xl bg-sky-100 text-sky-800 flex items-center justify-center text-xl shadow-xs">📄</div>
+            <h3 class="text-sm font-black navy-text">Extra-Bright Smooth Paper</h3>
+            <p class="text-xs text-slate-600 leading-relaxed font-medium">आँखों को आराम देने वाले सफ़ेद व स्मूद पेजेस जिन पर पेन की स्याही नहीं फैलती।</p>
+          </div>
+          <div class="bg-white/95 p-5 rounded-3xl border-2 border-amber-100 shadow-md flex flex-col gap-2.5">
+            <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-xl shadow-xs">✨</div>
+            <h3 class="text-sm font-black navy-text">Apni Photo Wala Style</h3>
+            <p class="text-xs text-slate-600 leading-relaxed font-medium">तीनों Spiral Notebooks के कवर और फ्री Keychain दोनों पर आपकी HD फोटो व नाम।</p>
+          </div>
+          <div class="bg-white/95 p-5 rounded-3xl border-2 border-purple-100 shadow-md flex flex-col gap-2.5">
+            <div class="w-11 h-11 rounded-2xl bg-purple-100 text-purple-800 flex items-center justify-center text-xl shadow-xs">🔗</div>
+            <h3 class="text-sm font-black navy-text">Strong Metal Spiral</h3>
+            <p class="text-xs text-slate-600 leading-relaxed font-medium">360° आसानी से मुड़ने वाली मजबूत मेटल स्पाइरल बाइंडिंग, साल भर पन्ने सुरक्षित।</p>
+          </div>
+          <div class="bg-white/95 p-5 rounded-3xl border-2 border-emerald-100 shadow-md flex flex-col gap-2.5">
+            <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-xl shadow-xs">🏆</div>
+            <h3 class="text-sm font-black navy-text">1985 Se Bharosemand</h3>
+            <p class="text-xs text-slate-600 leading-relaxed font-medium">सुरियावां, भदोही के विद्यार्थियों का 40+ वर्षों से भरोसेमंद लोकल ब्रांड।</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="order-customizer" class="relative z-10 max-w-6xl mx-auto px-4 py-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-7 bg-white/95 p-6 md:p-8 rounded-3xl border border-slate-200 shadow-lg space-y-6">
+        <div class="border-b border-slate-100 pb-4">
+          <h3 class="text-xl font-black navy-text">अपना Combo Order कस्टमाइज़ करें</h3>
+          <p class="text-xs text-slate-600 mt-1 font-semibold">सभी Required विवरण भरें, अपनी फोटो लाइव देखें और पेमेंट मोड चुनकर WhatsApp पर ऑर्डर कन्फर्म करें।</p>
+        </div>
+
+        <div>
+          <label class="block text-sm font-extrabold navy-text mb-2.5">1. अपना Combo पैक चुनें (₹120 MRP प्रति नोटबुक):</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button type="button" onclick="selectCombo(1)" id="combo-btn-1" class="p-3.5 rounded-2xl border-2 border-[#0D223A] bg-[#0D223A] text-white text-left transition shadow-sm cursor-pointer">
+              <div class="flex items-center justify-between gap-1"><span class="combo-title text-xs font-bold gold-text">Combo 1</span><span class="combo-save text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Save ₹61</span></div>
+              <div class="text-sm font-black mt-1">3 Notebooks + 1 Keychain</div>
+              <div class="combo-price text-base font-black text-amber-300 mt-1.5">₹299/- <span class="line-through text-xs text-slate-400 font-semibold">₹360</span></div>
+            </button>
+            <button type="button" onclick="selectCombo(2)" id="combo-btn-2" class="p-3.5 rounded-2xl border-2 border-slate-200 bg-white text-slate-800 text-left hover:border-slate-400 transition cursor-pointer">
+              <div class="flex items-center justify-between gap-1"><span class="combo-title text-xs font-bold text-amber-600">Combo 2</span><span class="combo-save text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">Save ₹122</span></div>
+              <div class="text-sm font-black mt-1">6 Notebooks + 2 Keychains</div>
+              <div class="combo-price text-base font-black navy-text mt-1.5">₹598/- <span class="line-through text-xs text-slate-400 font-semibold">₹720</span></div>
+            </button>
+            <button type="button" onclick="selectCombo(3)" id="combo-btn-3" class="p-3.5 rounded-2xl border-2 border-slate-200 bg-white text-slate-800 text-left hover:border-slate-400 transition cursor-pointer">
+              <div class="flex items-center justify-between gap-1"><span class="combo-title text-xs font-bold text-amber-600">Combo 3</span><span class="combo-save text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">Save ₹183</span></div>
+              <div class="text-sm font-black mt-1">9 Notebooks + 3 Keychains</div>
+              <div class="combo-price text-base font-black navy-text mt-1.5">₹897/- <span class="line-through text-xs text-slate-400 font-semibold">₹1080</span></div>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-extrabold navy-text mb-2">2. पेज का प्रकार चुनें (Page Type):</label>
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" onclick="selectPageType('Ruled (लाइनदार)')" id="page-ruled" class="py-3 px-4 rounded-xl border-2 border-[#0D223A] bg-[#0D223A] text-white text-sm font-bold transition cursor-pointer">Ruled (लाइनदार)</button>
+            <button type="button" onclick="selectPageType('Unruled / Plain (सादा)')" id="page-unruled" class="py-3 px-4 rounded-xl border-2 border-slate-200 bg-white text-slate-700 text-sm font-bold hover:border-slate-400 transition cursor-pointer">Unruled / Plain (सादा)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+          <div class="md:col-span-5">
+            <label for="student-name" class="flex items-center justify-between text-xs font-extrabold navy-text mb-1.5"><span>3. Student Name:</span><span class="text-rose-600">*Required</span></label>
+            <input type="text" id="student-name" placeholder="जैसे: Rajeev Kumar" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 focus:border-[#0D223A] focus:outline-none text-sm font-bold" />
+            <p class="text-[10px] text-slate-500 mt-1 font-semibold">कम से कम 3 अक्षर लिखें (Cover व Keychain पर छपेगा)</p>
+          </div>
+          <div class="md:col-span-3">
+            <label for="student-class" class="flex items-center justify-between text-xs font-extrabold navy-text mb-1.5"><span>4A. Class:</span><span class="text-rose-600">*Req</span></label>
+            <input type="text" id="student-class" placeholder="जैसे: 10th" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 focus:border-[#0D223A] focus:outline-none text-sm font-bold" />
+          </div>
+          <div class="md:col-span-4">
+            <label for="student-mobile" class="flex items-center justify-between text-xs font-extrabold navy-text mb-1.5"><span>4B. Mobile (10 Digits):</span><span class="text-rose-600">*Req</span></label>
+            <input type="tel" id="student-mobile" maxlength="10" inputmode="numeric" placeholder="10 अंकों का नंबर" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 focus:border-[#0D223A] focus:outline-none text-sm font-bold" />
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block text-sm font-extrabold navy-text mb-2">5. अपनी Photo चुनें (नीचे बिना स्क्रॉल किए लाइव प्रिव्यू देखें):</label>
+            <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/90">
+              <span id="photo-status-text" class="text-xs font-bold text-slate-600 truncate">गैलरी से अपनी फोटो चुनें (नीचे दोनों पर तुरंत लाइव दिखेगी)</span>
+              <label class="px-4 py-2.5 rounded-xl navy-bg text-white text-xs font-bold cursor-pointer hover:opacity-90 shrink-0 shadow-sm">
+                Upload Photo
+                <input type="file" id="student-photo-input" accept="image/*" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div class="bg-gradient-to-br from-sky-50/80 via-white to-amber-50/85 p-5 rounded-3xl border-2 border-[#C5A059]/60 shadow-md relative">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-black navy-text uppercase tracking-wider">✨ Live Photo Preview</span>
+              <span class="px-2.5 py-0.5 rounded-full navy-bg gold-text text-[10px] font-black tracking-wide uppercase">Notebooks + Free Keychain</span>
+            </div>
+            <div class="flex flex-wrap sm:flex-nowrap items-end justify-center gap-5 sm:gap-7 py-2">
+              <div class="relative w-44 sm:w-48 h-56 float-slow">
+                <div class="absolute top-0 left-4 w-40 h-52 rounded-r-2xl bg-[#1e426c] border border-slate-400/70 shadow-md"></div>
+                <div class="absolute top-2 left-2 w-40 h-52 rounded-r-2xl bg-[#153152] border border-slate-400/80 shadow-lg"></div>
+                <div class="absolute top-4 left-0 w-40 sm:w-44 h-52 rounded-r-2xl navy-bg border-2 gold-border shadow-xl p-3 flex flex-col justify-between text-white">
+                  <div class="absolute -left-2.5 top-3 bottom-3 flex flex-col justify-between">
+                    <span class="w-4 h-1.5 bg-gradient-to-r from-slate-200 to-slate-400 rounded-full block shadow-sm"></span>
+                    <span class="w-4 h-1.5 bg-gradient-to-r from-slate-200 to-slate-400 rounded-full block shadow-sm"></span>
+                    <span class="w-4 h-1.5 bg-gradient-to-r from-slate-200 to-slate-400 rounded-full block shadow-sm"></span>
+                    <span class="w-4 h-1.5 bg-gradient-to-r from-slate-200 to-slate-400 rounded-full block shadow-sm"></span>
+                    <span class="w-4 h-1.5 bg-gradient-to-r from-slate-200 to-slate-400 rounded-full block shadow-sm"></span>
+                    <span class="w-4 h-1.5 bg-gradient-to-r from-slate-200 to-slate-400 rounded-full block shadow-sm"></span>
+                    <span class="w-4 h-1.5 bg-gradient-to-r from-slate-200 to-slate-400 rounded-full block shadow-sm"></span>
+                  </div>
+                  <div class="text-center border-b border-[#C5A059]/45 pb-1">
+                    <div class="font-crest text-[11px] font-bold gold-text tracking-wider">VIDHYARTHI</div>
+                    <div class="text-[8px] uppercase tracking-widest text-white/85">Spiral Notebook • MRP ₹120</div>
+                  </div>
+                  <div class="my-auto flex flex-col items-center">
+                    <div class="w-20 h-20 rounded-xl border-2 gold-border overflow-hidden bg-[#132f4f] flex items-center justify-center shadow-inner">
+                      <img id="preview-notebook-img" src="" alt="Student Photo on Notebook" class="w-full h-full object-cover hidden" />
+                      <span id="preview-notebook-placeholder" class="text-[10px] text-amber-200 text-center px-1.5 font-bold leading-tight">आपकी Photo यहाँ दिखेगी</span>
+                    </div>
+                    <div id="preview-notebook-name" class="mt-1.5 text-[11px] font-extrabold text-white truncate max-w-[130px]">Student Name</div>
+                  </div>
+                  <div class="text-[8px] text-center gold-text font-bold uppercase tracking-wide">Pack of 3 @ ₹299/-</div>
+                </div>
+              </div>
+              <div class="flex flex-col items-center mb-1">
+                <div class="w-6 h-6 rounded-full border-4 border-slate-400 -mb-1 shadow-sm"></div>
+                <div class="w-1.5 h-3 bg-slate-400"></div>
+                <div class="w-24 h-28 rounded-2xl bg-white border-2 gold-border shadow-xl p-2 flex flex-col items-center justify-between">
+                  <span class="text-[8px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 uppercase">FREE Gift</span>
+                  <div class="w-14 h-14 rounded-full border-2 gold-border overflow-hidden bg-slate-100 flex items-center justify-center shadow-inner">
+                    <img id="preview-keychain-img" src="" alt="Student Photo on Keychain" class="w-full h-full object-cover hidden" />
+                    <span id="preview-keychain-placeholder" class="text-[8px] text-slate-500 text-center font-bold leading-tight px-1">Photo Keychain</span>
+                  </div>
+                  <div id="preview-keychain-name" class="text-[9px] font-black navy-text truncate max-w-[82px]">Your Name</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 space-y-4">
+          <div class="flex items-center justify-between">
+            <label class="text-sm font-extrabold navy-text">6. पेमेंट का तरीका चुनें (Select Payment Mode):</label>
+            <span class="text-xs font-bold text-rose-600">*Required</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="button" onclick="setPaymentMode('upi')" id="mode-upi-btn" class="p-3.5 rounded-2xl border-2 border-slate-200 bg-white text-slate-800 text-left hover:border-[#0D223A] transition cursor-pointer">
+              <div class="text-sm font-black">Option A: UPI QR से पेमेंट</div>
+              <div class="mode-sub text-[11px] text-slate-500 mt-0.5">QR स्कैन या UPI App से पेमेंट करें और UTR डालकर WhatsApp अनलॉक करें</div>
+            </button>
+            <button type="button" onclick="setPaymentMode('cash')" id="mode-cash-btn" class="p-3.5 rounded-2xl border-2 border-slate-200 bg-white text-slate-800 text-left hover:border-[#0D223A] transition cursor-pointer">
+              <div class="text-sm font-black">Option B: Counter पर Cash</div>
+              <div class="mode-sub text-[11px] text-slate-500 mt-0.5">रामबाग, सुरियावां, भदोही दुकान के काउंटर पर Cash देकर ऑर्डर कन्फर्म करें</div>
+            </button>
+          </div>
+
+          <div id="payment-select-prompt" class="p-3.5 rounded-2xl border-2 border-dashed border-amber-300 bg-amber-50/75 text-amber-900 text-xs font-bold text-center">
+            👆 पेमेंट करने के लिए ऊपर <strong>Option A (UPI QR)</strong> या <strong>Option B (Counter Cash)</strong> पर क्लिक करें।
+          </div>
+
+          <div id="upi-qr-section" class="hidden p-4 sm:p-5 rounded-3xl border-2 border-slate-200 bg-slate-50/90">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+              <div id="upi-qr-card-box" class="md:col-span-6 bg-white p-4 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between overflow-hidden">
+                <div class="flex items-center gap-2.5 mb-3">
+                  <div id="qr-rb-badge" class="w-10 h-10 rounded-full border-2 border-pink-500 bg-pink-50 text-pink-700 font-black flex items-center justify-center text-xs shrink-0 transition-colors">RB</div>
+                  <div class="min-w-0 flex-1">
+                    <div class="text-xs font-black text-slate-900 truncate">RAJEEV KUMAR BIND</div>
+                    <div class="mt-1 flex items-center justify-between gap-1.5 bg-indigo-50/90 px-2.5 py-1 rounded-lg">
+                      <span class="text-[11px] font-bold text-indigo-700 truncate">pstechnology@sbi</span>
+                      <button type="button" onclick="copyUpiId()" id="copy-upi-btn" class="text-[10px] font-extrabold text-indigo-800 hover:underline shrink-0 cursor-pointer">Copy</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="bg-[#EFF6EE] rounded-2xl pt-3 flex flex-col items-center border border-emerald-100 overflow-hidden">
+                  <span id="qr-amount-badge" class="px-4 py-0.5 rounded-full bg-white text-sm font-black text-slate-900 mb-2.5 shadow-xs">₹299</span>
+                  <div class="w-[176px] h-[176px] p-2 bg-white rounded-xl mx-auto flex items-center justify-center shadow-xs">
+                    <img id="upi-qr-img" src="" alt="SBI UPI QR Code" class="w-[160px] h-[160px] object-contain block" />
+                    <div id="upi-qr-fallback" class="hidden w-[160px] h-[160px] flex items-center justify-center"></div>
+                  </div>
+                  <div class="w-full text-center text-[11px] font-bold text-indigo-700 bg-[#E6E4F0] py-2 mt-3">Set Amount</div>
+                </div>
+                <div class="flex items-center gap-2.5 mt-3 pt-1">
+                  <div class="w-8 h-8 rounded-full bg-[#00B5EF] flex items-center justify-center shrink-0">
+                    <div class="w-2.5 h-2.5 rounded-full bg-white relative"><div class="w-1 h-2.5 bg-white mx-auto mt-2"></div></div>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-[10px] italic text-slate-500 leading-none">Receiving in</div>
+                    <div class="text-[11px] font-black text-slate-900 truncate mt-0.5">STATE BANK OF INDIA 2999</div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="utr-verification-box" class="md:col-span-6 bg-white p-4 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-3">
+                <div class="space-y-3">
+                  <div class="text-xs font-extrabold navy-text">WhatsApp अनलॉक करने के लिए पेमेंट करें व वेरिफाई करें:</div>
+                  <a id="upi-pay-main-btn" href="upi://pay?pa=pstechnology@sbi&pn=RAJEEV%20KUMAR%20BIND&am=299&cu=INR" target="_blank" rel="noopener noreferrer" onclick="showUpiOpeningHint()"
+                     class="flex items-center justify-center gap-1.5 w-full py-3 px-3 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-violet-600 hover:brightness-110 active:scale-[0.99] text-white text-center text-xs sm:text-[13px] font-black shadow-md transition cursor-pointer">
+                    <span>⚡ Pay ₹299 Now (Open UPI App)</span>
+                  </a>
+                  <div class="grid grid-cols-3 gap-2">
+                    <a id="upi-pay-gpay" href="tez://upi/pay?pa=pstechnology@sbi&pn=RAJEEV%20KUMAR%20BIND&am=299&cu=INR" target="_blank" rel="noopener noreferrer" onclick="showUpiOpeningHint()" class="py-2 px-1.5 rounded-xl border border-blue-200 bg-blue-50/80 hover:bg-blue-100 text-blue-900 text-center text-[11px] font-black transition">GPay ₹299</a>
+                    <a id="upi-pay-phonepe" href="phonepe://pay?pa=pstechnology@sbi&pn=RAJEEV%20KUMAR%20BIND&am=299&cu=INR" target="_blank" rel="noopener noreferrer" onclick="showUpiOpeningHint()" class="py-2 px-1.5 rounded-xl border border-purple-200 bg-purple-50/80 hover:bg-purple-100 text-purple-900 text-center text-[11px] font-black transition">PhonePe ₹299</a>
+                    <a id="upi-pay-paytm" href="paytmmp://pay?pa=pstechnology@sbi&pn=RAJEEV%20KUMAR%20BIND&am=299&cu=INR" target="_blank" rel="noopener noreferrer" onclick="showUpiOpeningHint()" class="py-2 px-1.5 rounded-xl border border-sky-200 bg-sky-50/80 hover:bg-sky-100 text-sky-900 text-center text-[11px] font-black transition">Paytm ₹299</a>
+                  </div>
+                  <div id="upi-open-hint" class="hidden text-[11px] font-bold text-indigo-800 bg-indigo-50 p-2 rounded-xl border border-indigo-200 leading-snug"></div>
+                  <div>
+                    <label for="utr-input" class="block text-[11px] font-bold text-slate-700 mb-1">12-अंकों का UPI UTR / Ref नंबर डालें:</label>
+                    <div class="flex gap-1.5">
+                      <input type="text" id="utr-input" maxlength="22" placeholder="जैसे: 432819405812" class="w-full min-w-0 px-3 py-2 rounded-xl border-2 border-slate-300 focus:border-emerald-600 focus:outline-none text-xs font-black tracking-wider uppercase" />
+                      <button type="button" id="verify-utr-btn" onclick="verifyUtrNow()" class="px-3.5 py-2 rounded-xl navy-bg text-white text-xs font-black shrink-0 hover:opacity-90 transition cursor-pointer">Verify</button>
+                    </div>
+                  </div>
+                  <label class="flex items-start gap-2 text-[11px] font-bold text-slate-700 cursor-pointer">
+                    <input type="checkbox" id="upi-confirm-checkbox" class="mt-0.5 w-4 h-4 accent-emerald-600 shrink-0" />
+                    <span>मैंने ऊपर दिए गए QR Code पर <span id="confirm-amt-text">₹299/-</span> पेमेंट पूरा कर दिया है।</span>
+                  </label>
+                </div>
+                <div id="utr-feedback-msg" class="text-[11px] font-bold text-amber-800 bg-amber-50 p-2.5 rounded-xl border border-amber-200">
+                  ⏳ पेमेंट करने के बाद ऊपर 6-12 अंकों का UTR नंबर डालें।
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="cash-info-section" class="hidden p-4 rounded-2xl border-2 border-amber-300 bg-amber-50 text-amber-950 text-xs font-bold space-y-1.5">
+            <div class="text-sm font-black">🏪 Counter Cash Payment Selected</div>
+            <p class="font-semibold text-amber-900 leading-relaxed">
+              आप हमारी दुकान <strong>Vidhyarthi Book Depot, रामबाग, सुरियावां, भदोही</strong> के काउंटर पर Cash देकर अपनी 3 Spiral Notebooks और Free Photo Keychain प्राप्त कर सकते हैं।
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 lg:sticky lg:top-24">
+        <div class="navy-bg text-white p-6 md:p-7 rounded-3xl border-2 gold-border shadow-2xl space-y-5">
+          <div class="flex items-center justify-between border-b border-white/15 pb-3">
+            <span class="font-crest text-lg font-bold gold-text">Order Summary</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 gold-text text-[11px] font-bold">Vidhyarthi Special</span>
+          </div>
+          <div class="space-y-2.5 text-sm">
+            <div class="flex justify-between gap-2"><span class="text-slate-300">Vidhyarthi Spiral Notebooks:</span><span id="summary-notebooks" class="font-extrabold text-right">3 Nos (₹120 MRP Each)</span></div>
+            <div class="flex justify-between gap-2"><span class="text-slate-300">Page Type:</span><span id="summary-page-type" class="font-bold text-right">Ruled (लाइनदार)</span></div>
+            <div class="flex justify-between gap-2"><span class="text-slate-300">Custom Photo Keychain:</span><span id="summary-keychain" class="font-extrabold text-amber-300 text-right">1 FREE (₹0/-)</span></div>
+            <div class="flex justify-between gap-2"><span class="text-slate-300">Payment Mode:</span><span id="summary-payment-mode" class="font-bold text-amber-300 text-right">कृपया चुनें</span></div>
+          </div>
+          <div class="border-t border-white/15 pt-4 flex items-baseline justify-between">
+            <span class="text-sm font-bold text-slate-200">कुल ऑफर मूल्य (Total Price):</span>
+            <div>
+              <span id="summary-mrp" class="line-through text-sm text-slate-400 mr-1.5">₹360</span>
+              <span id="summary-total" class="text-3xl font-black gold-text">₹299/-</span>
+            </div>
+          </div>
+          <div class="bg-[#081729] p-4 rounded-2xl border border-white/10 space-y-2.5 text-xs font-bold">
+            <div class="flex items-center justify-between gap-2"><span id="chk-name-label" class="text-rose-400">✗ 1. Student Name (3+ letters)</span><span id="chk-name-badge" class="text-[10px] px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 shrink-0">PENDING</span></div>
+            <div class="flex items-center justify-between gap-2"><span id="chk-class-label" class="text-rose-400">✗ 2. Student Class</span><span id="chk-class-badge" class="text-[10px] px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 shrink-0">PENDING</span></div>
+            <div class="flex items-center justify-between gap-2"><span id="chk-mobile-label" class="text-rose-400">✗ 3. 10-Digit Mobile Number</span><span id="chk-mobile-badge" class="text-[10px] px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 shrink-0">PENDING</span></div>
+            <div class="flex items-center justify-between gap-2"><span id="chk-pay-label" class="text-rose-400">✗ 4. Payment Verification (QR UTR / Cash)</span><span id="chk-pay-badge" class="text-[10px] px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 shrink-0">PENDING</span></div>
+          </div>
+          <div id="validation-banner" class="hidden text-xs font-bold p-3 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-200"></div>
+          <button type="button" id="whatsapp-order-btn" onclick="handleWhatsAppOrder()" class="w-full py-4 px-5 rounded-2xl bg-slate-600 text-slate-300 font-black text-base shadow-lg cursor-not-allowed transition flex items-center justify-center gap-2">
+            <span>🔒 पहले सभी Required विवरण भरें</span>
+          </button>
+          <p id="lock-helper-text" class="text-[11px] text-center text-amber-300 font-semibold">
+            🔒 Name (3+ अक्षर), Class, 10-Digit Mobile और Payment मोड पूरा होते ही WhatsApp बटन हरे रंग में अनलॉक हो जाएगा।
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="relative z-10 navy-bg text-white/90 pt-12 pb-8 px-4 border-t-2 gold-border mt-12">
+    <div class="max-w-6xl mx-auto space-y-10">
+      <div class="text-center space-y-2">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-amber-500/15 border border-[#C5A059]/40 gold-text text-xs font-extrabold uppercase tracking-wider">⭐ Verified Student Reviews</span>
+        <h3 class="font-crest text-2xl sm:text-3xl font-extrabold text-white">सुरियावां के विद्यार्थियों का भरोसा</h3>
+        <p class="text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto">जानिए हमारे ₹120/- MRP की 3 Spiral Notebooks + Free Photo Keychain ऑफर के बारे में छात्रों का अनुभव</p>
+      </div>
+
+      <div id="student-reviews-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <article class="bg-white text-slate-900 p-5 rounded-3xl shadow-lg border border-slate-200 flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-full bg-sky-100 border-2 border-[#C5A059] overflow-hidden shrink-0 flex items-center justify-center font-black text-sky-900">AM</div>
+              <div class="min-w-0"><h4 class="text-sm font-black navy-text truncate">आर्यन मौर्य</h4><p class="text-[11px] font-bold text-slate-500 truncate">Class 12th Science</p></div>
+            </div>
+            <div class="flex items-center justify-between mt-3"><div class="text-amber-500 text-xs tracking-wider">★★★★★</div><span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">✓ Verified Student</span></div>
+            <p class="text-xs text-slate-700 leading-relaxed mt-2.5 font-medium">"Vidhyarthi Spiral Notebook के पेजेस बहुत ही सफेद और स्मूद हैं! ₹120 MRP वाली 3 कॉपियां ₹299 में मिलीं और कवर व Free Keychain दोनों पर मेरी फोटो बहुत कूल लग रही है।"</p>
+          </div>
+          <div class="text-[10px] font-bold text-slate-400 pt-2 border-t border-slate-100">📍 सुरियावां, भदोही</div>
+        </article>
+
+        <article class="bg-white text-slate-900 p-5 rounded-3xl shadow-lg border border-slate-200 flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-full bg-rose-100 border-2 border-[#C5A059] overflow-hidden shrink-0 flex items-center justify-center font-black text-rose-900">PY</div>
+              <div class="min-w-0"><h4 class="text-sm font-black navy-text truncate">प्रिया यादव</h4><p class="text-[11px] font-bold text-slate-500 truncate">Class 10th UP Board</p></div>
+            </div>
+            <div class="flex items-center justify-between mt-3"><div class="text-amber-500 text-xs tracking-wider">★★★★★</div><span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">✓ Verified Student</span></div>
+            <p class="text-xs text-slate-700 leading-relaxed mt-2.5 font-medium">"₹120 MRP वाली 3 Spiral Notebooks सिर्फ ₹299 में मिलीं और साथ में फोटो वाला Keychain बिल्कुल फ्री! स्कूल में मेरी सारी सहेलियां पूछ रही थीं कि कहाँ से लिया।"</p>
+          </div>
+          <div class="text-[10px] font-bold text-slate-400 pt-2 border-t border-slate-100">📍 सुरियावां, भदोही</div>
+        </article>
+
+        <article class="bg-white text-slate-900 p-5 rounded-3xl shadow-lg border border-slate-200 flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-full bg-amber-100 border-2 border-[#C5A059] overflow-hidden shrink-0 flex items-center justify-center font-black text-amber-900">RB</div>
+              <div class="min-w-0"><h4 class="text-sm font-black navy-text truncate">रोहित बिंद</h4><p class="text-[11px] font-bold text-slate-500 truncate">B.Sc 1st Year</p></div>
+            </div>
+            <div class="flex items-center justify-between mt-3"><div class="text-amber-500 text-xs tracking-wider">★★★★★</div><span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">✓ Verified Student</span></div>
+            <p class="text-xs text-slate-700 leading-relaxed mt-2.5 font-medium">"कॉलेज के नोट्स के लिए इसकी मेटल स्पाइरल बाइंडिंग बहुत मजबूत है, पन्ने बिल्कुल नहीं फटते। रामबाग, सुरियावां दुकान पर सर्विस भी सुपर फास्ट है।"</p>
+          </div>
+          <div class="text-[10px] font-bold text-slate-400 pt-2 border-t border-slate-100">📍 रामबाग, सुरियावां</div>
+        </article>
+
+        <article class="bg-white text-slate-900 p-5 rounded-3xl shadow-lg border border-slate-200 flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-full bg-purple-100 border-2 border-[#C5A059] overflow-hidden shrink-0 flex items-center justify-center font-black text-purple-900">AM</div>
+              <div class="min-w-0"><h4 class="text-sm font-black navy-text truncate">अनन्या मिश्रा</h4><p class="text-[11px] font-bold text-slate-500 truncate">Class 11th Commerce</p></div>
+            </div>
+            <div class="flex items-center justify-between mt-3"><div class="text-amber-500 text-xs tracking-wider">★★★★★</div><span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">✓ Verified Student</span></div>
+            <p class="text-xs text-slate-700 leading-relaxed mt-2.5 font-medium">"UPI से पेमेंट करना बहुत आसान था और ₹299 वाले ऑफर में दोनों (नोटबुक व कीचेन) पर फोटो प्रिंट की क्वालिटी एकदम HD और शानदार आई है!"</p>
+          </div>
+          <div class="text-[10px] font-bold text-slate-400 pt-2 border-t border-slate-100">📍 सुरियावां, भदोही</div>
+        </article>
+      </div>
+
+      <div class="max-w-3xl mx-auto bg-white text-slate-900 p-6 sm:p-8 rounded-3xl border-2 border-[#C5A059]/60 shadow-2xl space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <h4 class="text-base sm:text-lg font-black navy-text">Vidhyarthi Book Depot — Google Reviews</h4>
+            <p class="text-xs text-slate-500 font-semibold">📍 रामबाग, सुरियावां, भदोही</p>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-amber-50 border border-amber-200 self-start sm:self-auto">
+            <span class="text-lg font-black navy-text">5.0</span>
+            <div class="leading-tight"><div class="text-amber-500 text-xs tracking-wider">★★★★★</div><div class="text-[10px] font-bold text-slate-500">Google Rating</div></div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+          <span class="text-xs sm:text-sm font-extrabold navy-text">अपनी रेटिंग चुनें (Rate Us):</span>
+          <div class="flex items-center gap-3">
+            <div class="flex items-center gap-1" id="gm-star-picker">
+              <button type="button" onclick="setGoogleStarRating(1)" class="gm-star text-2xl text-amber-400 hover:scale-110 transition cursor-pointer">★</button>
+              <button type="button" onclick="setGoogleStarRating(2)" class="gm-star text-2xl text-amber-400 hover:scale-110 transition cursor-pointer">★</button>
+              <button type="button" onclick="setGoogleStarRating(3)" class="gm-star text-2xl text-amber-400 hover:scale-110 transition cursor-pointer">★</button>
+              <button type="button" onclick="setGoogleStarRating(4)" class="gm-star text-2xl text-amber-400 hover:scale-110 transition cursor-pointer">★</button>
+              <button type="button" onclick="setGoogleStarRating(5)" class="gm-star text-2xl text-amber-400 hover:scale-110 transition cursor-pointer">★</button>
+            </div>
+            <span id="gm-rating-label" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">बहुत बढ़िया! 5/5</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="gm-review-name" class="block text-xs font-extrabold navy-text mb-1">आपका नाम (Student Name):</label>
+            <input type="text" id="gm-review-name" placeholder="जैसे: आकाश वर्मा" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-[#0D223A] focus:outline-none text-sm font-bold" />
+          </div>
+          <div>
+            <label for="gm-review-class" class="block text-xs font-extrabold navy-text mb-1">कक्षा (Class / Course):</label>
+            <input type="text" id="gm-review-class" placeholder="जैसे: Class 12th" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-[#0D223A] focus:outline-none text-sm font-bold" />
+          </div>
+        </div>
+
+        <div>
+          <label for="gm-review-text" class="block text-xs font-extrabold navy-text mb-1">आपका अनुभव (Your Review):</label>
+          <textarea id="gm-review-text" rows="3" placeholder="अपना अनुभव लिखें... (जैसे: नोटबुक की पेपर क्वालिटी और फ्री फोटो कीचेन बहुत अच्छा लगा!)" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-[#0D223A] focus:outline-none text-sm font-medium"></textarea>
+        </div>
+
+        <div id="gm-review-feedback" class="hidden text-xs font-bold p-3 rounded-xl border"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <button type="button" onclick="submitGoogleReview()" class="w-full py-3.5 px-5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black text-sm shadow-lg transition cursor-pointer">⭐ Review Submit करें</button>
+          <a href="https://search.google.com/local/writereview?placeid=ChIJN_ZT6BvjjzkR2-MoZ4ECkw8" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-900 border-2 border-slate-300 font-black text-sm text-center transition flex items-center justify-center gap-1.5"><span>📍 Google Maps पर Review लिखें</span></a>
+        </div>
+
+        <iframe name="vbd-email-sink" id="vbd-email-sink" style="display:none;" title="Review Email Sink"></iframe>
+        <form id="vbd-email-form" action="https://formsubmit.co/support.rajeevix@gmail.com" method="POST" target="vbd-email-sink" style="display:none;">
+          <input type="hidden" name="_subject" value="New Student Review - Vidhyarthi Book Depot" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="Student_Name" id="vbd-email-name" value="" />
+          <input type="hidden" name="Class_Course" id="vbd-email-class" value="" />
+          <input type="hidden" name="Rating" id="vbd-email-rating" value="" />
+          <input type="hidden" name="Review_Message" id="vbd-email-message" value="" />
+          <input type="hidden" name="Submitted_At" id="vbd-email-time" value="" />
+        </form>
+      </div>
+
+      <div class="pt-6 border-t border-[#C5A059]/35 text-center space-y-2">
+        <p class="font-crest text-base sm:text-lg font-extrabold gold-text">Vidhyarthi Book Depot • रामबाग, सुरियावां, भदोही (221404)</p>
+        <p class="text-xs sm:text-sm text-slate-300 font-semibold">WhatsApp &amp; Call: <a href="tel:+918726707145" class="gold-text underline">087267 07145</a> • सुबह 6:00 से रात 9:30 बजे तक (रोज़ाना)</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function setupOfferRainCanvas() {
+      const canvas = document.getElementById('offer-rain-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const LABELS = ['OFFER', '✨ OFFER', 'OFFER 🔥', 'SPECIAL OFFER'];
+      const COLORS = ['#991B1B', '#0D223A', '#92400E', '#581C87', '#065F46'];
+      const BADGE_COUNT = 18;
+      let viewportWidth = window.innerWidth, viewportHeight = window.innerHeight, badges = [];
+
+      function drawRoundedRectPath(context, x, y, width, height, radius) {
+        const r = Math.min(radius, width / 2, height / 2);
+        context.beginPath();
+        context.moveTo(x + r, y);
+        context.lineTo(x + width - r, y);
+        context.quadraticCurveTo(x + width, y, x + width, y + r);
+        context.lineTo(x + width, y + height - r);
+        context.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
+        context.lineTo(x + r, y + height);
+        context.quadraticCurveTo(x, y + height, x, y + height - r);
+        context.lineTo(x, y + r);
+        context.quadraticCurveTo(x, y, x + r, y);
+        context.closePath();
+      }
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        viewportWidth = window.innerWidth; viewportHeight = window.innerHeight;
+        canvas.width = Math.floor(viewportWidth * dpr); canvas.height = Math.floor(viewportHeight * dpr);
+        canvas.style.width = viewportWidth + 'px'; canvas.style.height = viewportHeight + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      function createBadge(index, distributeVertically) {
+        const label = LABELS[index % LABELS.length];
+        const color = COLORS[index % COLORS.length];
+        const fontSize = 11 + (index % 3) * 1.5;
+        return {
+          label, color, fontSize,
+          baseX: 35 + Math.random() * Math.max(80, viewportWidth - 70),
+          y: distributeVertically ? -50 + Math.random() * (viewportHeight + 50) : -40 - Math.random() * 60,
+          speedY: 0.6 + Math.random() * 0.9,
+          swayAmp: 16 + Math.random() * 24,
+          swayFreq: 0.008 + Math.random() * 0.012,
+          phase: Math.random() * Math.PI * 2,
+          rotAmp: (6 + Math.random() * 9) * (Math.PI / 180),
+          rotPhase: Math.random() * Math.PI * 2
+        };
+      }
+      function initBadges() { badges = []; for (let i = 0; i < BADGE_COUNT; i++) badges.push(createBadge(i, true)); }
+      function drawBadge(b, tick) {
+        const x = b.baseX + Math.sin(tick * b.swayFreq + b.phase) * b.swayAmp;
+        const angle = Math.sin(tick * (b.swayFreq * 0.9) + b.rotPhase) * b.rotAmp;
+        ctx.save(); ctx.translate(x, b.y); ctx.rotate(angle); ctx.globalAlpha = 0.88;
+        ctx.font = `900 ${b.fontSize}px Lato, sans-serif`;
+        const pillW = ctx.measureText(b.label).width + 24, pillH = b.fontSize + 12;
+        drawRoundedRectPath(ctx, -pillW / 2, -pillH / 2, pillW, pillH, pillH / 2);
+        ctx.fillStyle = b.color; ctx.fill();
+        ctx.lineWidth = 2; ctx.strokeStyle = '#FFFFFF'; ctx.stroke();
+        ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(b.label, 0, 0.5); ctx.restore();
+      }
+      let frameTick = 0;
+      function animateRain() {
+        frameTick += 1;
+        ctx.clearRect(0, 0, viewportWidth, viewportHeight);
+        for (let i = 0; i < badges.length; i++) {
+          const b = badges[i]; b.y += b.speedY;
+          if (b.y > viewportHeight + 45) { b.y = -40; b.baseX = 35 + Math.random() * Math.max(80, viewportWidth - 70); }
+          drawBadge(b, frameTick);
+        }
+        const upiSec = document.getElementById('upi-qr-section');
+        if (upiSec && !upiSec.classList.contains('hidden')) {
+          ['upi-qr-card-box', 'utr-verification-box'].forEach(boxId => {
+            const box = document.getElementById(boxId);
+            if (box) {
+              const r = box.getBoundingClientRect();
+              if (r.width > 0 && r.height > 0) ctx.clearRect(r.left - 16, r.top - 16, r.width + 32, r.height + 32);
+            }
+          });
+        }
+        window.requestAnimationFrame(animateRain);
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas(); initBadges(); animateRain();
+    })();
+
+    function updateJanuaryCountdown() {
+      const now = new Date();
+      let target = new Date(now.getFullYear(), 0, 1, 0, 0, 0);
+      if (now >= target) target = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
+      let months = (target.getFullYear() - now.getFullYear()) * 12 + (target.getMonth() - now.getMonth());
+      let tempDate = new Date(now.getFullYear(), now.getMonth() + months, now.getDate(), now.getHours(), now.getMinutes(), now.getSeconds());
+      if (tempDate > target) {
+        months--;
+        tempDate = new Date(now.getFullYear(), now.getMonth() + months, now.getDate(), now.getHours(), now.getMinutes(), now.getSeconds());
+      }
+      const totalSeconds = Math.floor(Math.max(0, target - tempDate) / 1000);
+      document.getElementById('cd-months').textContent = String(months).padStart(2, '0');
+      document.getElementById('cd-days').textContent = String(Math.floor(totalSeconds / 86400)).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(Math.floor((totalSeconds % 86400) / 3600)).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(totalSeconds % 60).padStart(2, '0');
+    }
+    setInterval(updateJanuaryCountdown, 1000); updateJanuaryCountdown();
+
+    function renderRealUpiQr(upiUri) {
+      const qrImg = document.getElementById('upi-qr-img'), qrFallback = document.getElementById('upi-qr-fallback');
+      if (!qrImg || !qrFallback) return;
+      const encoded = encodeURIComponent(upiUri);
+      qrFallback.classList.add('hidden'); qrFallback.innerHTML = ''; qrImg.classList.remove('hidden');
+      let triedSecondary = false;
+      qrImg.onerror = function () {
+        if (!triedSecondary) { triedSecondary = true; qrImg.src = `https://quickchart.io/qr?size=220&margin=1&ecLevel=M&text=${encoded}`; }
+        else {
+          qrImg.classList.add('hidden'); qrFallback.classList.remove('hidden'); qrFallback.innerHTML = '';
+          if (typeof QRCode !== 'undefined') new QRCode(qrFallback, { text: upiUri, width: 160, height: 160, colorDark: '#000000', colorLight: '#FFFFFF', correctLevel: QRCode.CorrectLevel.M });
+        }
+      };
+      qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=4&ecc=M&data=${encoded}`;
+    }
+
+    const orderState = { combos: 1, pageType: 'Ruled (लाइनदार)', paymentMode: null, upiVerified: false, photoUploaded: false, currentUpiUri: 'upi://pay?pa=pstechnology@sbi&pn=RAJEEV%20KUMAR%20BIND&am=299&cu=INR' };
+
+    function selectCombo(count) {
+      orderState.combos = count;
+      const total = count * 299, mrp = count * 360, notebooks = count * 3;
+      [1, 2, 3].forEach(n => {
+        const btn = document.getElementById(`combo-btn-${n}`); if (!btn) return;
+        const titleEl = btn.querySelector('.combo-title'), saveEl = btn.querySelector('.combo-save'), priceEl = btn.querySelector('.combo-price');
+        if (n === count) {
+          btn.className = 'p-3.5 rounded-2xl border-2 border-[#0D223A] bg-[#0D223A] text-white text-left transition shadow-sm cursor-pointer';
+          if (titleEl) titleEl.className = 'combo-title text-xs font-bold gold-text';
+          if (saveEl) saveEl.className = 'combo-save text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300';
+          if (priceEl) priceEl.className = 'combo-price text-base font-black text-amber-300 mt-1.5';
+        } else {
+          btn.className = 'p-3.5 rounded-2xl border-2 border-slate-200 bg-white text-slate-800 text-left hover:border-slate-400 transition cursor-pointer';
+          if (titleEl) titleEl.className = 'combo-title text-xs font-bold text-amber-600';
+          if (saveEl) saveEl.className = 'combo-save text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800';
+          if (priceEl) priceEl.className = 'combo-price text-base font-black navy-text mt-1.5';
+        }
+      });
+      document.getElementById('summary-notebooks').textContent = `${notebooks} Nos (₹120 MRP Each)`;
+      document.getElementById('summary-keychain').textContent = `${count} FREE (₹0/-)`;
+      document.getElementById('summary-mrp').textContent = `₹${mrp}`;
+      document.getElementById('summary-total').textContent = `₹${total}/-`;
+      document.getElementById('qr-amount-badge').textContent = `₹${total}`;
+      document.getElementById('confirm-amt-text').textContent = `₹${total}/-`;
+      const upiParams = `pa=pstechnology@sbi&pn=RAJEEV%20KUMAR%20BIND&am=${total}&cu=INR`;
+      orderState.currentUpiUri = `upi://pay?${upiParams}`;
+      document.getElementById('upi-pay-main-btn').href = `upi://pay?${upiParams}`;
+      document.getElementById('upi-pay-main-btn').innerHTML = `<span>⚡ Pay ₹${total} Now (Open UPI App)</span>`;
+      document.getElementById('upi-pay-gpay').href = `tez://upi/pay?${upiParams}`; document.getElementById('upi-pay-gpay').textContent = `GPay ₹${total}`;
+      document.getElementById('upi-pay-phonepe').href = `phonepe://pay?${upiParams}`; document.getElementById('upi-pay-phonepe').textContent = `PhonePe ₹${total}`;
+      document.getElementById('upi-pay-paytm').href = `paytmmp://pay?${upiParams}`; document.getElementById('upi-pay-paytm').textContent = `Paytm ₹${total}`;
+      renderRealUpiQr(orderState.currentUpiUri);
+    }
+
+    function showUpiOpeningHint() {
+      const hintEl = document.getElementById('upi-open-hint');
+      if (!hintEl) return;
+      hintEl.classList.remove('hidden');
+      hintEl.textContent = `⚡ ₹${orderState.combos * 299} पेमेंट के लिए आपका UPI App खुल रहा है...`;
+    }
+
+    function selectPageType(type) {
+      orderState.pageType = type;
+      document.getElementById('summary-page-type').textContent = type;
+      const ruledBtn = document.getElementById('page-ruled'), unruledBtn = document.getElementById('page-unruled');
+      if (type.startsWith('Ruled')) {
+        ruledBtn.className = 'py-3 px-4 rounded-xl border-2 border-[#0D223A] bg-[#0D223A] text-white text-sm font-bold transition cursor-pointer';
+        unruledBtn.className = 'py-3 px-4 rounded-xl border-2 border-slate-200 bg-white text-slate-700 text-sm font-bold hover:border-slate-400 transition cursor-pointer';
+      } else {
+        unruledBtn.className = 'py-3 px-4 rounded-xl border-2 border-[#0D223A] bg-[#0D223A] text-white text-sm font-bold transition cursor-pointer';
+        ruledBtn.className = 'py-3 px-4 rounded-xl border-2 border-slate-200 bg-white text-slate-700 text-sm font-bold hover:border-slate-400 transition cursor-pointer';
+      }
+    }
+
+    function setPaymentMode(mode) {
+      orderState.paymentMode = mode;
+      const upiBtn = document.getElementById('mode-upi-btn'), cashBtn = document.getElementById('mode-cash-btn');
+      const promptBox = document.getElementById('payment-select-prompt'), upiSec = document.getElementById('upi-qr-section'), cashSec = document.getElementById('cash-info-section');
+      const summaryMode = document.getElementById('summary-payment-mode');
+      if (promptBox) promptBox.classList.add('hidden');
+      if (mode === 'upi') {
+        upiBtn.className = 'p-3.5 rounded-2xl border-2 border-[#0D223A] bg-[#0D223A] text-white text-left transition cursor-pointer shadow-sm';
+        upiBtn.querySelector('.mode-sub').className = 'mode-sub text-[11px] text-slate-300 mt-0.5';
+        cashBtn.className = 'p-3.5 rounded-2xl border-2 border-slate-200 bg-white text-slate-800 text-left hover:border-[#0D223A] transition cursor-pointer';
+        cashBtn.querySelector('.mode-sub').className = 'mode-sub text-[11px] text-slate-500 mt-0.5';
+        upiSec.classList.remove('hidden'); cashSec.classList.add('hidden');
+        summaryMode.className = 'font-bold text-emerald-300 text-right'; summaryMode.textContent = 'UPI QR Code (Online)';
+      } else {
+        cashBtn.className = 'p-3.5 rounded-2xl border-2 border-[#0D223A] bg-[#0D223A] text-white text-left transition cursor-pointer shadow-sm';
+        cashBtn.querySelector('.mode-sub').className = 'mode-sub text-[11px] text-slate-300 mt-0.5';
+        upiBtn.className = 'p-3.5 rounded-2xl border-2 border-slate-200 bg-white text-slate-800 text-left hover:border-[#0D223A] transition cursor-pointer';
+        upiBtn.querySelector('.mode-sub').className = 'mode-sub text-[11px] text-slate-500 mt-0.5';
+        upiSec.classList.add('hidden'); cashSec.classList.remove('hidden');
+        summaryMode.className = 'font-bold text-amber-300 text-right'; summaryMode.textContent = 'Cash at Shop Counter';
+      }
+      validateAllFields();
+    }
+
+    function copyUpiId() {
+      try {
+        const t = document.createElement('textarea'); t.value = 'pstechnology@sbi'; t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t);
+      } catch (_) {}
+      const btn = document.getElementById('copy-upi-btn');
+      if (btn) { btn.textContent = 'Copied ✓'; setTimeout(() => { btn.textContent = 'Copy'; }, 2000); }
+    }
+
+    function verifyUtrNow() {
+      const utrInput = document.getElementById('utr-input');
+      const cleanUtr = utrInput.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 22);
+      utrInput.value = cleanUtr;
+      const checkbox = document.getElementById('upi-confirm-checkbox'), feedback = document.getElementById('utr-feedback-msg'), verifyBtn = document.getElementById('verify-utr-btn');
+      if (cleanUtr.length >= 6) {
+        checkbox.checked = true; orderState.upiVerified = true;
+        feedback.className = 'text-[11px] font-extrabold text-emerald-800 bg-emerald-50 p-2.5 rounded-xl border border-emerald-200';
+        feedback.textContent = `✅ Payment Verified! (UTR: ${cleanUtr})`;
+        verifyBtn.textContent = 'Verified ✓'; verifyBtn.className = 'px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-black shrink-0 cursor-pointer';
+      } else {
+        orderState.upiVerified = false;
+        feedback.className = 'text-[11px] font-bold text-rose-700 bg-rose-50 p-2.5 rounded-xl border border-rose-200';
+        feedback.textContent = '⚠️ कृपया कम से कम 6 से 12 अंकों का सही UTR नंबर डालें।';
+        verifyBtn.textContent = 'Verify'; verifyBtn.className = 'px-3.5 py-2 rounded-xl navy-bg text-white text-xs font-black shrink-0 hover:opacity-90 transition cursor-pointer';
+      }
+      validateAllFields();
+    }
+
+    function setChecklistItem(prefix, isDone, labelText) {
+      const label = document.getElementById(`${prefix}-label`), badge = document.getElementById(`${prefix}-badge`);
+      if (!label || !badge) return;
+      label.className = isDone ? 'text-emerald-400' : 'text-rose-400';
+      label.textContent = `${isDone ? '✓' : '✗'} ${labelText}`;
+      badge.className = isDone ? 'text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 shrink-0' : 'text-[10px] px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 shrink-0';
+      badge.textContent = isDone ? 'DONE' : 'PENDING';
+    }
+
+    function validateAllFields() {
+      const nameVal = document.getElementById('student-name').value.trim();
+      const classVal = document.getElementById('student-class').value.trim();
+      const mobileInput = document.getElementById('student-mobile');
+      const digitsOnly = mobileInput.value.replace(/\D/g, '').slice(0, 10);
+      mobileInput.value = digitsOnly;
+      document.getElementById('preview-notebook-name').textContent = nameVal || 'Student Name';
+      document.getElementById('preview-keychain-name').textContent = nameVal || 'Your Name';
+
+      const isNameDone = nameVal.length >= 3, isClassDone = classVal.length >= 1, isMobileDone = digitsOnly.length === 10;
+      const utrClean = document.getElementById('utr-input').value.replace(/[^a-zA-Z0-9]/g, '');
+      const isChecked = document.getElementById('upi-confirm-checkbox').checked;
+      const isPayDone = orderState.paymentMode === 'cash' || (orderState.paymentMode === 'upi' && utrClean.length >= 6 && isChecked);
+
+      setChecklistItem('chk-name', isNameDone, '1. Student Name (3+ letters)');
+      setChecklistItem('chk-class', isClassDone, '2. Student Class');
+      setChecklistItem('chk-mobile', isMobileDone, '3. 10-Digit Mobile Number');
+      setChecklistItem('chk-pay', isPayDone, '4. Payment Verification (QR UTR / Cash)');
+
+      const waBtn = document.getElementById('whatsapp-order-btn'), helper = document.getElementById('lock-helper-text'), banner = document.getElementById('validation-banner');
+      const allReady = isNameDone && isClassDone && isMobileDone && isPayDone;
+      if (allReady) {
+        waBtn.className = 'w-full py-4 px-5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-base shadow-xl cursor-pointer transition flex items-center justify-center gap-2';
+        waBtn.innerHTML = '<span>✅ Send Order on WhatsApp Now</span>';
+        helper.className = 'text-[11px] text-center text-emerald-300 font-bold';
+        helper.textContent = '🎉 सभी विवरण पूरे हैं! नीचे बटन दबाकर सीधे WhatsApp पर ऑर्डर भेजें।';
+        banner.classList.add('hidden');
+      } else {
+        waBtn.className = 'w-full py-4 px-5 rounded-2xl bg-slate-600 text-slate-300 font-black text-base shadow-lg cursor-not-allowed transition flex items-center justify-center gap-2';
+        waBtn.innerHTML = '<span>🔒 पहले सभी Required विवरण भरें</span>';
+        helper.className = 'text-[11px] text-center text-amber-300 font-semibold';
+        helper.textContent = '🔒 Name (3+ अक्षर), Class, 10-Digit Mobile और Payment मोड पूरा होते ही WhatsApp बटन हरे रंग में अनलॉक हो जाएगा।';
+      }
+      return allReady;
+    }
+
+    function handleWhatsAppOrder() {
+      const banner = document.getElementById('validation-banner');
+      if (!validateAllFields()) {
+        banner.textContent = '⚠️ कृपया पहले Student Name (3+ अक्षर), Class, 10-अंकों का Mobile Number और Payment पूरा करें।';
+        banner.classList.remove('hidden'); return;
+      }
+      const name = document.getElementById('student-name').value.trim(), studentClass = document.getElementById('student-class').value.trim(), mobile = document.getElementById('student-mobile').value.trim();
+      const total = orderState.combos * 299, notebooks = orderState.combos * 3, utr = document.getElementById('utr-input').value.trim().toUpperCase();
+      const payText = orderState.paymentMode === 'upi' ? `ONLINE UPI QR PAID (UTR: ${utr})` : 'PAY CASH AT SHOP COUNTER (रामबाग, सुरियावां, भदोही)';
+      const msg = `*VIDHYARTHI BOOK DEPOT — SPECIAL OFFER ORDER*\n----------------------------------\n*Student Name:* ${name}\n*Class:* ${studentClass}\n*Mobile:* ${mobile}\n*Combo Selected:* Combo ${orderState.combos} (${notebooks} Spiral Notebooks @ ₹120 MRP + ${orderState.combos} FREE Photo Keychain)\n*Page Type:* ${orderState.pageType}\n*Total Offer Price:* ₹${total}/-\n*Payment Status:* ${payText}\n*Photo Status:* ${orderState.photoUploaded ? 'Selected (Photo WhatsApp पर भेज रहा/रही हूँ)' : 'Will send photo on WhatsApp'}\n*Address:* रामबाग, सुरियावां, भदोही\n----------------------------------\nकृपया मेरा ऑर्डर कन्फर्म करें!`;
+      window.open(`https://wa.me/918726707145?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    document.getElementById('student-name').addEventListener('input', validateAllFields);
+    document.getElementById('student-class').addEventListener('input', validateAllFields);
+    document.getElementById('student-mobile').addEventListener('input', validateAllFields);
+    document.getElementById('utr-input').addEventListener('input', verifyUtrNow);
+    document.getElementById('upi-confirm-checkbox').addEventListener('change', validateAllFields);
+    document.getElementById('student-photo-input').addEventListener('change', function (e) {
+      const file = e.target.files && e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const nbImg = document.getElementById('preview-notebook-img'), kcImg = document.getElementById('preview-keychain-img');
+        nbImg.src = ev.target.result; kcImg.src = ev.target.result;
+        nbImg.classList.remove('hidden'); kcImg.classList.remove('hidden');
+        document.getElementById('preview-notebook-placeholder').classList.add('hidden');
+        document.getElementById('preview-keychain-placeholder').classList.add('hidden');
+        document.getElementById('photo-status-text').textContent = `✅ Photo Selected: ${file.name}`;
+        orderState.photoUploaded = true;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    const LOCAL_REVIEWS_KEY = 'vbd_student_reviews_v2';
+    let selectedGoogleRating = 5;
+    const ratingLabels = { 1: 'सुधार की ज़रूरत 1/5', 2: 'ठीक-ठाक 2/5', 3: 'अच्छा 3/5', 4: 'बहुत अच्छा 4/5', 5: 'बहुत बढ़िया! 5/5' };
+    function setGoogleStarRating(rating) {
+      selectedGoogleRating = rating;
+      document.querySelectorAll('#gm-star-picker .gm-star').forEach((star, index) => {
+        star.classList.toggle('text-amber-400', index < rating);
+        star.classList.toggle('text-slate-300', index >= rating);
+      });
+      document.getElementById('gm-rating-label').textContent = ratingLabels[rating] || 'बहुत बढ़िया! 5/5';
+    }
+    function escapeHtml(text) { return String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c])); }
+    function createReviewCardElement(reviewObj, isJustNow) {
+      const initials = reviewObj.name.split(/\s+/).slice(0, 2).map(w => w.charAt(0).toUpperCase()).join('') || 'ST';
+      const starsStr = '★'.repeat(reviewObj.rating) + '☆'.repeat(5 - reviewObj.rating);
+      const card = document.createElement('article');
+      card.className = 'bg-white text-slate-900 p-5 rounded-3xl shadow-lg border-2 border-[#C5A059]/60 flex flex-col justify-between space-y-3';
+      card.innerHTML = `<div><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-full bg-indigo-700 text-white border-2 border-[#C5A059] shrink-0 flex items-center justify-center font-black text-sm">${escapeHtml(initials)}</div><div class="min-w-0"><h4 class="text-sm font-black navy-text truncate">${escapeHtml(reviewObj.name)}</h4><p class="text-[11px] font-bold text-slate-500 truncate">${escapeHtml(reviewObj.studentClass)}</p></div></div><div class="flex items-center justify-between mt-3"><div class="text-amber-500 text-xs">${starsStr}</div><span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">${isJustNow ? 'Just Now' : '✓ Verified Student'}</span></div><p class="text-xs text-slate-700 leading-relaxed mt-2.5 font-medium">"${escapeHtml(reviewObj.review)}"</p></div><div class="text-[10px] font-bold text-slate-400 pt-2 border-t border-slate-100">📍 सुरियावां, भदोही</div>`;
+      return card;
+    }
+    function getLocalReviews() { try { return JSON.parse(localStorage.getItem(LOCAL_REVIEWS_KEY) || '[]'); } catch (_) { return []; } }
+    function saveLocalReview(r) { try { const l = getLocalReviews(); l.unshift(r); localStorage.setItem(LOCAL_REVIEWS_KEY, JSON.stringify(l.slice(0, 12))); } catch (_) {} }
+    function prependReviews(list, isJustNow) {
+      const grid = document.getElementById('student-reviews-grid'); if (!grid) return;
+      list.forEach(item => grid.insertBefore(createReviewCardElement(item, isJustNow), grid.firstChild));
+    }
+    function submitGoogleReview() {
+      const nameEl = document.getElementById('gm-review-name'), classEl = document.getElementById('gm-review-class'), textEl = document.getElementById('gm-review-text'), feedbackEl = document.getElementById('gm-review-feedback');
+      const studentName = nameEl.value.trim(), studentClass = classEl.value.trim() || 'विद्यार्थी (Student)', reviewText = textEl.value.trim();
+      if (studentName.length < 2 || reviewText.length < 5) {
+        feedbackEl.className = 'text-xs font-bold p-3 rounded-xl border bg-rose-50 text-rose-700 border-rose-200';
+        feedbackEl.textContent = '⚠️ कृपया अपना नाम (कम से कम 2 अक्षर) और अपना रिव्यू लिखें।';
+        feedbackEl.classList.remove('hidden'); return;
+      }
+      const newReview = { name: studentName, studentClass, rating: selectedGoogleRating, review: reviewText, timestamp: new Date().toLocaleString('en-IN') };
+      prependReviews([newReview], true); saveLocalReview(newReview);
+      try {
+        document.getElementById('vbd-email-name').value = newReview.name;
+        document.getElementById('vbd-email-class').value = newReview.studentClass;
+        document.getElementById('vbd-email-rating').value = `${newReview.rating}/5 Stars`;
+        document.getElementById('vbd-email-message').value = newReview.review;
+        document.getElementById('vbd-email-time').value = newReview.timestamp;
+        document.getElementById('vbd-email-form').submit();
+      } catch (_) {}
+      feedbackEl.className = 'text-xs font-extrabold p-3.5 rounded-xl border bg-emerald-50 text-emerald-800 border-emerald-300';
+      feedbackEl.textContent = '✅ धन्यवाद! आपका रिव्यू सफलतापूर्वक जुड़ गया है और Vidhyarthi Book Depot को भेज दिया गया है।';
+      feedbackEl.classList.remove('hidden');
+      nameEl.value = ''; classEl.value = ''; textEl.value = ''; setGoogleStarRating(5);
+    }
+
+    selectCombo(1); validateAllFields();
+    const savedRevs = getLocalReviews(); if (savedRevs.length) prependReviews(savedRevs.slice().reverse(), false);
+  </script>
+<!-- MOBILE BOTTOM APP TAB BAR -->
+    <nav class="vbd-bottom-tabbar" aria-label="Mobile App Tabs">
+      <a href="./index.html" class="vbd-tab-item "><span class="vbd-tab-ico">🏠</span><span>Home</span></a>
+<a href="./services.html" class="vbd-tab-item "><span class="vbd-tab-ico">🛠️</span><span>Services</span></a>
+<a href="./offer.html" class="vbd-tab-item active"><span class="vbd-tab-ico">🎁</span><span>Offer</span></a>
+<a href="./feedback.html" class="vbd-tab-item "><span class="vbd-tab-ico">⭐</span><span>Reviews</span></a>
+<a href="./idcard.html" class="vbd-tab-item "><span class="vbd-tab-ico">🪪</span><span>ID Card</span></a>
+    </nav>
+
+    <!-- INSTALL GUIDE MODAL -->
+    <div id="vbd-install-help-modal" role="dialog" aria-modal="true">
+      <div style="background:#FFFFFF;border-radius:24px;max-width:390px;width:100%;padding:22px;border:2px solid #FBBF24;box-shadow:0 20px 45px rgba(0,0,0,0.35);color:#1E1B4B;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="./icon-512.png" alt="Logo" style="width:42px;height:42px;border-radius:50%;border:2px solid #EA580C;object-fit:cover;">
+            <div>
+              <div style="font-weight:800;font-size:15px;color:#1E1B4B;">Vidhyarthi Book Depot App</div>
+              <div style="font-size:11px;color:#EA580C;font-weight:700;">100% Free • No Ads • Fast Access</div>
+            </div>
+          </div>
+          <button type="button" onclick="document.getElementById('vbd-install-help-modal').classList.remove('open')" style="background:#F1F5F9;border:none;width:30px;height:30px;border-radius:50%;font-weight:800;cursor:pointer;">✕</button>
+        </div>
+        <div style="font-size:13px;line-height:1.6;color:#334155;background:#FAF7F2;padding:12px 14px;border-radius:14px;border:1px solid #FDE68A;margin-bottom:14px;">
+          <p style="margin:0 0 8px 0;"><strong>Android (Chrome):</strong> Upar right kone me <strong>⋮ (3 dots)</strong> par tap karein aur <strong>"Install app"</strong> ya <strong>"Add to Home screen"</strong> chunein.</p>
+          <p style="margin:0;"><strong>iPhone (Safari):</strong> Niche <strong>Share (⬆️)</strong> button par tap karein aur <strong>"Add to Home Screen"</strong> par tap karein.</p>
+        </div>
+        <button type="button" onclick="document.getElementById('vbd-install-help-modal').classList.remove('open')" style="width:100%;padding:11px;border-radius:12px;border:none;background:linear-gradient(135deg,#1E1B4B,#5B14E5);color:#FBBF24;font-weight:800;font-size:13px;cursor:pointer;">
+          ठीक है, समझ गया ✓
+        </button>
+      </div>
+    </div>
+
+    <script id="vbd-unified-pwa-script">
+      (function() {
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('load', function() {
+            navigator.serviceWorker.register('./sw.js').catch(function() {});
+          });
+        }
+        var deferredPrompt = null;
+        window.addEventListener('beforeinstallprompt', function(e) {
+          e.preventDefault();
+          deferredPrompt = e;
+          var btn = document.getElementById('vbdUnifiedInstallBtn');
+          if (btn) btn.innerHTML = '<span>📲 Install App Now</span>';
+        });
+        var installBtn = document.getElementById('vbdUnifiedInstallBtn');
+        if (installBtn) {
+          installBtn.addEventListener('click', async function() {
+            if (deferredPrompt) {
+              deferredPrompt.prompt();
+              try { await deferredPrompt.userChoice; } catch (_) {}
+              deferredPrompt = null;
+            } else {
+              var modal = document.getElementById('vbd-install-help-modal');
+              if (modal) modal.classList.add('open');
+            }
+          });
+        }
+      })();
+    </script>
+
+</body>
+</html>

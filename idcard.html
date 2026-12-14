@@ -1,0 +1,2499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vidhyarthi Book Depot — Smart School ID Card Studio</title>
+
+    <!-- PWA Manifest & Mobile App Meta Tags -->
+    <meta name="theme-color" content="#1E1B4B">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="VBD ID App">
+
+    <!-- Official Circular App Icons -->
+    <link id="dynamicFavicon" rel="icon" type="image/png" href="./icon-192.png">
+    <link id="dynamicAppleIcon" rel="apple-touch-icon" href="./icon-192.png">
+
+    <!-- Google Fonts: Plus Jakarta Sans & Noto Sans Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- SheetJS (.xlsx) & JSZip Libraries -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+    <!-- Tailwind Theme Tokens -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        studio: {
+                            indigo: '#1E1B4B',
+                            indigoMid: '#2E2870',
+                            violet: '#5B14E5',
+                            saffron: '#EA580C',
+                            saffronHover: '#C2410C',
+                            marigold: '#F59E0B',
+                            gold: '#FBBF24',
+                            ivory: '#FAF7F2',
+                            ink: '#18181B'
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: auto;
+            min-height: 100%;
+            overflow-x: hidden;
+            overflow-y: auto;
+            box-sizing: border-box;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        .ivory-pattern {
+            background-color: #FAF7F2;
+            background-image: radial-gradient(rgba(91, 20, 229, 0.06) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .indigo-mesh {
+            background-color: #1E1B4B;
+            background-image:
+                radial-gradient(at 15% 20%, rgba(234, 88, 12, 0.28) 0px, transparent 52%),
+                radial-gradient(at 85% 75%, rgba(91, 20, 229, 0.35) 0px, transparent 55%);
+        }
+    </style>
+
+    <!-- Unified PWA App Manifest & Icons -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#1E1B4B">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Vidhyarthi App">
+    <link rel="icon" type="image/png" href="./icon-192.png">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+    <style id="vbd-unified-app-shell-css">
+      .vbd-app-topbar {
+        background: linear-gradient(90deg, #1E1B4B 0%, #2E2870 50%, #1E1B4B 100%);
+        color: #FFFFFF;
+        border-bottom: 2px solid #FBBF24;
+        font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+        position: relative;
+        z-index: 99997;
+      }
+      .vbd-app-topbar-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 8px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .vbd-app-brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        text-decoration: none;
+        color: #FFFFFF;
+        font-weight: 800;
+        font-size: 13px;
+        letter-spacing: 0.2px;
+        white-space: nowrap;
+      }
+      .vbd-app-brand img {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 1.5px solid #FBBF24;
+        object-fit: cover;
+        background: #FFF8E1;
+      }
+      .vbd-app-navlinks {
+        display: none;
+        align-items: center;
+        gap: 6px;
+      }
+      @media (min-width: 900px) {
+        .vbd-app-navlinks {
+          display: flex;
+        }
+      }
+      .vbd-app-pill {
+        text-decoration: none;
+        color: #E0E7FF;
+        font-size: 12.5px;
+        font-weight: 700;
+        padding: 6px 13px;
+        border-radius: 9999px;
+        border: 1px solid rgba(255,255,255,0.14);
+        background: rgba(255,255,255,0.06);
+        transition: all 0.2s ease;
+        white-space: nowrap;
+      }
+      .vbd-app-pill:hover {
+        background: rgba(255,255,255,0.16);
+        color: #FFFFFF;
+      }
+      .vbd-app-pill.active {
+        background: linear-gradient(135deg, #FBBF24 0%, #EA580C 100%);
+        color: #1E1B4B;
+        font-weight: 800;
+        border-color: #FDE68A;
+        box-shadow: 0 3px 10px rgba(234, 88, 12, 0.35);
+      }
+      .vbd-install-trigger {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: linear-gradient(135deg, #EA580C 0%, #F59E0B 100%);
+        color: #FFFFFF;
+        border: 1.5px solid #FDE68A;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 800;
+        padding: 6px 13px;
+        border-radius: 9999px;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(234, 88, 12, 0.35);
+        white-space: nowrap;
+        transition: transform 0.15s ease;
+      }
+      .vbd-install-trigger:hover {
+        transform: scale(1.03);
+      }
+      .vbd-bottom-tabbar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 99998;
+        background: #1E1B4B;
+        border-top: 2px solid #FBBF24;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        padding: 5px 4px calc(6px + env(safe-area-inset-bottom, 0px)) 4px;
+        box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.28);
+        font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+      }
+      @media (min-width: 900px) {
+        .vbd-bottom-tabbar {
+          display: none;
+        }
+      }
+      .vbd-tab-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        text-decoration: none;
+        color: #CBD5E1;
+        font-size: 10.5px;
+        font-weight: 700;
+        padding: 4px 2px;
+        border-radius: 10px;
+        transition: all 0.15s ease;
+      }
+      .vbd-tab-item .vbd-tab-ico {
+        font-size: 16px;
+        line-height: 1.1;
+      }
+      .vbd-tab-item.active {
+        color: #FBBF24;
+        background: rgba(251, 191, 36, 0.14);
+        font-weight: 800;
+      }
+      @media (max-width: 899px) {
+        body {
+          padding-bottom: 76px !important;
+        }
+      }
+      #vbd-install-help-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 100001;
+        background: rgba(15, 23, 42, 0.72);
+        backdrop-filter: blur(4px);
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+      }
+      #vbd-install-help-modal.open {
+        display: flex;
+      }
+    </style>
+
+</head>
+<body class="ivory-pattern text-studio-ink font-sans w-full min-h-full flex flex-col antialiased selection:bg-amber-200 selection:text-studio-indigo">
+
+    <!-- UNIFIED VIDHYARTHI APP TOP BAR -->
+    <div class="vbd-app-topbar" role="navigation" aria-label="App Navigation">
+      <div class="vbd-app-topbar-inner">
+        <a href="./index.html" class="vbd-app-brand">
+          <img src="./icon-512.png" alt="VBD" onerror="this.style.display='none'">
+          <span>Vidhyarthi App</span>
+        </a>
+        <div class="vbd-app-navlinks">
+          <a href="./index.html" class="vbd-app-pill ">🏠 Home</a>
+<a href="./services.html" class="vbd-app-pill ">🛠️ Services</a>
+<a href="./offer.html" class="vbd-app-pill ">🎁 ₹299 Offer</a>
+<a href="./feedback.html" class="vbd-app-pill ">⭐ Reviews</a>
+<a href="./idcard.html" class="vbd-app-pill active">🪪 ID Card</a>
+        </div>
+        <button type="button" id="vbdUnifiedInstallBtn" class="vbd-install-trigger">
+          <span>📲 Install App</span>
+        </button>
+      </div>
+    </div>
+
+    
+
+    <!-- ===================================================================== -->
+    <!-- PWA INSTALL BANNER (AUTO-SHOWN ON MOBILE / DESKTOP WHEN INSTALLABLE)  -->
+    <!-- ===================================================================== -->
+    <div id="pwaInstallBar" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-sm z-40 bg-studio-indigo text-white border-2 border-studio-gold rounded-2xl p-3.5 shadow-2xl flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+            <img src="./icon-192.png" alt="VBD ID App" class="official-logo-img w-11 h-11 rounded-full border-2 border-studio-gold shrink-0 object-cover bg-[#FFF8E1]">
+            <div class="min-w-0">
+                <div class="text-xs sm:text-sm font-extrabold text-amber-300 truncate">Install VBD ID App</div>
+                <div class="text-[11px] text-indigo-100 truncate">Free app — bina ads, fast camera!</div>
+            </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="pwaInstallBtn" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-studio-saffron to-amber-500 hover:brightness-105 text-white text-xs font-extrabold shadow cursor-pointer">
+                Install
+            </button>
+            <button type="button" id="pwaDismissBtn" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-indigo-200 text-sm font-bold cursor-pointer" aria-label="Close">
+                &times;
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. SPLIT-SCREEN VERIFICATION GATEWAY (SCHOOL TEACHER & OWNER ADMIN)   -->
+    <!-- ===================================================================== -->
+    <div id="verificationOverlay" class="w-full min-h-screen indigo-mesh flex items-center justify-center p-4 sm:p-6">
+        <div class="bg-white rounded-[28px] shadow-2xl border border-amber-200/80 w-full max-w-4xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+
+            <!-- Left Brand Panel -->
+            <div class="lg:col-span-5 bg-gradient-to-br from-studio-indigo via-studio-indigoMid to-[#3B1768] text-white p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-studio-saffron/20 blur-2xl pointer-events-none"></div>
+
+                <div class="relative z-10 text-center lg:text-left">
+                    <div class="inline-flex p-1.5 rounded-full bg-gradient-to-tr from-studio-saffron via-studio-gold to-studio-violet shadow-xl mb-4">
+                        <img id="lockLogo" src="./icon-512.png" alt="Vidhyarthi Book Depot Logo" referrerpolicy="no-referrer"
+                             style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; background: #FFF8E1;"
+                             class="official-logo-img block">
+                    </div>
+                    <span class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-300/40 mb-2">
+                        Est. 1985 &bull; Suriyawan, Bhadohi
+                    </span>
+                    <h1 class="font-heading font-extrabold text-2xl text-white leading-tight">
+                        VIDHYARTHI BOOK DEPOT
+                    </h1>
+                    <p class="text-xs sm:text-sm text-amber-200 font-semibold mt-1">
+                        Smart School ID Card &amp; Cloud Studio
+                    </p>
+                </div>
+
+                <!-- Feature Highlights -->
+                <div class="relative z-10 my-6 space-y-2.5 text-xs text-indigo-100">
+                    <div class="flex items-center gap-2.5 bg-white/10 border border-white/10 rounded-xl px-3.5 py-2.5">
+                        <span class="text-base">&#x1F4F8;</span>
+                        <span>Auto 3:4 Portrait Photo &amp; Live ID Preview</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 bg-white/10 border border-white/10 rounded-xl px-3.5 py-2.5">
+                        <span class="text-base">&#x2601;&#xFE0F;</span>
+                        <span>Auto School-Wise Google Drive Folders</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 bg-white/10 border border-white/10 rounded-xl px-3.5 py-2.5">
+                        <span class="text-base">&#x1F514;</span>
+                        <span>4-Channel Instant Alerts (Email, Push, WA, Telegram)</span>
+                    </div>
+                </div>
+
+                <!-- Helpline + Install App Shortcut -->
+                <div class="relative z-10 pt-4 border-t border-white/15 space-y-2.5">
+                    <button type="button" id="loginInstallAppBtn" class="hidden w-full py-2.5 px-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-studio-indigo font-extrabold text-xs shadow transition cursor-pointer">
+                        &#x1F4F2; Install App on Phone (Free)
+                    </button>
+                    <div class="flex items-center justify-between text-xs gap-2">
+                        <span class="text-indigo-200">Need School Code?</span>
+                        <a href="https://wa.me/918726707145" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-1.5 bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold px-3.5 py-2 rounded-xl shadow transition">
+                            <span>&#x1F4AC; 087267 07145</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Login Panel -->
+            <div class="lg:col-span-7 p-6 sm:p-9 bg-white flex flex-col justify-center space-y-5">
+                <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-studio-ivory border border-amber-200/80">
+                    <button type="button" id="switchSchoolTabBtn"
+                            class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-studio-indigo text-amber-300 shadow-sm transition cursor-pointer">
+                        &#x1F3EB; School Teacher
+                    </button>
+                    <button type="button" id="switchAdminTabBtn"
+                            class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-studio-indigo transition cursor-pointer">
+                        &#x1F510; Owner Admin
+                    </button>
+                </div>
+
+                <!-- School Teacher Login Form -->
+                <form id="schoolVerifyForm" class="space-y-4">
+                    <div>
+                        <h2 class="font-heading font-extrabold text-xl sm:text-2xl text-studio-indigo">
+                            School Teacher Verification
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                            Enter your School Access Code provided by Vidhyarthi Book Depot.
+                        </p>
+                    </div>
+
+                    <div>
+                        <label for="schoolCodeInput" class="block text-xs font-extrabold text-studio-indigo uppercase tracking-wider mb-1.5">
+                            School Access Code <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" id="schoolCodeInput" autocomplete="off" required placeholder="e.g., VBD2027"
+                               class="w-full rounded-2xl border-2 border-amber-200 bg-studio-ivory/60 px-4 py-3 text-lg font-extrabold tracking-widest text-center uppercase text-studio-indigo focus:outline-none focus:ring-2 focus:ring-studio-saffron focus:border-studio-saffron focus:bg-white transition">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                        <div>
+                            <label for="loginTeacherName" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1">
+                                Teacher Name (Letters Only) <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="loginTeacherName" required placeholder="e.g., Rajesh Sharma"
+                                   class="w-full rounded-xl border border-amber-200 bg-studio-ivory/50 px-3.5 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-studio-saffron transition">
+                        </div>
+                        <div>
+                            <label for="loginTeacherMobile" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1">
+                                Teacher Mobile <span class="text-red-500">*</span>
+                            </label>
+                            <input type="tel" id="loginTeacherMobile" inputmode="numeric" required maxlength="10" placeholder="10-digit mobile"
+                                   class="w-full rounded-xl border border-amber-200 bg-studio-ivory/50 px-3.5 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-studio-saffron transition">
+                        </div>
+                    </div>
+
+                    <p id="schoolVerifyError" class="hidden text-xs font-bold text-red-700 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5 text-center"></p>
+
+                    <button type="submit" id="schoolVerifySubmitBtn"
+                            class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-studio-saffron to-amber-500 hover:from-studio-saffronHover hover:to-amber-600 text-white font-extrabold text-sm sm:text-base shadow-lg transition cursor-pointer disabled:opacity-60">
+                        Verify &amp; Start Data Entry &rarr;
+                    </button>
+                </form>
+
+                <!-- Owner Admin Login Form -->
+                <form id="adminVerifyForm" class="hidden space-y-4">
+                    <div>
+                        <h2 class="font-heading font-extrabold text-xl sm:text-2xl text-studio-indigo">
+                            Owner Admin Verification
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                            Private owner dashboard for schools, 4-channel instant alerts &amp; same-day downloads.
+                        </p>
+                    </div>
+                    <div>
+                        <label for="adminCodeInput" class="block text-xs font-extrabold text-studio-saffron uppercase tracking-wider mb-1.5">
+                            Admin Secret Code
+                        </label>
+                        <input type="password" id="adminCodeInput" autocomplete="off" required placeholder="Enter Admin Secret Code"
+                               class="w-full rounded-2xl border-2 border-amber-200 bg-studio-ivory/60 px-4 py-3.5 text-lg font-extrabold tracking-widest text-center uppercase text-studio-indigo focus:outline-none focus:ring-2 focus:ring-studio-indigo focus:border-studio-indigo focus:bg-white transition">
+                    </div>
+                    <p id="adminVerifyError" class="hidden text-xs font-bold text-red-700 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5 text-center"></p>
+                    <button type="submit"
+                            class="w-full py-3.5 rounded-2xl bg-studio-indigo hover:bg-studio-indigoMid text-amber-300 font-extrabold text-sm sm:text-base shadow-lg transition cursor-pointer">
+                        Unlock Admin Dashboard &rarr;
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 2. TEACHER / SCHOOL DATA ENTRY STUDIO                                 -->
+    <!-- ===================================================================== -->
+    <div id="teacherPortalView" class="hidden flex-col w-full min-h-full">
+        <header class="bg-studio-indigo text-white border-b-4 border-studio-saffron sticky top-0 z-30 shadow-md w-full">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="p-0.5 rounded-full bg-gradient-to-tr from-studio-saffron to-studio-gold shrink-0">
+                        <img id="headerLogo" src="./icon-512.png" alt="Vidhyarthi Book Depot Logo" referrerpolicy="no-referrer"
+                             style="width: 46px; height: 46px; border-radius: 50%; object-fit: cover; background: #FFF8E1;"
+                             class="official-logo-img block">
+                    </div>
+                    <div>
+                        <h1 class="font-heading font-extrabold text-base sm:text-xl text-white leading-tight">VIDHYARTHI BOOK DEPOT</h1>
+                        <p class="text-xs text-amber-300 font-semibold">Empowering Education &bull; Suriyawan, Bhadohi</p>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-2 flex-wrap">
+                    <span id="teacherCloudBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold bg-white/10 text-amber-200 border border-white/15">
+                        Connecting Cloud...
+                    </span>
+                    <button type="button" id="headerInstallAppBtn" class="hidden inline-flex items-center gap-1 bg-amber-400 hover:bg-amber-300 text-studio-indigo font-extrabold text-xs px-3 py-2 rounded-xl shadow transition cursor-pointer">
+                        &#x1F4F2; Install App
+                    </button>
+                    <a href="https://wa.me/918726707145" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow transition">
+                        <span>&#x1F4AC; 087267 07145</span>
+                    </a>
+                    <button type="button" id="teacherLockExitBtn"
+                            class="inline-flex items-center gap-1.5 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow transition cursor-pointer">
+                        <span>&#x1F512; Lock / Exit</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="bg-white border-b border-amber-200/80 shadow-xs">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h2 id="bannerSchoolName" class="font-heading font-extrabold text-base sm:text-xl text-studio-indigo">Verified School</h2>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            &#x2705; Verified Session
+                        </span>
+                        <span id="alertStatusPill" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                            &#x1F514; Sending Instant Alerts...
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-0.5">
+                        Submit student details &amp; photo below. Your school's Google Drive folder updates automatically.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="sendStartWhatsAppBtn"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-extrabold transition cursor-pointer">
+                        <span>&#x1F4F2; Notify Admin on WhatsApp</span>
+                    </button>
+                    <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-studio-ivory text-studio-indigo border border-amber-300">
+                        <span>Session Entries:</span>
+                        <span id="sessionCountBadge" class="px-2 py-0.5 rounded-full bg-studio-saffron text-white">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+                <!-- LEFT: DATA ENTRY FORM (7 cols) -->
+                <div class="lg:col-span-7">
+                    <form id="studentForm" novalidate class="space-y-6">
+                        <!-- Step 1: School & Teacher Details -->
+                        <div class="bg-white rounded-3xl shadow-sm border border-amber-200/80 overflow-hidden">
+                            <div class="bg-gradient-to-r from-studio-indigo to-studio-indigoMid px-5 py-3.5 flex items-center justify-between gap-2 border-b-2 border-studio-gold">
+                                <h3 class="font-heading font-extrabold text-sm sm:text-base text-white flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-full bg-studio-gold text-studio-indigo text-xs font-black flex items-center justify-center">1</span>
+                                    School &amp; Teacher Coordinator Details
+                                </h3>
+                                <span class="text-[11px] text-amber-200 font-semibold">Auto-saved in session</span>
+                            </div>
+                            <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="sm:col-span-2">
+                                    <label for="schoolName" class="block text-xs font-extrabold text-studio-indigo uppercase tracking-wider mb-1.5">Verified School Name *</label>
+                                    <input type="text" id="schoolName" readonly required
+                                           class="w-full rounded-xl border-2 border-emerald-300 bg-emerald-50/70 px-3.5 py-2.5 text-sm font-extrabold text-studio-indigo cursor-not-allowed focus:outline-none">
+                                </div>
+                                <div>
+                                    <label for="teacherName" class="block text-xs font-extrabold text-studio-indigo uppercase tracking-wider mb-1.5">Teacher Name (No Numbers) *</label>
+                                    <input type="text" id="teacherName" required placeholder="e.g., Rajesh Kumar Sharma"
+                                           class="w-full rounded-xl border border-slate-300 bg-studio-ivory/40 px-3.5 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-studio-saffron transition">
+                                </div>
+                                <div>
+                                    <label for="teacherMobile" class="block text-xs font-extrabold text-studio-indigo uppercase tracking-wider mb-1.5">Teacher Mobile *</label>
+                                    <input type="tel" id="teacherMobile" inputmode="numeric" required maxlength="10" placeholder="10-digit mobile number"
+                                           class="w-full rounded-xl border border-slate-300 bg-studio-ivory/40 px-3.5 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-studio-saffron transition">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Student Identity Card Details -->
+                        <div class="bg-white rounded-3xl shadow-sm border border-amber-200/80 overflow-hidden">
+                            <div class="bg-gradient-to-r from-studio-saffron to-amber-600 px-5 py-3.5 flex items-center justify-between gap-2">
+                                <h3 class="font-heading font-extrabold text-sm sm:text-base text-white flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-full bg-white text-studio-saffron text-xs font-black flex items-center justify-center">2</span>
+                                    Student Identity Card Details
+                                </h3>
+                                <span class="text-[11px] text-amber-100 font-semibold">All fields required</span>
+                            </div>
+                            <div class="p-5 space-y-5">
+                                <!-- Passport Photo Box -->
+                                <div id="photoBox" class="p-4 rounded-2xl bg-studio-ivory border-2 border-dashed border-amber-300 flex flex-col sm:flex-row items-center gap-4 transition">
+                                    <div class="w-24 h-32 rounded-xl border-2 border-studio-saffron bg-white overflow-hidden flex items-center justify-center shrink-0">
+                                        <img id="formPhotoThumb" src="" alt="Student Photo" class="hidden w-full h-full object-cover">
+                                        <div id="formPhotoPlaceholder" class="text-center p-2 text-slate-400">
+                                            <svg class="w-8 h-8 mx-auto mb-1 text-amber-400" fill="currentColor" viewBox="0 0 24 24">
+                                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                                            </svg>
+                                            <span class="text-[10px] font-extrabold uppercase text-studio-indigo">3:4 Photo</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1 text-center sm:text-left space-y-2.5">
+                                        <div>
+                                            <label class="block text-xs font-extrabold text-studio-indigo uppercase tracking-wider">Student Passport Photo *</label>
+                                            <p class="text-[11px] text-slate-500 mt-0.5">Auto-cropped to 3:4 portrait ID ratio (240&times;320px). Works on phone &amp; desktop.</p>
+                                        </div>
+                                        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                                            <button type="button" id="openCameraBtn" class="px-4 py-2 rounded-xl bg-studio-indigo hover:bg-studio-indigoMid text-white text-xs font-extrabold shadow-xs transition cursor-pointer">
+                                                &#x1F4F7; Live Camera
+                                            </button>
+                                            <button type="button" id="choosePhotoBtn" class="px-4 py-2 rounded-xl bg-studio-saffron hover:bg-studio-saffronHover text-white text-xs font-extrabold shadow-xs transition cursor-pointer">
+                                                &#x1F5BC;&#xFE0F; Choose Photo
+                                            </button>
+                                        </div>
+                                        <div id="removePhotoRow" class="hidden">
+                                            <button type="button" id="removePhotoBtn" class="text-xs font-bold text-red-600 underline cursor-pointer">Remove Photo</button>
+                                        </div>
+                                        <input type="file" id="nativeCameraInput" accept="image/*" capture="environment" class="hidden">
+                                        <input type="file" id="galleryInput" accept="image/*" class="hidden">
+                                    </div>
+                                </div>
+
+                                <!-- Form Inputs Grid -->
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div class="sm:col-span-2">
+                                        <label for="studentName" class="block text-xs font-extrabold text-studio-indigo uppercase tracking-wider mb-1.5">Student Full Name (No Numbers) *</label>
+                                        <input type="text" id="studentName" required placeholder="e.g., Aarav Mishra"
+                                               class="w-full rounded-xl border border-slate-300 bg-studio-ivory/40 px-3.5 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-studio-saffron transition">
+                                    </div>
+                                    <div>
+                                        <label for="studentClass" class="block text-xs font-extrabold text-studio-indigo uppercase tracking-wider mb-1.5">Class *</label>
+                                        <select id="studentClass" required
+                                                class="w-full rounded-xl border border-slate-300 bg-studio-ivory/40 px-3.5 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-studio-saffron transition">
+                                            <option value="">-- Select Class --</option>
+                                            <option value="Nursery">Nursery</option>
+                                            <option value="LKG">LKG</option>
+                                            <option value="UKG">UKG</option>
+                                            <option value="1">1</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                            <option value="4">4</option>
+                                            <option value="5">5</option>
+                                            <option value="6">6</option>
+                                            <option value="7">7</option>
+                                            <option value="8">8</option>
+                                            <option value="9">9</option>
+                                            <option value="10">10</option>
+                                            <option value="11">11</option>
+                                            <option value="12">12</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="rollNo" class="block text-xs font-extrabold text-studio-indigo uppercase tracking-wider mb-1.5">Roll No. (Numbers Only) *</label>
+                                        <input type="text" id="rollNo" inputmode="numeric" pattern="[0-9]*" required placeholder="e.g., 104"
+                                               class="w-full rounded-xl border border-slate-300 bg-studio-ivory/40 px-3.5 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-studio-saffron transition">
+                                    </div>
+                                    <div>
+                                        <label for="dobDay" class="block text-xs font-extrabold text-studio-indigo uppercase tracking-wider mb-1.5">Date of Birth *</label>
+                                        <div style="display: grid; grid-template-columns: 1fr 1.3fr 1.1fr; gap: 8px;">
+                                            <select id="dobDay" aria-label="Day" required class="w-full rounded-xl border border-slate-300 bg-white px-2 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-studio-saffron"><option value="">DD</option></select>
+                                            <select id="dobMonth" aria-label="Month" required class="w-full rounded-xl border border-slate-300 bg-white px-2 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-studio-saffron"><option value="">MM</option></select>
+                                            <select id="dobYear" aria-label="Year" required class="w-full rounded-xl border border-slate-300 bg-white px-2 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-studio-saffron"><option value="">YYYY</option></select>
+                                        </div>
+                                        <input type="hidden" id="dob" value="">
+                                        <p id="dobHelper" class="text-[11px] font-medium text-slate-500 mt-1">Max allowed: Today (DD-MM-YYYY)</p>
+                                        <div id="dobError" class="hidden text-[11px] font-bold text-red-600 mt-1"></div>
+                                    </div>
+                                    <div>
+                                        <label for="parentMobile" class="block text-xs font-extrabold text-studio-indigo uppercase tracking-wider mb-1.5">Parent Mobile *</label>
+                                        <input type="tel" id="parentMobile" inputmode="numeric" required maxlength="10" placeholder="10-digit mobile number"
+                                               class="w-full rounded-xl border border-slate-300 bg-studio-ivory/40 px-3.5 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-studio-saffron transition">
+                                    </div>
+                                    <div>
+                                        <label for="fatherName" class="block text-xs font-extrabold text-studio-indigo uppercase tracking-wider mb-1.5">Father's Name (No Numbers) *</label>
+                                        <input type="text" id="fatherName" required placeholder="e.g., Shri Ramesh Mishra"
+                                               class="w-full rounded-xl border border-slate-300 bg-studio-ivory/40 px-3.5 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-studio-saffron transition">
+                                    </div>
+                                    <div>
+                                        <label for="motherName" class="block text-xs font-extrabold text-studio-indigo uppercase tracking-wider mb-1.5">Mother's Name (No Numbers) *</label>
+                                        <input type="text" id="motherName" required placeholder="e.g., Smt. Sunita Mishra"
+                                               class="w-full rounded-xl border border-slate-300 bg-studio-ivory/40 px-3.5 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-studio-saffron transition">
+                                    </div>
+                                    <div class="sm:col-span-2">
+                                        <label for="address" class="block text-xs font-extrabold text-studio-indigo uppercase tracking-wider mb-1.5">Full Address (No Numbers) *</label>
+                                        <textarea id="address" rows="2" required placeholder="Village / Mohalla, Post, Suriyawan, Bhadohi (U.P.)"
+                                                  class="w-full rounded-xl border border-slate-300 bg-studio-ivory/40 px-3.5 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-studio-saffron transition resize-y"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="px-5 py-4 bg-studio-ivory border-t border-amber-200/80 flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3">
+                                <button type="button" id="clearStudentBtn" class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-sm font-bold transition cursor-pointer">
+                                    Clear Fields
+                                </button>
+                                <button type="submit" id="saveNextBtn" class="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-gradient-to-r from-studio-indigo to-studio-violet hover:opacity-95 text-amber-200 text-sm font-extrabold shadow-lg transition cursor-pointer disabled:opacity-60">
+                                    <svg id="saveSpinner" class="hidden animate-spin w-4 h-4 text-amber-300" fill="none" viewBox="0 0 24 24">
+                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                                    </svg>
+                                    <span id="saveBtnText">Save &amp; Next Student &rarr;</span>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- RIGHT: LIVE LANYARD ID CARD PREVIEW (5 cols) -->
+                <div class="lg:col-span-5 lg:sticky lg:top-24">
+                    <div class="bg-white rounded-3xl shadow-sm border border-amber-200/80 p-5 sm:p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-heading font-extrabold text-sm sm:text-base text-studio-indigo flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                Live ID Card Preview
+                            </h3>
+                            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold uppercase">3:4 Portrait</span>
+                        </div>
+                        <div class="max-w-[320px] mx-auto">
+                            <div class="w-10 h-6 mx-auto bg-gradient-to-b from-studio-saffron to-studio-indigo rounded-t-lg"></div>
+                            <div class="w-16 h-3.5 bg-slate-200 rounded-full mx-auto mb-[-7px] relative z-10 border border-slate-300"></div>
+
+                            <div class="bg-white rounded-3xl shadow-2xl border-2 border-studio-indigo/20 overflow-hidden">
+                                <div class="bg-gradient-to-r from-studio-indigo via-studio-indigoMid to-[#3D1B73] pt-5 pb-3.5 px-4 text-center border-b-4 border-studio-saffron">
+                                    <div class="flex items-center justify-center gap-2.5">
+                                        <img id="cardLogo" src="./icon-512.png" alt="Logo" referrerpolicy="no-referrer"
+                                             style="width: 36px; height: 36px; border-radius: 50%; border: 2px solid #FBBF24; object-fit: cover; background: #FFF8E1;"
+                                             class="official-logo-img shrink-0">
+                                        <p id="prevSchool" class="font-heading font-extrabold text-xs sm:text-sm text-white uppercase leading-snug break-words text-left">
+                                            YOUR SCHOOL NAME
+                                        </p>
+                                    </div>
+                                    <span class="inline-block mt-2 px-3 py-0.5 rounded-full bg-studio-saffron text-[10px] font-extrabold text-white tracking-widest uppercase">
+                                        STUDENT IDENTITY CARD
+                                    </span>
+                                </div>
+                                <div class="px-4 pt-4 pb-3 text-center bg-gradient-to-b from-amber-50/70 to-white">
+                                    <div class="w-24 h-32 mx-auto rounded-2xl border-2 border-studio-saffron shadow-md overflow-hidden bg-slate-100 flex items-center justify-center">
+                                        <img id="prevPhoto" src="" alt="Photo" class="hidden w-full h-full object-cover">
+                                        <div id="prevPhotoPlaceholder" class="flex flex-col items-center justify-center text-slate-400 p-2">
+                                            <svg class="w-10 h-10 mb-1 text-slate-300" fill="currentColor" viewBox="0 0 24 24">
+                                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                                            </svg>
+                                            <span class="text-[9px] font-extrabold uppercase">Photo</span>
+                                        </div>
+                                    </div>
+                                    <h4 id="prevName" class="font-heading font-extrabold text-base text-studio-indigo uppercase mt-3 break-words">STUDENT FULL NAME</h4>
+                                    <div class="inline-flex items-center gap-2 mt-1 px-3 py-0.5 rounded-full bg-studio-ivory border border-amber-200 text-xs font-extrabold text-studio-saffron">
+                                        <span id="prevClass">Class: --</span><span class="text-slate-300">|</span><span id="prevRoll">Roll: --</span>
+                                    </div>
+                                </div>
+                                <div class="px-4 pb-4 text-[11px] space-y-1.5 border-t border-amber-100 pt-3">
+                                    <div class="grid grid-cols-12 gap-1"><span class="col-span-4 font-semibold text-slate-500">Father's Name</span><span class="col-span-8 font-bold text-slate-800 break-words">: <span id="prevFather">--</span></span></div>
+                                    <div class="grid grid-cols-12 gap-1"><span class="col-span-4 font-semibold text-slate-500">Mother's Name</span><span class="col-span-8 font-bold text-slate-800 break-words">: <span id="prevMother">--</span></span></div>
+                                    <div class="grid grid-cols-12 gap-1"><span class="col-span-4 font-semibold text-slate-500">Date of Birth</span><span class="col-span-8 font-bold text-slate-800">: <span id="prevDob">--</span></span></div>
+                                    <div class="grid grid-cols-12 gap-1"><span class="col-span-4 font-semibold text-slate-500">Mobile No.</span><span class="col-span-8 font-extrabold text-studio-indigo">: <span id="prevMobile">--</span></span></div>
+                                    <div class="grid grid-cols-12 gap-1"><span class="col-span-4 font-semibold text-slate-500">Address</span><span class="col-span-8 text-slate-700 leading-snug break-words">: <span id="prevAddress">--</span></span></div>
+                                </div>
+                                <div class="bg-studio-indigo px-3 py-2 text-center border-t-2 border-studio-gold">
+                                    <p class="text-[10px] text-amber-300 font-bold">Vidhyarthi Book Depot &bull; Suriyawan &bull; 087267 07145</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Current Session Submissions -->
+            <section class="bg-white rounded-3xl shadow-sm border border-amber-200/80 overflow-hidden">
+                <div class="p-5 border-b border-amber-100 flex items-center justify-between gap-3">
+                    <div>
+                        <h3 class="font-heading font-extrabold text-base sm:text-lg text-studio-indigo">Current Session Submissions</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Only entries submitted in this session appear here. Other schools remain strictly private.</p>
+                    </div>
+                    <span id="sessionTableCount" class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-studio-saffron text-white">0</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-studio-ivory text-studio-indigo border-b border-amber-200/80 text-[11px] font-extrabold uppercase">
+                                <th class="py-3 px-4">Photo</th><th class="py-3 px-4">Student Name</th><th class="py-3 px-4">Class &amp; Roll</th>
+                                <th class="py-3 px-4">DOB</th><th class="py-3 px-4">Father's Name</th><th class="py-3 px-4">Parent Mobile</th><th class="py-3 px-4">Cloud Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sessionTableBody" class="divide-y divide-amber-100/70"></tbody>
+                    </table>
+                    <div id="sessionEmptyState" class="py-10 text-center text-sm text-slate-500">
+                        No students submitted yet in this session.
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 3. OWNER ADMIN COMMAND STUDIO (CODE: ADMIN2027)                       -->
+    <!-- ===================================================================== -->
+    <div id="adminDashboardView" class="hidden flex-col w-full min-h-full">
+        <header class="bg-studio-indigo text-white border-b-4 border-studio-saffron sticky top-0 z-30 shadow-md w-full">
+            <div class="w-full max-w-[1240px] mx-auto px-3 sm:px-5 lg:px-6 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+                <div class="flex items-center gap-3">
+                    <div class="p-0.5 rounded-full bg-gradient-to-tr from-studio-saffron to-studio-gold shrink-0">
+                        <img id="adminHeaderLogo" src="./icon-512.png" alt="Logo" referrerpolicy="no-referrer"
+                             style="width: 46px; height: 46px; border-radius: 50%; object-fit: cover; background: #FFF8E1;"
+                             class="official-logo-img block">
+                    </div>
+                    <div>
+                        <h1 class="font-heading font-extrabold text-base sm:text-xl text-white leading-tight">VIDHYARTHI BOOK DEPOT</h1>
+                        <p class="text-xs text-amber-300 font-semibold">Owner Admin Studio &bull; Suriyawan, Bhadohi</p>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-2 flex-wrap">
+                    <span id="adminCloudBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold bg-white/10 text-amber-200 border border-white/15">
+                        Syncing Cloud...
+                    </span>
+                    <button type="button" id="soundAlertToggleBtn"
+                            class="inline-flex items-center gap-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 font-bold text-xs px-3 py-2 rounded-xl transition cursor-pointer"
+                            title="Auto-refresh every 45s & play chime on new login/student">
+                        <span id="soundAlertLabel">&#x1F50A; Live Sound: ON</span>
+                    </button>
+                    <button type="button" id="adminFullscreenBtn" class="bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-xs px-3 py-2 rounded-xl transition cursor-pointer">
+                        <span id="adminFullscreenLabel">&#x26F6; Full Screen</span>
+                    </button>
+                    <button type="button" id="adminExitBtn" class="bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs px-3.5 py-2 rounded-xl shadow transition cursor-pointer">
+                        &#x1F512; Lock / Exit
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="w-full max-w-[1240px] mx-auto px-3 sm:px-5 lg:px-6 py-5 space-y-5 box-border">
+            <!-- Hero Command Banner + Same-Day Instant Download Strip -->
+            <section id="adminHeroBanner" class="indigo-mesh text-white rounded-3xl p-5 sm:p-6 shadow-xl border-b-4 border-studio-saffron space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                    <div class="flex items-center gap-3.5">
+                        <img id="adminBannerLogo" src="./icon-512.png" alt="Logo" referrerpolicy="no-referrer"
+                             style="width: 52px; height: 52px; border-radius: 50%; border: 3px solid #FBBF24; object-fit: cover; background: #FFF8E1;"
+                             class="official-logo-img shrink-0 shadow-md">
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-studio-saffron text-white mb-1">
+                                PRIVATE OWNER CONTROL CENTER
+                            </span>
+                            <h2 class="font-heading font-extrabold text-lg sm:text-2xl text-white leading-tight">
+                                School ID Card Admin Dashboard
+                            </h2>
+                            <p class="text-xs text-indigo-100 mt-0.5">
+                                Auto Google Drive school folders, 4-channel instant alerts &amp; same-day downloads.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="bannerAddSchoolBtn" class="px-4 py-2.5 rounded-xl bg-studio-gold hover:bg-amber-300 text-studio-indigo font-extrabold text-xs sm:text-sm shadow transition cursor-pointer">+ Add School</button>
+                        <button type="button" id="adminRefreshBtn" class="px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white font-bold text-xs sm:text-sm transition cursor-pointer">&#x21BB; Sync Now</button>
+                        <button type="button" id="bannerExportExcelBtn" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow transition cursor-pointer">All Excel (.xlsx)</button>
+                        <button type="button" id="bannerExportZipBtn" class="px-3.5 py-2.5 rounded-xl bg-studio-violet hover:bg-purple-700 text-white font-bold text-xs sm:text-sm shadow transition cursor-pointer">All Photos (ZIP)</button>
+                        <button type="button" id="bannerBackupJsonBtn" class="px-3 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white font-bold text-xs transition cursor-pointer">&#x1F4BE; Backup</button>
+                        <button type="button" id="bannerRestoreJsonBtn" class="px-3 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white font-bold text-xs transition cursor-pointer">&#x1F4C2; Restore</button>
+                        <input type="file" id="restoreBackupInput" accept="application/json,.json" class="hidden">
+                    </div>
+                </div>
+
+                <!-- Same-Day Instant Download Strip -->
+                <div class="bg-white/10 border border-amber-300/35 rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-lg shrink-0 shadow">&#x26A1;</span>
+                        <div>
+                            <div class="text-xs sm:text-sm font-extrabold text-amber-300">
+                                Same-Day Instant Download (<span id="todayDateLabel">--</span>)
+                            </div>
+                            <p class="text-[11px] sm:text-xs text-indigo-100">
+                                Aaj aaye <strong id="todayBannerCount" class="text-white">0</strong> students ka Excel &amp; Photos ZIP turant download karein.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="viewTodayRecordsBtn" class="px-3.5 py-2 rounded-xl bg-white text-studio-indigo hover:bg-amber-50 font-extrabold text-xs shadow-xs transition cursor-pointer">&#x1F441; View Today's Data</button>
+                        <button type="button" id="downloadTodayExcelBtn" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs shadow-xs transition cursor-pointer">&#x1F4E5; Today's Excel</button>
+                        <button type="button" id="downloadTodayZipBtn" class="px-3.5 py-2 rounded-xl bg-studio-saffron hover:bg-studio-saffronHover text-white font-extrabold text-xs shadow-xs transition cursor-pointer">&#x1F4E6; Today's Photos ZIP</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3 Admin Navigation Tabs -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <button type="button" id="tabDataBtn" class="w-full py-3 px-4 rounded-2xl text-xs sm:text-sm font-extrabold bg-studio-indigo text-amber-300 border-b-4 border-studio-saffron shadow-md flex items-center justify-center gap-2 transition cursor-pointer">
+                    &#x1F4CA; School-Wise Data &amp; Downloads
+                </button>
+                <button type="button" id="tabManagerBtn" class="w-full py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold bg-white text-studio-indigo hover:bg-amber-50 border border-amber-200 shadow-xs flex items-center justify-center gap-2 transition cursor-pointer">
+                    <span>&#x1F3EB; Add &amp; Manage Schools</span>
+                    <span id="tabSchoolsBadge" class="px-2 py-0.5 rounded-full text-xs font-black bg-studio-saffron text-white">0</span>
+                </button>
+                <button type="button" id="tabAlertsBtn" class="w-full py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold bg-white text-studio-indigo hover:bg-amber-50 border border-amber-200 shadow-xs flex items-center justify-center gap-2 transition cursor-pointer">
+                    <span>&#x1F514; 4-Channel Instant Alerts</span>
+                    <span id="tabLogsBadge" class="px-2 py-0.5 rounded-full text-xs font-black bg-emerald-600 text-white">0</span>
+                </button>
+            </div>
+
+            <!-- TAB 1: SCHOOL-WISE DATA & DOWNLOADS -->
+            <div id="adminDataTab" class="space-y-5 w-full">
+                <div id="adminAllSchoolsOverview" class="space-y-5 w-full">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-amber-200/80 shadow-xs border-l-4 border-l-studio-indigo">
+                            <p class="text-[11px] font-extrabold uppercase text-slate-500">Total Students</p>
+                            <p id="statTotalStudents" class="text-2xl sm:text-3xl font-black text-studio-indigo mt-1">0</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-amber-200/80 shadow-xs border-l-4 border-l-studio-saffron">
+                            <p class="text-[11px] font-extrabold uppercase text-slate-500">Registered Schools</p>
+                            <p id="statTotalSchools" class="text-2xl sm:text-3xl font-black text-studio-saffron mt-1">0</p>
+                        </div>
+                        <div id="todayKpiCard" class="bg-white rounded-2xl p-4 sm:p-5 border border-emerald-200 shadow-xs border-l-4 border-l-emerald-600 cursor-pointer hover:bg-emerald-50/40 transition">
+                            <div class="flex items-center justify-between">
+                                <p class="text-[11px] font-extrabold uppercase text-slate-500">Today's Entries</p>
+                                <span class="text-xs font-extrabold text-emerald-700">View &rarr;</span>
+                            </div>
+                            <p id="statTodayEntries" class="text-2xl sm:text-3xl font-black text-emerald-700 mt-1">0</p>
+                        </div>
+                    </div>
+
+                    <section class="space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="font-heading font-extrabold text-base sm:text-lg text-studio-indigo">School-Wise Separate Folders &amp; Files</h3>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" id="openAllSchoolsTableBtn" class="px-3.5 py-2 rounded-xl bg-studio-indigo hover:bg-studio-indigoMid text-amber-300 text-xs font-extrabold shadow-xs transition cursor-pointer">&#x1F4CB; View All Combined</button>
+                                <button type="button" id="quickAddSchoolLink" class="px-3.5 py-2 rounded-xl bg-studio-saffron hover:bg-studio-saffronHover text-white text-xs font-extrabold shadow-xs transition cursor-pointer">+ Add New School</button>
+                            </div>
+                        </div>
+                        <div id="schoolCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                    </section>
+                </div>
+
+                <!-- Selected School / Today / All Table View -->
+                <section id="selectedSchoolView" class="hidden bg-white rounded-3xl shadow-md border border-amber-200 overflow-hidden w-full">
+                    <div class="bg-studio-indigo text-white p-4 sm:p-5 border-b-4 border-studio-saffron flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <button type="button" id="backToSchoolsBtn" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs sm:text-sm font-extrabold transition cursor-pointer">&larr; Back</button>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 id="selectedSchoolTitle" class="font-heading font-extrabold text-base sm:text-lg text-white">School Students</h3>
+                                <span id="selectedSchoolCodePill" class="px-2.5 py-0.5 rounded-lg bg-studio-gold text-studio-indigo font-mono text-xs font-black">CODE</span>
+                                <span id="selectedSchoolCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/50">0 Students</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" id="selectedSchoolExcelBtn" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold shadow transition cursor-pointer">Download Excel (.xlsx)</button>
+                            <button type="button" id="selectedSchoolZipBtn" class="px-3.5 py-2 rounded-xl bg-studio-saffron hover:bg-studio-saffronHover text-white text-xs sm:text-sm font-extrabold shadow transition cursor-pointer">Download Photos (ZIP)</button>
+                            <button type="button" id="selectedSchoolClearBtn" class="hidden px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow transition cursor-pointer">&#x1F5D1; Clear Data</button>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-studio-ivory border-b border-amber-200/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                        <div class="flex items-center gap-2 text-xs font-extrabold text-studio-indigo">
+                            <span>Showing Records:</span>
+                            <span id="adminFilteredCount" class="px-2.5 py-0.5 rounded-full bg-studio-saffron text-white">0</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 w-full sm:w-auto">
+                            <input type="text" id="adminSearchInput" placeholder="Search name, father, roll, mobile..." class="px-3.5 py-2 rounded-xl border border-amber-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-studio-saffron sm:min-w-[210px]">
+                            <select id="adminSchoolFilter" class="px-3.5 py-2 rounded-xl border border-amber-200 text-xs font-bold bg-white focus:outline-none focus:ring-2 focus:ring-studio-saffron"><option value="ALL">All Schools</option></select>
+                            <select id="adminClassFilter" class="px-3.5 py-2 rounded-xl border border-amber-200 text-xs font-bold bg-white focus:outline-none focus:ring-2 focus:ring-studio-saffron">
+                                <option value="ALL">All Classes</option>
+                                <option value="Nursery">Nursery</option>
+                                <option value="LKG">LKG</option>
+                                <option value="UKG">UKG</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                                <option value="10">10</option>
+                                <option value="11">11</option>
+                                <option value="12">12</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="w-full overflow-x-auto">
+                        <table class="w-full min-w-[780px] text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-studio-ivory text-studio-indigo border-b border-amber-200/80 text-[11px] font-extrabold uppercase">
+                                    <th class="py-3 px-3.5">Photo</th><th class="py-3 px-3.5">Student &amp; Class</th><th class="py-3 px-3.5">Father / Mother</th>
+                                    <th class="py-3 px-3.5">DOB &amp; Mobile</th><th class="py-3 px-3.5">Address</th><th class="py-3 px-3.5">School &amp; Teacher</th>
+                                    <th class="py-3 px-3.5">Timestamp</th><th class="py-3 px-3.5 text-center">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminRecordsBody" class="divide-y divide-amber-100/70"></tbody>
+                        </table>
+                        <div id="adminEmptyState" class="py-12 text-center text-sm text-slate-500">No student records match the current filter.</div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- TAB 2: ADD & MANAGE SCHOOLS -->
+            <div id="adminManagerTab" class="hidden space-y-6">
+                <section class="bg-white rounded-3xl shadow-sm border border-amber-200 overflow-hidden">
+                    <div class="bg-gradient-to-r from-studio-indigo to-studio-indigoMid px-5 py-4 border-b-4 border-studio-saffron">
+                        <h3 class="font-heading font-extrabold text-base sm:text-lg text-white">Add New School &amp; Auto-Create Drive Folder</h3>
+                        <p class="text-xs text-amber-200 mt-0.5">Adding a school immediately creates its separate folder, Photos folder &amp; Google Sheet in Drive.</p>
+                    </div>
+                    <form id="addSchoolForm" class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                        <div class="md:col-span-5">
+                            <label for="newSchoolName" class="block text-xs font-extrabold text-studio-indigo uppercase mb-1.5">School Name *</label>
+                            <input type="text" id="newSchoolName" required placeholder="e.g., Saraswati Vidya Mandir, Suriyawan" class="w-full rounded-xl border-2 border-amber-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-studio-saffron">
+                        </div>
+                        <div class="md:col-span-4">
+                            <label for="newSchoolCode" class="block text-xs font-extrabold text-studio-indigo uppercase mb-1.5">Access Code *</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="newSchoolCode" required placeholder="e.g., SVM2027" class="w-full rounded-xl border-2 border-amber-200 px-3.5 py-2.5 text-sm font-extrabold uppercase tracking-widest focus:outline-none focus:ring-2 focus:ring-studio-saffron">
+                                <button type="button" id="autoGenCodeBtn" class="px-3.5 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-studio-indigo text-xs font-extrabold cursor-pointer">&#x26A1; Auto</button>
+                            </div>
+                        </div>
+                        <div class="md:col-span-3">
+                            <button type="submit" id="addSchoolSubmitBtn" class="w-full py-3 px-4 rounded-xl bg-studio-saffron hover:bg-studio-saffronHover text-white font-extrabold text-xs sm:text-sm shadow-md transition cursor-pointer">+ Save School &amp; Folder</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="bg-white rounded-3xl shadow-sm border border-amber-200/80 overflow-hidden">
+                    <div class="p-5 border-b border-amber-100 flex items-center justify-between gap-3">
+                        <div>
+                            <h3 class="font-heading font-extrabold text-base sm:text-lg text-studio-indigo">Registered Schools &amp; Access Codes</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Copy WhatsApp invites, disable/enable codes, export Excel/ZIP, or clear completed data.</p>
+                        </div>
+                        <span id="registeredSchoolCount" class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-studio-indigo text-amber-300">0</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-studio-ivory text-studio-indigo border-b border-amber-200/80 text-[11px] font-extrabold uppercase">
+                                    <th class="py-3 px-4">School Name</th><th class="py-3 px-4">Access Code</th><th class="py-3 px-4 text-center">Students</th>
+                                    <th class="py-3 px-4 text-center">Status</th><th class="py-3 px-4 text-right">Actions &amp; Exports</th>
+                                </tr>
+                            </thead>
+                            <tbody id="manageSchoolsBody" class="divide-y divide-amber-100/70"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- TAB 3: 4-CHANNEL INSTANT ALERT CENTER -->
+            <div id="adminAlertsTab" class="hidden space-y-6">
+                <section class="bg-white rounded-3xl shadow-sm border border-amber-200 overflow-hidden">
+                    <div class="bg-gradient-to-r from-studio-indigo via-studio-indigoMid to-studio-violet px-5 py-4 border-b-4 border-studio-gold flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-heading font-extrabold text-base sm:text-lg text-white">&#x1F514; 4-Channel Instant Alert Center</h3>
+                            <p class="text-xs text-amber-200 mt-0.5">Teacher ke login karte hi aur pehla student add hote hi aapko 1 second me alert milega!</p>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-[11px] font-extrabold">100% Automatic</span>
+                    </div>
+
+                    <form id="notificationSettingsForm" class="p-5 sm:p-6 space-y-5">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Channel 1: Gmail Auto Email -->
+                            <div class="p-4 rounded-2xl bg-studio-ivory border border-amber-200/90 space-y-2.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-extrabold text-sm text-studio-indigo">&#x1F4E7; 1. Email Alert (Gmail)</span>
+                                    <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">100% Auto</span>
+                                </div>
+                                <div>
+                                    <label for="settingNotifyEmail" class="block text-[11px] font-extrabold text-slate-600 uppercase mb-1">Owner Alert Email(s)</label>
+                                    <input type="text" id="settingNotifyEmail" placeholder="main@gmail.com, backup@gmail.com"
+                                           class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-studio-saffron">
+                                </div>
+                                <p class="text-[11px] text-slate-600 leading-relaxed">Bina kisi API key ke turant kaam karta hai. 2 emails comma (<code>,</code>) lagakar daal sakte hain.</p>
+                            </div>
+
+                            <!-- Channel 2: ntfy 1-Sec Free Phone Push -->
+                            <div class="p-4 rounded-2xl bg-amber-50/70 border-2 border-amber-300 space-y-2.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-extrabold text-sm text-studio-indigo">&#x1F4F1; 2. Instant Phone Push (ntfy App)</span>
+                                    <span class="px-2 py-0.5 rounded-full bg-studio-saffron text-white text-[10px] font-extrabold">Fastest 1-Sec</span>
+                                </div>
+                                <div>
+                                    <label for="settingNtfyTopic" class="block text-[11px] font-extrabold text-slate-600 uppercase mb-1">Secret Topic Name</label>
+                                    <div class="flex gap-2">
+                                        <input type="text" id="settingNtfyTopic" placeholder="e.g., vbd_alert_8726707145"
+                                               class="w-full rounded-xl border border-amber-300 bg-white px-3.5 py-2 text-sm font-bold text-studio-indigo focus:outline-none focus:ring-2 focus:ring-studio-saffron">
+                                        <button type="button" id="genNtfyTopicBtn" class="px-3 py-2 rounded-xl bg-studio-indigo hover:bg-studio-indigoMid text-amber-300 text-xs font-extrabold whitespace-nowrap cursor-pointer">&#x26A1; Generate</button>
+                                    </div>
+                                </div>
+                                <p class="text-[11px] text-amber-950 leading-relaxed">Play Store se free <strong>ntfy</strong> app install karein &rarr; <strong>+</strong> dabakar yahi topic subscribe karein.</p>
+                            </div>
+
+                            <!-- Channel 3: Automatic WhatsApp (CallMeBot) -->
+                            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-extrabold text-sm text-emerald-950">&#x1F4AC; 3. Auto WhatsApp (CallMeBot)</span>
+                                    <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold">Free</span>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    <div>
+                                        <label for="settingWhatsappNumber" class="block text-[11px] font-extrabold text-slate-600 uppercase mb-1">WhatsApp (With 91)</label>
+                                        <input type="text" id="settingWhatsappNumber" value="918726707145" placeholder="918726707145"
+                                               class="w-full rounded-xl border border-emerald-300 bg-white px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    </div>
+                                    <div>
+                                        <label for="settingCallmebotKey" class="block text-[11px] font-extrabold text-slate-600 uppercase mb-1">CallMeBot API Key</label>
+                                        <input type="text" id="settingCallmebotKey" placeholder="6-7 digit key"
+                                               class="w-full rounded-xl border border-emerald-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    </div>
+                                </div>
+                                <p class="text-[11px] text-emerald-900 leading-relaxed">CallMeBot se mili 6-digit API Key yahan paste karke Save karein.</p>
+                            </div>
+
+                            <!-- Channel 4: Telegram Bot -->
+                            <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200 space-y-2.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-extrabold text-sm text-sky-950">&#x2708;&#xFE0F; 4. Auto Telegram Bot</span>
+                                    <span class="px-2 py-0.5 rounded-full bg-sky-600 text-white text-[10px] font-extrabold">Unlimited</span>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    <div>
+                                        <label for="settingTelegramToken" class="block text-[11px] font-extrabold text-slate-600 uppercase mb-1">Bot Token</label>
+                                        <input type="text" id="settingTelegramToken" placeholder="123456:ABC-DEF..."
+                                               class="w-full rounded-xl border border-sky-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+                                    </div>
+                                    <div>
+                                        <label for="settingTelegramChatId" class="block text-[11px] font-extrabold text-slate-600 uppercase mb-1">Chat ID</label>
+                                        <input type="text" id="settingTelegramChatId" placeholder="e.g., 987654321"
+                                               class="w-full rounded-xl border border-sky-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+                                    </div>
+                                </div>
+                                <p class="text-[11px] text-sky-900 leading-relaxed"><code>@BotFather</code> se Bot Token aur <code>@userinfobot</code> se Chat ID lekar paste karein.</p>
+                            </div>
+                        </div>
+
+                        <div id="testAlertReportBox" class="hidden rounded-2xl p-4 text-xs sm:text-sm font-semibold border"></div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-amber-100">
+                            <button type="button" id="sendTestAlertBtn" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-studio-saffron to-amber-500 hover:brightness-105 text-white font-extrabold text-xs sm:text-sm shadow transition cursor-pointer disabled:opacity-60">
+                                <span>&#x1F514; Send Test Alert Now</span>
+                            </button>
+                            <button type="submit" id="saveSettingsBtn" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow transition cursor-pointer disabled:opacity-60">
+                                <span>&#x1F4BE; Save Alert Settings</span>
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Live Activity Log -->
+                <section class="bg-white rounded-3xl shadow-sm border border-amber-200/80 overflow-hidden">
+                    <div class="p-5 border-b border-amber-100 flex items-center justify-between gap-3">
+                        <div>
+                            <h3 class="font-heading font-extrabold text-base sm:text-lg text-studio-indigo">Live Teacher Login &amp; Data-Start Activity Log</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Kaun se school ke teacher ne kab login kiya ya data entry start ki.</p>
+                        </div>
+                        <span id="logsTableCount" class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-emerald-600 text-white">0</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-studio-ivory text-studio-indigo border-b border-amber-200/80 text-[11px] font-extrabold uppercase">
+                                    <th class="py-3 px-4">Event</th><th class="py-3 px-4">School &amp; Code</th><th class="py-3 px-4">Teacher Details</th>
+                                    <th class="py-3 px-4">Date &amp; Time (IST)</th><th class="py-3 px-4 text-right">Quick Reply</th>
+                                </tr>
+                            </thead>
+                            <tbody id="activityLogsBody" class="divide-y divide-amber-100/70"></tbody>
+                        </table>
+                        <div id="logsEmptyState" class="py-10 text-center text-sm text-slate-500">No teacher login activity recorded yet.</div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- DESKTOP WEBCAM MODAL -->
+    <div id="cameraModal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border-2 border-studio-gold">
+            <div class="bg-studio-indigo text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-studio-saffron">
+                <h3 class="font-heading font-extrabold text-sm sm:text-base flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse"></span>Live Camera Capture
+                </h3>
+                <button type="button" id="closeCameraModalBtn" class="text-slate-300 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
+            </div>
+            <div class="p-4 bg-black relative flex items-center justify-center min-h-[290px]">
+                <video id="webcamVideo" autoplay playsinline muted class="w-full max-h-[340px] rounded-2xl object-cover"></video>
+                <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+                    <div class="w-44 h-56 rounded-full border-2 border-dashed border-amber-400/90"></div>
+                </div>
+            </div>
+            <div class="p-4 bg-studio-ivory flex flex-wrap items-center justify-between gap-2">
+                <button type="button" id="fallbackPhoneCamBtn" class="px-3.5 py-2 rounded-xl bg-amber-200 hover:bg-amber-300 text-studio-indigo text-xs font-extrabold cursor-pointer">Use Phone Camera</button>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="cancelCameraBtn" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-700 cursor-pointer">Cancel</button>
+                    <button type="button" id="captureSnapBtn" class="px-4 py-2 rounded-xl bg-studio-saffron hover:bg-studio-saffronHover text-white text-xs font-extrabold cursor-pointer">Capture Photo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PHOTO LIGHTBOX MODAL -->
+    <div id="photoViewerModal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full overflow-hidden border-2 border-studio-gold">
+            <div class="bg-studio-indigo text-white px-5 py-3 flex items-center justify-between border-b-2 border-studio-saffron">
+                <div>
+                    <h4 id="viewerTitle" class="font-heading font-extrabold text-sm">Student Photo</h4>
+                    <p id="viewerSubtitle" class="text-[11px] text-amber-300"></p>
+                </div>
+                <button type="button" id="closeViewerBtn" class="text-slate-300 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
+            </div>
+            <div class="p-5 bg-studio-ivory flex flex-col items-center gap-3">
+                <img id="viewerImg" src="" alt="Student Full Photo" class="w-56 h-72 rounded-2xl border-2 border-studio-saffron shadow-md object-cover bg-white">
+                <div id="viewerMeta" class="w-full text-xs text-slate-700 bg-white rounded-2xl p-3 border border-amber-200 space-y-1"></div>
+            </div>
+            <div class="p-4 bg-white border-t border-amber-100 flex justify-end">
+                <button type="button" id="viewerDownloadBtn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow cursor-pointer">Download Photo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONFIRMATION MODAL -->
+    <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-5 space-y-4 border-t-4 border-studio-saffron">
+            <h3 id="confirmTitle" class="font-heading font-extrabold text-base text-studio-indigo">Confirm Action</h3>
+            <p id="confirmMessage" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+            <div class="flex items-center justify-end gap-2.5">
+                <button type="button" id="confirmCancelBtn" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100 cursor-pointer">Cancel</button>
+                <button type="button" id="confirmOkBtn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow cursor-pointer">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATIONS STACK -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- OFFICIAL LOGO LOADER + PWA SERVICE WORKER & INSTALL PROMPT            -->
+    <!-- ===================================================================== -->
+    <script>
+        const LOCAL_ICON_URL = './icon-512.png';
+        const HOSTED_LOGO_URL = 'https://sites.google.com/sitesv-images-rt/APXyLQc2Rl6BO78Q_aMXTQmEvclw3eQl04yrPG80tKnlafgraB3Nx27Tr5TsbtKyKpWhvikNE-LJJV_1-TRu0aDMcK_qrQm-OYgP2fJk6UCXyCeka8qcusx4uI1y6nYsk50Hf8mOY8YenPjUhZO5W3g8XeJinJQG6OA7WmEfxPR_V5IQlii9-bPyLUMwneQhQfsUSOWrf9BgcYpskufpWQ1unsg9sw';
+
+        (function initOfficialLogo() {
+            const imgs = document.querySelectorAll('.official-logo-img');
+            imgs.forEach(img => {
+                img.onerror = function () {
+                    this.onerror = null;
+                    this.src = HOSTED_LOGO_URL;
+                };
+                if (!img.getAttribute('src')) img.src = LOCAL_ICON_URL;
+            });
+        })();
+
+        // Register PWA Service Worker for Installable App Experience
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
+        }
+
+        // Handle Native "Install App" Prompt (Android Chrome / Edge / Desktop)
+        let deferredInstallPrompt = null;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            const bar = document.getElementById('pwaInstallBar');
+            const loginBtn = document.getElementById('loginInstallAppBtn');
+            const headerBtn = document.getElementById('headerInstallAppBtn');
+            if (bar && sessionStorage.getItem('vbd_pwa_dismissed') !== '1') bar.classList.remove('hidden');
+            if (loginBtn) loginBtn.classList.remove('hidden');
+            if (headerBtn) headerBtn.classList.remove('hidden');
+        });
+
+        async function triggerPwaInstall() {
+            if (!deferredInstallPrompt) return;
+            deferredInstallPrompt.prompt();
+            const choice = await deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+            ['pwaInstallBar', 'loginInstallAppBtn', 'headerInstallAppBtn'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const pwaBtn = document.getElementById('pwaInstallBtn');
+            const loginBtn = document.getElementById('loginInstallAppBtn');
+            const headerBtn = document.getElementById('headerInstallAppBtn');
+            const dismissBtn = document.getElementById('pwaDismissBtn');
+            if (pwaBtn) pwaBtn.addEventListener('click', triggerPwaInstall);
+            if (loginBtn) loginBtn.addEventListener('click', triggerPwaInstall);
+            if (headerBtn) headerBtn.addEventListener('click', triggerPwaInstall);
+            if (dismissBtn) {
+                dismissBtn.addEventListener('click', () => {
+                    sessionStorage.setItem('vbd_pwa_dismissed', '1');
+                    document.getElementById('pwaInstallBar').classList.add('hidden');
+                });
+            }
+        });
+    </script>
+
+    <!-- ===================================================================== -->
+    <!-- CORE APPLICATION LOGIC (STRICT VALIDATION + CLOUD SYNC + ALERTS)      -->
+    <!-- ===================================================================== -->
+    <script>
+        (function () {
+            const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxs4uQTDZ52a9Sxfqtq7ccSyEZo_4I8Vo_saGUc5R8kxEhDI8ndQlDWNZRh2SLzgTa6/exec';
+            const ADMIN_SECRET_CODE = 'ADMIN2027';
+            const OWNER_WHATSAPP_DEFAULT = '918726707145';
+            const IDB_NAME = 'VBD_Studio_DB_v10';
+            const IDB_STORE = 'kv_store';
+            const K_SCHOOLS = 'vbd_sch_v10', K_RECORDS = 'vbd_rec_v10', K_LOGS = 'vbd_logs_v10', K_QUEUE = 'vbd_q_v10';
+            const S_SCHOOL = 'vbd_s_sch_v10', S_TEACHER = 'vbd_s_tch_v10', S_ENTRIES = 'vbd_s_ent_v10', S_ADMIN = 'vbd_s_adm_v10', S_ALERT = 'vbd_s_alt_v10';
+
+            const STARTER_SCHOOL = {
+                id: 'sch_default_vbd2027',
+                schoolName: 'Vidhyarthi Demo Public School, Suriyawan',
+                accessCode: 'VBD2027',
+                active: true,
+                createdAt: 1700000000000
+            };
+
+            // IndexedDB + localStorage Offline Cache
+            let idbP = null;
+            function openIdb() {
+                if (idbP) return idbP;
+                idbP = new Promise(res => {
+                    if (!window.indexedDB) return res(null);
+                    try {
+                        const r = indexedDB.open(IDB_NAME, 1);
+                        r.onupgradeneeded = e => {
+                            if (!e.target.result.objectStoreNames.contains(IDB_STORE)) {
+                                e.target.result.createObjectStore(IDB_STORE);
+                            }
+                        };
+                        r.onsuccess = () => res(r.result);
+                        r.onerror = () => res(null);
+                    } catch (_) { res(null); }
+                });
+                return idbP;
+            }
+
+            async function loadLocal(key) {
+                const db = await openIdb();
+                if (db) {
+                    const v = await new Promise(res => {
+                        try {
+                            const req = db.transaction(IDB_STORE, 'readonly').objectStore(IDB_STORE).get(key);
+                            req.onsuccess = () => res(req.result);
+                            req.onerror = () => res(null);
+                        } catch (_) { res(null); }
+                    });
+                    if (Array.isArray(v)) return v;
+                }
+                try {
+                    const p = JSON.parse(localStorage.getItem(key) || '[]');
+                    return Array.isArray(p) ? p : [];
+                } catch (_) { return []; }
+            }
+
+            async function saveLocal(key, arr) {
+                const db = await openIdb();
+                if (db) {
+                    await new Promise(res => {
+                        try {
+                            const tx = db.transaction(IDB_STORE, 'readwrite');
+                            tx.objectStore(IDB_STORE).put(arr, key);
+                            tx.oncomplete = res;
+                            tx.onerror = res;
+                        } catch (_) { res(); }
+                    });
+                }
+                try { localStorage.setItem(key, JSON.stringify(arr)); } catch (_) {}
+            }
+
+            // State
+            let allSchools = [], allRecords = [], allActivityLogs = [], pendingQueue = [];
+            let portalSettings = {
+                notifyEmail: '',
+                ntfyTopic: '',
+                whatsappNumber: OWNER_WHATSAPP_DEFAULT,
+                callmebotApiKey: '',
+                telegramBotToken: '',
+                telegramChatId: ''
+            };
+            let activeSchool = null, sessionSubmissions = [], currentPhotoBase64 = '', webcamStream = null;
+            let pendingConfirmFn = null, currentLightboxPhoto = { url: '', filename: 'student.jpg' }, selectedSchoolViewId = null;
+            let soundAlertsEnabled = true, adminPollTimer = null, lastKnownRecordCount = -1, lastKnownLogCount = -1;
+
+            const $ = id => document.getElementById(id);
+            const fields = {
+                schoolName: $('schoolName'), teacherName: $('teacherName'), teacherMobile: $('teacherMobile'),
+                studentName: $('studentName'), studentClass: $('studentClass'), rollNo: $('rollNo'),
+                dob: $('dob'), dobDay: $('dobDay'), dobMonth: $('dobMonth'), dobYear: $('dobYear'),
+                fatherName: $('fatherName'), motherName: $('motherName'), parentMobile: $('parentMobile'), address: $('address')
+            };
+
+            // Strict Input Sanitization Helpers (ASCII 0-9 + Devanagari ०-९)
+            const DIGITS_REGEX = /[0-9\u0966-\u096F]/g;
+            const stripNumbers = str => String(str || '').replace(DIGITS_REGEX, '');
+            const onlyAsciiDigits = str => String(str || '').replace(/[^0-9]/g, '');
+            const normalizeClass = c => String(c || '').trim().replace(/^Class\s+/i, '');
+
+            // General Helpers
+            const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            const pad2 = n => String(n).padStart(2, '0');
+            const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; };
+            const fmtDate = iso => /^\d{4}-\d{2}-\d{2}$/.test(iso || '') ? iso.split('-').reverse().join('-') : '--';
+            const cleanPart = s => String(s || 'Unknown').trim().replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'Unknown';
+            const photoName = r => `${cleanPart(r.rollNo)}_${cleanPart(r.studentName)}_${cleanPart(normalizeClass(r.studentClass))}.jpg`;
+            const scrollTop = () => { try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); } catch (_) { window.scrollTo(0, 0); } };
+            const mergeById = (a, b) => {
+                const m = new Map();
+                b.forEach(x => x && x.id && m.set(x.id, x));
+                a.forEach(x => x && x.id && m.set(x.id, x));
+                return [...m.values()];
+            };
+
+            // Soft WebAudio Chime
+            function playNotificationChime() {
+                if (!soundAlertsEnabled) return;
+                try {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return;
+                    const ctx = new AudioCtx();
+                    const now = ctx.currentTime;
+                    [587.33, 880].forEach((freq, i) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + i * 0.14);
+                        gain.gain.setValueAtTime(0.001, now + i * 0.14);
+                        gain.gain.exponentialRampToValueAtTime(0.18, now + i * 0.14 + 0.03);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.35);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + i * 0.14);
+                        osc.stop(now + i * 0.14 + 0.36);
+                    });
+                } catch (_) {}
+            }
+
+            function showToast(msg, type = 'info') {
+                const c = $('toastContainer'); if (!c) return;
+                const cls = {
+                    success: 'bg-emerald-700 border-amber-300 text-white',
+                    error: 'bg-rose-700 border-amber-300 text-white',
+                    info: 'bg-studio-indigo border-studio-saffron text-white'
+                }[type] || 'bg-studio-indigo border-studio-saffron text-white';
+                const t = document.createElement('div');
+                t.className = `pointer-events-auto px-4 py-3 rounded-2xl border-l-4 shadow-xl text-xs sm:text-sm font-bold transition-all duration-300 ${cls}`;
+                t.textContent = msg;
+                c.appendChild(t);
+                setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 300); }, 3600);
+            }
+
+            function openConfirm(title, msg, fn) {
+                pendingConfirmFn = fn;
+                $('confirmTitle').textContent = title;
+                $('confirmMessage').textContent = msg;
+                $('confirmModal').classList.remove('hidden');
+            }
+            function closeConfirm() {
+                pendingConfirmFn = null;
+                $('confirmModal').classList.add('hidden');
+            }
+
+            function copyClip(text) {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+                    document.body.appendChild(ta); ta.select();
+                    const ok = document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    return ok;
+                } catch (_) { return false; }
+            }
+
+            // Cloud Engine
+            function setBadges(state) {
+                [$('teacherCloudBadge'), $('adminCloudBadge')].forEach(el => {
+                    if (!el) return;
+                    if (state === 'connected') {
+                        el.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/50';
+                        el.textContent = '● Cloud Connected';
+                    } else if (state === 'syncing') {
+                        el.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold bg-amber-400/20 text-amber-200 border border-amber-300/50';
+                        el.textContent = '↻ Syncing Cloud...';
+                    } else {
+                        el.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold bg-rose-500/25 text-rose-100 border border-rose-400/60';
+                        el.textContent = '● Offline (Auto-Queued)';
+                    }
+                });
+            }
+
+            async function cloudPost(payload) {
+                const res = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const json = await res.json();
+                if (!json || json.ok !== true) throw new Error((json && json.error) || 'Failed');
+                return json;
+            }
+
+            async function flushQueue() {
+                if (!pendingQueue.length) return;
+                const rem = [];
+                for (const item of pendingQueue) {
+                    try { await cloudPost(item); } catch (_) { rem.push(item); }
+                }
+                pendingQueue = rem;
+                await saveLocal(K_QUEUE, pendingQueue);
+            }
+
+            async function enqueue(payload) {
+                pendingQueue.push(payload);
+                await saveLocal(K_QUEUE, pendingQueue);
+            }
+
+            async function syncCloud(showMsg = false, isBackgroundPoll = false) {
+                if (!isBackgroundPoll) setBadges('syncing');
+                try {
+                    await flushQueue();
+                    const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=getAll&t=${Date.now()}`);
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const data = await res.json();
+                    if (!data || data.ok !== true) throw new Error('Invalid response');
+
+                    let sList = Array.isArray(data.schools) ? data.schools : [];
+                    let rList = Array.isArray(data.records) ? data.records : [];
+                    let lList = Array.isArray(data.logs) ? data.logs : [];
+
+                    if (data.settings) {
+                        portalSettings = {
+                            notifyEmail: data.settings.notifyEmail || '',
+                            ntfyTopic: data.settings.ntfyTopic || '',
+                            whatsappNumber: data.settings.whatsappNumber || OWNER_WHATSAPP_DEFAULT,
+                            callmebotApiKey: data.settings.callmebotApiKey || '',
+                            telegramBotToken: data.settings.telegramBotToken || '',
+                            telegramChatId: data.settings.telegramChatId || ''
+                        };
+                    }
+
+                    if (!sList.length) {
+                        sList = [{ ...STARTER_SCHOOL }];
+                        try { await cloudPost({ action: 'saveSchool', school: STARTER_SCHOOL }); } catch (_) {}
+                    }
+
+                    const qRecs = pendingQueue.filter(q => q.action === 'saveRecord' && q.record).map(q => q.record);
+                    const qSchs = pendingQueue.filter(q => q.action === 'saveSchool' && q.school).map(q => q.school);
+                    const newRecords = mergeById(rList, qRecs).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    const newLogs = lList.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+                    if (isBackgroundPoll && !$('adminDashboardView').classList.contains('hidden')) {
+                        if (lastKnownLogCount >= 0 && newLogs.length > lastKnownLogCount) {
+                            playNotificationChime();
+                            const latest = newLogs[0];
+                            showToast(`🔔 New Activity: ${latest ? latest.schoolName : 'Teacher Logged In'}!`, 'success');
+                        } else if (lastKnownRecordCount >= 0 && newRecords.length > lastKnownRecordCount) {
+                            playNotificationChime();
+                            showToast(`📥 New student entry received! Total: ${newRecords.length}`, 'success');
+                        }
+                    }
+
+                    allSchools = mergeById(sList, qSchs).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    allRecords = newRecords;
+                    allActivityLogs = newLogs;
+                    lastKnownRecordCount = allRecords.length;
+                    lastKnownLogCount = allActivityLogs.length;
+
+                    await saveLocal(K_SCHOOLS, allSchools);
+                    await saveLocal(K_RECORDS, allRecords);
+                    await saveLocal(K_LOGS, allActivityLogs);
+
+                    setBadges('connected');
+                    if (!$('adminDashboardView').classList.contains('hidden')) renderAdmin();
+                    if (showMsg) showToast(`Cloud Synced! (${allRecords.length} students)`, 'success');
+                } catch (_) {
+                    if (!isBackgroundPoll) {
+                        allSchools = await loadLocal(K_SCHOOLS);
+                        allRecords = await loadLocal(K_RECORDS);
+                        allActivityLogs = await loadLocal(K_LOGS);
+                        if (!allSchools.length) allSchools = [{ ...STARTER_SCHOOL }];
+                        setBadges('offline');
+                        if (!$('adminDashboardView').classList.contains('hidden')) renderAdmin();
+                        if (showMsg) showToast('Cloud sync failed. Using local cache.', 'error');
+                    }
+                }
+            }
+
+            // Teacher Activity Alert
+            async function sendActivityAlert(schoolObj, eventType = 'TEACHER_LOGIN', extra = {}) {
+                const key = `${S_ALERT}_${schoolObj.accessCode}_${eventType}`;
+                if (sessionStorage.getItem(key) === 'true') return;
+                sessionStorage.setItem(key, 'true');
+
+                const pill = $('alertStatusPill');
+                if (pill) pill.textContent = '⏳ Sending Instant Alerts...';
+
+                try {
+                    const res = await cloudPost({
+                        action: 'notifyTeacherActivity',
+                        eventType,
+                        schoolName: schoolObj.schoolName,
+                        schoolCode: schoolObj.accessCode,
+                        teacherName: extra.teacherName || fields.teacherName.value.trim() || 'Not entered yet',
+                        teacherMobile: extra.teacherMobile || fields.teacherMobile.value.trim() || 'Not entered yet',
+                        studentName: extra.studentName || '',
+                        studentCount: String(sessionSubmissions.length || 0)
+                    });
+                    if (pill) {
+                        const sentList = Array.isArray(res.channels) && res.channels.length ? res.channels.join(', ') : 'Email';
+                        pill.textContent = `✅ Alert Sent (${sentList})`;
+                        pill.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+                    }
+                } catch (_) {
+                    if (pill) pill.textContent = '📩 Alert Queued';
+                }
+            }
+
+            function openWhatsAppNotify(schoolObj) {
+                if (!schoolObj) return;
+                const waNum = (portalSettings.whatsappNumber || OWNER_WHATSAPP_DEFAULT).replace(/\D/g, '') || OWNER_WHATSAPP_DEFAULT;
+                const tName = fields.teacherName.value.trim() || 'Teacher';
+                const tMob = fields.teacherMobile.value.trim() || 'N/A';
+                const msg = `*Vidhyarthi Book Depot — School ID Card Alert* 🔔\n\nSchool: *${schoolObj.schoolName}*\nCode: *${schoolObj.accessCode}*\nTeacher: *${tName}* (${tMob})\nStatus: *Logged In & Adding Student Data*\nSubmitted in Session: *${sessionSubmissions.length}*`;
+                window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+            }
+
+            // 3-Dropdown Indian DOB Selector
+            const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            function setDobErr(isErr) {
+                [fields.dobDay, fields.dobMonth, fields.dobYear].forEach(s => {
+                    s.classList.toggle('border-red-500', isErr);
+                    s.classList.toggle('bg-red-50/40', isErr);
+                    s.classList.toggle('border-slate-300', !isErr);
+                    s.classList.toggle('bg-white', !isErr);
+                });
+            }
+
+            function updateDob(warn = false) {
+                const now = new Date(), cy = now.getFullYear(), cm = now.getMonth() + 1, cd = now.getDate();
+                const py = parseInt(fields.dobYear.value, 10) || null;
+                const pm = parseInt(fields.dobMonth.value, 10) || null;
+                const pd = parseInt(fields.dobDay.value, 10) || null;
+                let wMsg = '';
+
+                let yH = '<option value="">YYYY</option>';
+                for (let y = cy; y >= 1995; y--) yH += `<option value="${y}">${y}</option>`;
+                fields.dobYear.innerHTML = yH;
+                const vy = (py && py >= 1995 && py <= cy) ? py : null;
+                fields.dobYear.value = vy ? String(vy) : '';
+
+                const maxM = vy === cy ? cm : 12;
+                let mH = '<option value="">MM</option>';
+                for (let m = 1; m <= maxM; m++) mH += `<option value="${m}">${MONTHS[m - 1]}</option>`;
+                fields.dobMonth.innerHTML = mH;
+                const vm = pm ? (pm <= maxM ? pm : (wMsg = 'Future date allowed nahi hai!', null)) : null;
+                fields.dobMonth.value = vm ? String(vm) : '';
+
+                let maxD = vm ? new Date(vy || 2024, vm, 0).getDate() : 31;
+                if (vy === cy && vm === cm) maxD = Math.min(maxD, cd);
+                let dH = '<option value="">DD</option>';
+                for (let d = 1; d <= maxD; d++) dH += `<option value="${d}">${pad2(d)}</option>`;
+                fields.dobDay.innerHTML = dH;
+                const vd = pd ? (pd <= maxD ? pd : (wMsg = 'Future date allowed nahi hai!', null)) : null;
+                fields.dobDay.value = vd ? String(vd) : '';
+
+                if (vy && vm && vd) {
+                    fields.dob.value = `${vy}-${pad2(vm)}-${pad2(vd)}`;
+                    $('dobHelper').textContent = `Selected DOB: ${pad2(vd)}-${pad2(vm)}-${vy}`;
+                    $('dobHelper').className = 'text-[11px] font-bold text-emerald-700 mt-1';
+                    setDobErr(false); $('dobError').classList.add('hidden');
+                } else {
+                    fields.dob.value = '';
+                    $('dobHelper').textContent = `Max allowed: Today (${pad2(cd)}-${pad2(cm)}-${cy})`;
+                    $('dobHelper').className = 'text-[11px] font-medium text-slate-500 mt-1';
+                    if (wMsg && warn) {
+                        setDobErr(true); $('dobError').textContent = wMsg; $('dobError').classList.remove('hidden'); showToast(wMsg, 'error');
+                    } else {
+                        setDobErr(false); $('dobError').classList.add('hidden');
+                    }
+                }
+            }
+
+            function validateDob() {
+                const y = parseInt(fields.dobYear.value, 10), m = parseInt(fields.dobMonth.value, 10), d = parseInt(fields.dobDay.value, 10);
+                if (!y || !m || !d) {
+                    setDobErr(true); $('dobError').textContent = 'Select complete Date of Birth.'; $('dobError').classList.remove('hidden');
+                    showToast('Please select complete Date of Birth.', 'error');
+                    return false;
+                }
+                const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), sel = new Date(y, m - 1, d);
+                if (sel > today || sel.getDate() !== d) {
+                    setDobErr(true); $('dobError').textContent = 'Future date allowed nahi hai!'; $('dobError').classList.remove('hidden');
+                    showToast('Future date allowed nahi hai!', 'error');
+                    return false;
+                }
+                fields.dob.value = `${y}-${pad2(m)}-${pad2(d)}`;
+                setDobErr(false); $('dobError').classList.add('hidden');
+                return true;
+            }
+
+            // Navigation & Admin Polling
+            function startAdminPolling() {
+                stopAdminPolling();
+                adminPollTimer = setInterval(() => {
+                    if (!$('adminDashboardView').classList.contains('hidden')) syncCloud(false, true);
+                }, 45000);
+            }
+            function stopAdminPolling() {
+                if (adminPollTimer) { clearInterval(adminPollTimer); adminPollTimer = null; }
+            }
+
+            function setLoginTab(isAdmin) {
+                const aCls = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-studio-indigo text-amber-300 shadow-sm transition cursor-pointer';
+                const iCls = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-studio-indigo transition cursor-pointer';
+                $('schoolVerifyError').classList.add('hidden'); $('adminVerifyError').classList.add('hidden');
+                $('switchSchoolTabBtn').className = isAdmin ? iCls : aCls;
+                $('switchAdminTabBtn').className = isAdmin ? aCls : iCls;
+                $('schoolVerifyForm').classList.toggle('hidden', isAdmin);
+                $('adminVerifyForm').classList.toggle('hidden', !isAdmin);
+                (isAdmin ? $('adminCodeInput') : $('schoolCodeInput')).focus();
+            }
+
+            function openSchool(sch, notify = true, loginTeacher = null) {
+                stopAdminPolling();
+                activeSchool = sch;
+                sessionStorage.setItem(S_SCHOOL, JSON.stringify(sch));
+                sessionStorage.removeItem(S_ADMIN);
+                $('verificationOverlay').classList.add('hidden');
+                $('adminDashboardView').classList.add('hidden');
+                $('teacherPortalView').classList.remove('hidden'); $('teacherPortalView').classList.add('flex');
+                $('bannerSchoolName').textContent = sch.schoolName;
+                fields.schoolName.value = sch.schoolName;
+
+                if (loginTeacher && (loginTeacher.teacherName || loginTeacher.teacherMobile)) {
+                    fields.teacherName.value = stripNumbers(loginTeacher.teacherName || '');
+                    fields.teacherMobile.value = onlyAsciiDigits(loginTeacher.teacherMobile || '').slice(0, 10);
+                    sessionStorage.setItem(S_TEACHER, JSON.stringify({
+                        teacherName: fields.teacherName.value,
+                        teacherMobile: fields.teacherMobile.value
+                    }));
+                } else {
+                    try {
+                        const t = JSON.parse(sessionStorage.getItem(S_TEACHER) || 'null');
+                        if (t) {
+                            fields.teacherName.value = stripNumbers(t.teacherName || '');
+                            fields.teacherMobile.value = onlyAsciiDigits(t.teacherMobile || '').slice(0, 10);
+                        }
+                    } catch (_) {}
+                }
+
+                try {
+                    const e = JSON.parse(sessionStorage.getItem(S_ENTRIES) || '[]');
+                    sessionSubmissions = Array.isArray(e) ? e.filter(r => r.schoolCode === sch.accessCode) : [];
+                } catch (_) { sessionSubmissions = []; }
+
+                renderSessionTable(); updatePreview(); scrollTop();
+                if (notify) {
+                    sendActivityAlert(sch, 'TEACHER_LOGIN', {
+                        teacherName: fields.teacherName.value.trim(),
+                        teacherMobile: fields.teacherMobile.value.trim()
+                    });
+                }
+            }
+
+            function openAdmin() {
+                sessionStorage.setItem(S_ADMIN, 'true'); sessionStorage.removeItem(S_SCHOOL);
+                $('verificationOverlay').classList.add('hidden'); $('teacherPortalView').classList.add('hidden');
+                $('adminDashboardView').classList.remove('hidden'); $('adminDashboardView').classList.add('flex');
+                switchAdminTab('data');
+                syncCloud(false);
+                startAdminPolling();
+            }
+
+            function lockExit() {
+                stopCam(); stopAdminPolling();
+                activeSchool = null; sessionSubmissions = []; selectedSchoolViewId = null;
+                [S_SCHOOL, S_TEACHER, S_ENTRIES, S_ADMIN].forEach(k => sessionStorage.removeItem(k));
+                fields.schoolName.value = ''; fields.teacherName.value = ''; fields.teacherMobile.value = '';
+                $('loginTeacherName').value = ''; $('loginTeacherMobile').value = '';
+                resetStudent();
+                $('teacherPortalView').classList.add('hidden'); $('adminDashboardView').classList.add('hidden');
+                $('verificationOverlay').classList.remove('hidden');
+                setLoginTab(false); scrollTop();
+            }
+
+            // Photo Crop (3:4 Portrait, Compressed < 44KB) & Camera
+            function setPhoto(url) {
+                currentPhotoBase64 = url || '';
+                $('formPhotoThumb').src = currentPhotoBase64;
+                $('formPhotoThumb').classList.toggle('hidden', !currentPhotoBase64);
+                $('formPhotoPlaceholder').classList.toggle('hidden', !!currentPhotoBase64);
+                $('removePhotoRow').classList.toggle('hidden', !currentPhotoBase64);
+                if (currentPhotoBase64) {
+                    $('photoBox').classList.remove('border-red-500', 'bg-red-50/50');
+                    $('photoBox').classList.add('border-amber-300', 'bg-studio-ivory');
+                }
+                updatePreview();
+            }
+
+            function crop3x4(el, w, h) {
+                const tw = 240, th = 320, tr = tw / th, sr = w / h;
+                let sx = 0, sy = 0, sw = w, sh = h;
+                if (sr > tr) { sw = h * tr; sx = (w - sw) / 2; }
+                else { sh = w / tr; sy = (h - sh) / 2; }
+                const c = document.createElement('canvas'); c.width = tw; c.height = th;
+                c.getContext('2d').drawImage(el, sx, sy, sw, sh, 0, 0, tw, th);
+                let q = 0.72, out = c.toDataURL('image/jpeg', q);
+                while (out.length > 44000 && q > 0.35) { q -= 0.08; out = c.toDataURL('image/jpeg', q); }
+                return out;
+            }
+
+            function onFilePicked(file) {
+                if (!file) return;
+                const fr = new FileReader();
+                fr.onload = ev => {
+                    const img = new Image();
+                    img.onload = () => { setPhoto(crop3x4(img, img.width, img.height)); showToast('Photo cropped & ready!', 'success'); };
+                    img.src = ev.target.result;
+                };
+                fr.readAsDataURL(file);
+            }
+
+            function stopCam() {
+                if (webcamStream) { webcamStream.getTracks().forEach(t => t.stop()); webcamStream = null; }
+                $('webcamVideo').srcObject = null; $('cameraModal').classList.add('hidden');
+            }
+
+            async function openCam() {
+                if (window.self !== window.top || /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || !navigator.mediaDevices?.getUserMedia) {
+                    $('nativeCameraInput').click(); return;
+                }
+                try {
+                    webcamStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+                    $('webcamVideo').srcObject = webcamStream;
+                    $('cameraModal').classList.remove('hidden');
+                } catch (_) { $('nativeCameraInput').click(); }
+            }
+
+            // Live Preview & Teacher Submission
+            function updatePreview() {
+                $('prevSchool').textContent = fields.schoolName.value.trim() || 'YOUR SCHOOL NAME';
+                $('prevName').textContent = fields.studentName.value.trim() || 'STUDENT FULL NAME';
+                $('prevClass').textContent = `Class: ${fields.studentClass.value || '--'}`;
+                $('prevRoll').textContent = `Roll: ${fields.rollNo.value.trim() || '--'}`;
+                $('prevFather').textContent = fields.fatherName.value.trim() || '--';
+                $('prevMother').textContent = fields.motherName.value.trim() || '--';
+                $('prevDob').textContent = fmtDate(fields.dob.value);
+                $('prevMobile').textContent = fields.parentMobile.value.trim() || '--';
+                $('prevAddress').textContent = fields.address.value.trim() || '--';
+                $('prevPhoto').src = currentPhotoBase64;
+                $('prevPhoto').classList.toggle('hidden', !currentPhotoBase64);
+                $('prevPhotoPlaceholder').classList.toggle('hidden', !!currentPhotoBase64);
+            }
+
+            function resetStudent() {
+                ['studentName', 'studentClass', 'rollNo', 'dob', 'dobDay', 'dobMonth', 'dobYear', 'fatherName', 'motherName', 'parentMobile', 'address'].forEach(k => fields[k].value = '');
+                updateDob(false); $('nativeCameraInput').value = ''; $('galleryInput').value = ''; setPhoto('');
+            }
+
+            function renderSessionTable() {
+                $('sessionCountBadge').textContent = sessionSubmissions.length;
+                $('sessionTableCount').textContent = sessionSubmissions.length;
+                $('sessionEmptyState').classList.toggle('hidden', sessionSubmissions.length > 0);
+                $('sessionTableBody').innerHTML = sessionSubmissions.map(r => `
+                    <tr class="hover:bg-studio-ivory/60">
+                        <td class="py-2.5 px-4"><img src="${esc(r.photo)}" class="w-9 h-12 rounded-lg object-cover border border-studio-saffron"></td>
+                        <td class="py-2.5 px-4 font-extrabold text-studio-indigo">${esc(r.studentName)}</td>
+                        <td class="py-2.5 px-4"><span class="font-bold text-studio-saffron">${esc(normalizeClass(r.studentClass))}</span> &bull; Roll: ${esc(r.rollNo)}</td>
+                        <td class="py-2.5 px-4 font-semibold whitespace-nowrap">${esc(fmtDate(r.dob))}</td>
+                        <td class="py-2.5 px-4">${esc(r.fatherName)}</td>
+                        <td class="py-2.5 px-4 font-bold text-studio-indigo">${esc(r.parentMobile)}</td>
+                        <td class="py-2.5 px-4 text-xs">
+                            ${r.synced ? '<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">Saved to Drive</span>' : '<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-300 font-bold">Queued</span>'}
+                            <div class="text-[10px] text-slate-400 mt-0.5">${esc(r.timestamp)}</div>
+                        </td>
+                    </tr>`).join('');
+            }
+
+            async function submitStudent(e) {
+                e.preventDefault();
+                if (!activeSchool) return;
+                const tName = stripNumbers(fields.teacherName.value).trim();
+                const tMob = onlyAsciiDigits(fields.teacherMobile.value).trim();
+                const sName = stripNumbers(fields.studentName.value).trim();
+                const sCls = normalizeClass(fields.studentClass.value);
+                const roll = onlyAsciiDigits(fields.rollNo.value).trim();
+                const fName = stripNumbers(fields.fatherName.value).trim();
+                const mName = stripNumbers(fields.motherName.value).trim();
+                const pMob = onlyAsciiDigits(fields.parentMobile.value).trim();
+                const addr = stripNumbers(fields.address.value).trim();
+
+                if (!tName) return showToast('Enter valid Teacher Name (no numbers).', 'error');
+                if (!/^\d{10}$/.test(tMob)) return showToast('Enter valid 10-digit Teacher Mobile.', 'error');
+                if (!currentPhotoBase64) { $('photoBox').classList.add('border-red-500', 'bg-red-50/50'); return showToast('Student Photo is required!', 'error'); }
+                if (!sName || !sCls || !fName || !mName || !addr) return showToast('Fill all required student fields (letters only for names & address).', 'error');
+                if (!/^\d+$/.test(roll)) return showToast('Roll No. me sirf numbers (0-9) hi allowed hain.', 'error');
+                if (!validateDob()) return;
+                if (!/^\d{10}$/.test(pMob)) return showToast('Enter valid 10-digit Parent Mobile.', 'error');
+
+                const isFirst = sessionSubmissions.length === 0;
+                const btn = $('saveNextBtn'); btn.disabled = true; $('saveSpinner').classList.remove('hidden'); $('saveBtnText').textContent = 'Saving to Drive...';
+
+                const rec = {
+                    id: 'rec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+                    schoolId: activeSchool.id, schoolCode: activeSchool.accessCode, schoolName: activeSchool.schoolName,
+                    teacherName: tName, teacherMobile: tMob, studentName: sName, studentClass: sCls, rollNo: roll,
+                    dob: fields.dob.value, fatherName: fName, motherName: mName, parentMobile: pMob, address: addr,
+                    photo: currentPhotoBase64, createdAt: Date.now(), dateKey: todayISO(),
+                    timestamp: new Date().toLocaleString('en-IN', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true })
+                };
+
+                allRecords = [rec, ...allRecords.filter(x => x.id !== rec.id)];
+                await saveLocal(K_RECORDS, allRecords);
+
+                let synced = false;
+                try {
+                    await cloudPost({ action: 'saveRecord', record: rec, isFirstInSession: isFirst });
+                    synced = true; setBadges('connected');
+                } catch (_) {
+                    await enqueue({ action: 'saveRecord', record: rec, isFirstInSession: isFirst });
+                    setBadges('offline');
+                }
+
+                sessionSubmissions.unshift({ ...rec, synced });
+                try { sessionStorage.setItem(S_ENTRIES, JSON.stringify(sessionSubmissions)); } catch (_) {}
+                renderSessionTable(); resetStudent();
+                btn.disabled = false; $('saveSpinner').classList.add('hidden'); $('saveBtnText').textContent = 'Save & Next Student →';
+                showToast(synced ? `Saved to Drive Folder: ${sName}!` : `Saved locally & queued: ${sName}`, synced ? 'success' : 'error');
+                fields.studentName.focus();
+            }
+
+            // Admin Dashboard Logic
+            const recsForSchool = sch => {
+                const cu = String(sch.accessCode || '').toUpperCase();
+                return allRecords.filter(r => r.schoolId === sch.id || String(r.schoolCode || '').toUpperCase() === cu || r.schoolName === sch.schoolName);
+            };
+            const todaysRecs = () => { const tk = todayISO(); return allRecords.filter(r => r.dateKey === tk); };
+
+            function switchAdminTab(tab, focusNew = false) {
+                selectedSchoolViewId = null;
+                $('adminHeroBanner').classList.remove('hidden');
+                const aCls = 'w-full py-3 px-4 rounded-2xl text-xs sm:text-sm font-extrabold bg-studio-indigo text-amber-300 border-b-4 border-studio-saffron shadow-md flex items-center justify-center gap-2 transition cursor-pointer';
+                const iCls = 'w-full py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold bg-white text-studio-indigo hover:bg-amber-50 border border-amber-200 shadow-xs flex items-center justify-center gap-2 transition cursor-pointer';
+                ['adminDataTab', 'adminManagerTab', 'adminAlertsTab'].forEach(id => $(id).classList.add('hidden'));
+                $('tabDataBtn').className = iCls; $('tabManagerBtn').className = iCls; $('tabAlertsBtn').className = iCls;
+
+                if (tab === 'manager') {
+                    $('adminManagerTab').classList.remove('hidden'); $('tabManagerBtn').className = aCls;
+                    if (focusNew) setTimeout(() => $('newSchoolName').focus(), 80);
+                } else if (tab === 'alerts') {
+                    $('adminAlertsTab').classList.remove('hidden'); $('tabAlertsBtn').className = aCls;
+                    $('settingNotifyEmail').value = portalSettings.notifyEmail || '';
+                    $('settingNtfyTopic').value = portalSettings.ntfyTopic || '';
+                    $('settingWhatsappNumber').value = portalSettings.whatsappNumber || OWNER_WHATSAPP_DEFAULT;
+                    $('settingCallmebotKey').value = portalSettings.callmebotApiKey || '';
+                    $('settingTelegramToken').value = portalSettings.telegramBotToken || '';
+                    $('settingTelegramChatId').value = portalSettings.telegramChatId || '';
+                } else {
+                    $('adminDataTab').classList.remove('hidden'); $('tabDataBtn').className = aCls;
+                    $('adminAllSchoolsOverview').classList.remove('hidden'); $('selectedSchoolView').classList.add('hidden');
+                }
+                renderAdmin(); scrollTop();
+            }
+
+            function openSchoolView(idOrMode) {
+                selectedSchoolViewId = idOrMode || 'ALL';
+                $('adminDataTab').classList.remove('hidden'); $('adminManagerTab').classList.add('hidden'); $('adminAlertsTab').classList.add('hidden');
+                $('adminAllSchoolsOverview').classList.add('hidden'); $('selectedSchoolView').classList.remove('hidden');
+                $('adminHeroBanner').classList.add('hidden');
+                $('adminSearchInput').value = ''; $('adminClassFilter').value = 'ALL';
+                updateViewHeader(); renderAdminTable(); scrollTop();
+            }
+
+            function updateViewHeader() {
+                const sf = $('adminSchoolFilter'), clearBtn = $('selectedSchoolClearBtn');
+                if (selectedSchoolViewId === 'TODAY') {
+                    const tr = todaysRecs();
+                    $('selectedSchoolTitle').textContent = `Today's Submissions (${fmtDate(todayISO())})`;
+                    $('selectedSchoolCodePill').textContent = 'SAME DAY';
+                    $('selectedSchoolCountBadge').textContent = `${tr.length} Student${tr.length === 1 ? '' : 's'}`;
+                    sf.value = 'TODAY'; clearBtn.classList.add('hidden');
+                    return;
+                }
+                if (selectedSchoolViewId && selectedSchoolViewId !== 'ALL') {
+                    const s = allSchools.find(x => x.id === selectedSchoolViewId);
+                    if (s) {
+                        const sr = recsForSchool(s);
+                        $('selectedSchoolTitle').textContent = s.schoolName;
+                        $('selectedSchoolCodePill').textContent = `Code: ${s.accessCode}`;
+                        $('selectedSchoolCountBadge').textContent = `${sr.length} Student${sr.length === 1 ? '' : 's'}`;
+                        sf.value = s.id; clearBtn.classList.toggle('hidden', sr.length === 0);
+                        return;
+                    }
+                }
+                $('selectedSchoolTitle').textContent = 'All Schools — Combined Records';
+                $('selectedSchoolCodePill').textContent = `${allSchools.length} Schools`;
+                $('selectedSchoolCountBadge').textContent = `${allRecords.length} Students`;
+                sf.value = 'ALL'; clearBtn.classList.add('hidden');
+            }
+
+            function getFilteredRecs() {
+                const sf = $('adminSchoolFilter').value, cf = $('adminClassFilter').value, q = $('adminSearchInput').value.trim().toLowerCase();
+                let base = allRecords;
+                if (sf === 'TODAY') base = todaysRecs();
+                else if (sf && sf !== 'ALL') {
+                    const s = allSchools.find(x => x.id === sf);
+                    base = s ? recsForSchool(s) : allRecords.filter(r => r.schoolId === sf);
+                }
+                return base.filter(r =>
+                    (cf === 'ALL' || normalizeClass(r.studentClass) === normalizeClass(cf)) &&
+                    (!q || [r.studentName, r.fatherName, r.motherName, r.rollNo, r.parentMobile, r.schoolName].some(v => String(v || '').toLowerCase().includes(q)))
+                );
+            }
+
+            function renderAdmin() {
+                const tr = todaysRecs();
+                $('todayDateLabel').textContent = fmtDate(todayISO());
+                $('todayBannerCount').textContent = tr.length;
+                $('statTotalStudents').textContent = allRecords.length;
+                $('statTotalSchools').textContent = allSchools.length;
+                $('statTodayEntries').textContent = tr.length;
+                $('tabSchoolsBadge').textContent = allSchools.length;
+                $('registeredSchoolCount').textContent = allSchools.length;
+                $('tabLogsBadge').textContent = allActivityLogs.length;
+                $('logsTableCount').textContent = allActivityLogs.length;
+
+                $('schoolCardsGrid').innerHTML = allSchools.map(s => {
+                    const recs = recsForSchool(s), act = s.active !== false;
+                    return `<div class="bg-white rounded-2xl p-4 sm:p-5 border border-amber-200/80 border-t-4 border-t-studio-indigo shadow-xs flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-studio-indigo text-amber-300 font-mono text-xs font-black">Code: ${esc(s.accessCode)}</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${act ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}">${act ? 'Active' : 'Inactive'}</span>
+                            </div>
+                            <h4 class="font-heading font-extrabold text-sm sm:text-base text-studio-indigo leading-snug">${esc(s.schoolName)}</h4>
+                            <p class="text-xs text-slate-500 mt-1">Students Collected: <strong class="text-studio-saffron text-sm">${recs.length}</strong></p>
+                        </div>
+                        <div class="pt-3 border-t border-amber-100 space-y-2">
+                            <button type="button" data-sa="view" data-sid="${esc(s.id)}" class="w-full py-2 px-3 rounded-xl bg-studio-ivory hover:bg-amber-100 text-studio-indigo font-extrabold text-xs transition cursor-pointer">View Students (${recs.length})</button>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button type="button" data-sa="excel" data-sid="${esc(s.id)}" class="py-2 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs transition cursor-pointer">Excel (.xlsx)</button>
+                                <button type="button" data-sa="zip" data-sid="${esc(s.id)}" class="py-2 px-2.5 rounded-xl bg-studio-saffron hover:bg-studio-saffronHover text-white font-extrabold text-xs transition cursor-pointer">Photos (ZIP)</button>
+                            </div>
+                            ${recs.length ? `<button type="button" data-sa="clear" data-sid="${esc(s.id)}" class="w-full py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-[11px] cursor-pointer">&#x1F5D1; Clear Data After Print (${recs.length})</button>` : ''}
+                        </div>
+                    </div>`;
+                }).join('');
+
+                const sf = $('adminSchoolFilter'), prev = selectedSchoolViewId || sf.value;
+                sf.innerHTML = `<option value="ALL">All Schools (${allRecords.length})</option><option value="TODAY">Today Only (${tr.length})</option>` +
+                    allSchools.map(s => `<option value="${esc(s.id)}">${esc(s.schoolName)} (${esc(s.accessCode)})</option>`).join('');
+                if (prev === 'ALL' || prev === 'TODAY' || allSchools.some(s => s.id === prev)) sf.value = prev;
+                if (selectedSchoolViewId !== null) updateViewHeader();
+
+                renderAdminTable();
+                renderManageSchools();
+                renderLogs();
+            }
+
+            function renderAdminTable() {
+                const list = getFilteredRecs();
+                $('adminFilteredCount').textContent = list.length;
+                $('adminEmptyState').classList.toggle('hidden', list.length > 0);
+                $('adminRecordsBody').innerHTML = list.map(r => `
+                    <tr class="hover:bg-studio-ivory/60">
+                        <td class="py-2.5 px-3.5"><button type="button" data-ra="photo" data-rid="${esc(r.id)}" class="cursor-pointer"><img src="${esc(r.photo)}" class="w-10 h-12 rounded-lg object-cover border border-studio-saffron"></button></td>
+                        <td class="py-2.5 px-3.5"><div class="font-extrabold text-studio-indigo">${esc(r.studentName)}</div><div class="text-[11px] text-slate-500">Class: ${esc(normalizeClass(r.studentClass))} &bull; Roll: ${esc(r.rollNo)}</div></td>
+                        <td class="py-2.5 px-3.5 text-xs"><div><strong>F:</strong> ${esc(r.fatherName)}</div><div><strong>M:</strong> ${esc(r.motherName)}</div></td>
+                        <td class="py-2.5 px-3.5 text-xs whitespace-nowrap"><div class="font-semibold">${esc(fmtDate(r.dob))}</div><div class="font-extrabold text-studio-indigo">${esc(r.parentMobile)}</div></td>
+                        <td class="py-2.5 px-3.5 text-xs text-slate-600 max-w-[180px] break-words">${esc(r.address)}</td>
+                        <td class="py-2.5 px-3.5 text-xs"><div class="font-bold text-studio-indigo">${esc(r.schoolName)}</div><div class="text-[11px] text-slate-500">${esc(r.teacherName)} (${esc(r.teacherMobile)})</div></td>
+                        <td class="py-2.5 px-3.5 text-xs text-slate-500 whitespace-nowrap">${esc(r.timestamp)}</td>
+                        <td class="py-2.5 px-3.5 text-center whitespace-nowrap">
+                            <button type="button" data-ra="photo" data-rid="${esc(r.id)}" class="text-studio-indigo hover:bg-indigo-50 p-1.5 rounded-lg cursor-pointer" title="View Photo">&#x1F5BC;&#xFE0F;</button>
+                            <button type="button" data-ra="del" data-rid="${esc(r.id)}" class="text-rose-600 hover:bg-rose-50 p-1.5 rounded-lg cursor-pointer" title="Delete">&#x1F5D1;</button>
+                        </td>
+                    </tr>`).join('');
+            }
+
+            function renderManageSchools() {
+                $('manageSchoolsBody').innerHTML = allSchools.map(s => {
+                    const cnt = recsForSchool(s).length, act = s.active !== false;
+                    return `<tr class="hover:bg-studio-ivory/60">
+                        <td class="py-3 px-4 font-extrabold text-studio-indigo">${esc(s.schoolName)}</td>
+                        <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-lg bg-studio-indigo text-amber-300 font-mono text-xs font-black">${esc(s.accessCode)}</span></td>
+                        <td class="py-3 px-4 text-center font-extrabold text-studio-saffron">${cnt}</td>
+                        <td class="py-3 px-4 text-center"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${act ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}">${act ? 'Active' : 'Inactive'}</span></td>
+                        <td class="py-3 px-4 text-right"><div class="inline-flex flex-wrap justify-end gap-1.5">
+                            <button type="button" data-ma="invite" data-sid="${esc(s.id)}" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">Copy Invite</button>
+                            <button type="button" data-ma="toggle" data-sid="${esc(s.id)}" class="px-2.5 py-1.5 rounded-lg bg-studio-ivory hover:bg-amber-100 text-studio-indigo text-xs font-bold border border-amber-200 cursor-pointer">${act ? 'Disable' : 'Enable'}</button>
+                            <button type="button" data-ma="excel" data-sid="${esc(s.id)}" class="px-2.5 py-1.5 rounded-lg bg-studio-indigo text-amber-300 text-xs font-bold cursor-pointer">Excel</button>
+                            <button type="button" data-ma="zip" data-sid="${esc(s.id)}" class="px-2.5 py-1.5 rounded-lg bg-studio-saffron text-white text-xs font-bold cursor-pointer">ZIP</button>
+                            ${cnt ? `<button type="button" data-ma="clear" data-sid="${esc(s.id)}" class="px-2.5 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-bold cursor-pointer">Clear Data</button>` : ''}
+                            <button type="button" data-ma="del" data-sid="${esc(s.id)}" class="px-2.5 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold cursor-pointer">Delete</button>
+                        </div></td>
+                    </tr>`;
+                }).join('');
+            }
+
+            function renderLogs() {
+                $('logsEmptyState').classList.toggle('hidden', allActivityLogs.length > 0);
+                $('activityLogsBody').innerHTML = allActivityLogs.map(l => {
+                    const isStart = l.eventType === 'STARTED_DATA_ENTRY';
+                    const isTest = l.eventType === 'TEST_ALERT';
+                    const badgeCls = isTest ? 'bg-sky-100 text-sky-900' : (isStart ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900');
+                    const badgeLabel = isTest ? '🧪 Test Alert' : (isStart ? '🟢 Data Entry Started' : '🔔 Portal Login');
+                    const mob = String(l.teacherMobile || '').replace(/\D/g, '');
+                    const waLink = mob.length === 10 ? `https://wa.me/91${mob}?text=${encodeURIComponent(`Namaste, Vidhyarthi Book Depot se — humein ${l.schoolName} ke ID card entries milna shuru ho gayi hain.`)}` : '';
+                    return `<tr class="hover:bg-studio-ivory/60">
+                        <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${badgeCls}">${badgeLabel}</span></td>
+                        <td class="py-3 px-4"><div class="font-extrabold text-studio-indigo">${esc(l.schoolName)}</div><div class="text-[11px] font-mono text-studio-saffron">${esc(l.schoolCode)}</div></td>
+                        <td class="py-3 px-4 text-xs"><div class="font-bold">${esc(l.teacherName || 'Teacher')}</div><div class="text-slate-500">${esc(l.teacherMobile || '--')}</div></td>
+                        <td class="py-3 px-4 text-xs text-slate-600 whitespace-nowrap">${esc(l.timestamp)}</td>
+                        <td class="py-3 px-4 text-right">${waLink ? `<a href="${waLink}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Reply WA</a>` : '<span class="text-xs text-slate-400">--</span>'}</td>
+                    </tr>`;
+                }).join('');
+            }
+
+            // Exports
+            function exportExcel(recs, base) {
+                if (!recs.length) return showToast('No records to export.', 'error');
+                const rows = recs.map((r, i) => ({
+                    'Sr No': i + 1, 'School Name': r.schoolName, 'School Code': r.schoolCode, 'Student Name': r.studentName,
+                    'Class': normalizeClass(r.studentClass), 'Roll No': r.rollNo, "Father's Name": r.fatherName, "Mother's Name": r.motherName,
+                    'Date of Birth': fmtDate(r.dob), 'Parent Mobile': r.parentMobile, 'Address': r.address,
+                    'Teacher Name': r.teacherName, 'Teacher Mobile': r.teacherMobile, 'Photo File Name': photoName(r), 'Timestamp': r.timestamp
+                }));
+                const fn = `${cleanPart(base)}_ID_Card_Data.xlsx`;
+                const ws = XLSX.utils.json_to_sheet(rows), wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, ws, 'ID Card Data');
+                XLSX.writeFile(wb, fn);
+                showToast(`Excel downloaded: ${fn}`, 'success');
+            }
+
+            async function exportZip(recs, base) {
+                const list = recs.filter(r => r.photo && r.photo.includes(','));
+                if (!list.length) return showToast('No photos to zip.', 'error');
+                const zip = new JSZip(), used = new Set();
+                list.forEach((r, i) => {
+                    let n = photoName(r);
+                    if (used.has(n)) n = n.replace(/\.jpg$/i, `_${i + 1}.jpg`);
+                    used.add(n);
+                    zip.file(n, r.photo.split(',')[1], { base64: true });
+                });
+                const blob = await zip.generateAsync({ type: 'blob' }), url = URL.createObjectURL(blob), a = document.createElement('a');
+                a.href = url; a.download = `${cleanPart(base)}_Photos.zip`; a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 4000);
+                showToast('Photos ZIP downloaded!', 'success');
+            }
+
+            function confirmClearSchool(sch) {
+                const cnt = recsForSchool(sch).length;
+                if (!cnt) return showToast('No records to clear.', 'info');
+                openConfirm('Clear School Data?', `Delete all ${cnt} student records of "${sch.schoolName}" from Cloud & Drive folder? Make sure you downloaded Excel & ZIP first!`, async () => {
+                    const cu = String(sch.accessCode || '').toUpperCase();
+                    allRecords = allRecords.filter(r => r.schoolId !== sch.id && String(r.schoolCode || '').toUpperCase() !== cu && r.schoolName !== sch.schoolName);
+                    await saveLocal(K_RECORDS, allRecords);
+                    try { await cloudPost({ action: 'clearSchoolRecords', schoolId: sch.id, schoolCode: sch.accessCode }); }
+                    catch (_) { await enqueue({ action: 'clearSchoolRecords', schoolId: sch.id, schoolCode: sch.accessCode }); }
+                    renderAdmin(); showToast(`Cleared ${cnt} records of ${sch.schoolName}.`, 'success');
+                });
+            }
+
+            // Event Bindings
+            function bind() {
+                $('switchSchoolTabBtn').onclick = () => setLoginTab(false);
+                $('switchAdminTabBtn').onclick = () => setLoginTab(true);
+
+                // Strict No-Number Filtering on Names & Address (Live)
+                [$('loginTeacherName'), fields.teacherName, fields.studentName, fields.fatherName, fields.motherName, fields.address].forEach(el => {
+                    el.addEventListener('input', () => {
+                        const cleaned = stripNumbers(el.value);
+                        if (el.value !== cleaned) {
+                            el.value = cleaned;
+                            showToast('Name aur Address me numbers allowed nahi hain.', 'info');
+                        }
+                        updatePreview();
+                    });
+                });
+
+                // Strict Digits-Only Filtering on Roll No (Live)
+                fields.rollNo.addEventListener('input', () => {
+                    const cleaned = onlyAsciiDigits(fields.rollNo.value);
+                    if (fields.rollNo.value !== cleaned) {
+                        fields.rollNo.value = cleaned;
+                        showToast('Roll No. me sirf numbers (0-9) type karein.', 'info');
+                    }
+                    updatePreview();
+                });
+
+                // Strict 10-Digit Mobile Numbers
+                [$('loginTeacherMobile'), fields.teacherMobile, fields.parentMobile].forEach(el => {
+                    el.addEventListener('input', () => {
+                        el.value = onlyAsciiDigits(el.value).slice(0, 10);
+                        updatePreview();
+                    });
+                });
+
+                $('schoolVerifyForm').onsubmit = async e => {
+                    e.preventDefault();
+                    const tName = stripNumbers($('loginTeacherName').value).trim();
+                    const tMob = onlyAsciiDigits($('loginTeacherMobile').value).trim();
+                    $('loginTeacherName').value = tName;
+                    $('loginTeacherMobile').value = tMob;
+
+                    if (!tName) {
+                        $('schoolVerifyError').textContent = 'Please enter valid Teacher Name (no numbers).';
+                        $('schoolVerifyError').classList.remove('hidden');
+                        $('loginTeacherName').focus();
+                        return;
+                    }
+                    if (!/^\d{10}$/.test(tMob)) {
+                        $('schoolVerifyError').textContent = 'Please enter a valid 10-digit Teacher Mobile Number.';
+                        $('schoolVerifyError').classList.remove('hidden');
+                        $('loginTeacherMobile').focus();
+                        return;
+                    }
+
+                    const b = $('schoolVerifySubmitBtn'); b.disabled = true; b.textContent = 'Verifying...';
+                    await syncCloud(false);
+                    b.disabled = false; b.textContent = 'Verify & Start Data Entry →';
+                    const code = $('schoolCodeInput').value.trim().toUpperCase();
+                    const s = allSchools.find(x => String(x.accessCode || '').toUpperCase() === code);
+                    if (!s) { $('schoolVerifyError').textContent = 'Invalid School Access Code! Contact 087267 07145.'; $('schoolVerifyError').classList.remove('hidden'); return; }
+                    if (s.active === false) { $('schoolVerifyError').textContent = 'This School Code is currently inactive.'; $('schoolVerifyError').classList.remove('hidden'); return; }
+
+                    openSchool(s, true, { teacherName: tName, teacherMobile: tMob });
+                };
+
+                $('adminVerifyForm').onsubmit = e => {
+                    e.preventDefault();
+                    if ($('adminCodeInput').value.trim().toUpperCase() !== ADMIN_SECRET_CODE) {
+                        $('adminVerifyError').textContent = 'Incorrect Admin Secret Code!';
+                        $('adminVerifyError').classList.remove('hidden');
+                        return;
+                    }
+                    openAdmin();
+                };
+
+                $('teacherLockExitBtn').onclick = lockExit;
+                $('adminExitBtn').onclick = lockExit;
+                $('sendStartWhatsAppBtn').onclick = () => openWhatsAppNotify(activeSchool);
+
+                $('soundAlertToggleBtn').onclick = () => {
+                    soundAlertsEnabled = !soundAlertsEnabled;
+                    $('soundAlertLabel').innerHTML = soundAlertsEnabled ? '&#x1F50A; Live Sound: ON' : '&#x1F507; Live Sound: OFF';
+                    $('soundAlertToggleBtn').className = soundAlertsEnabled
+                        ? 'inline-flex items-center gap-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 font-bold text-xs px-3 py-2 rounded-xl transition cursor-pointer'
+                        : 'inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 border border-white/20 text-slate-300 font-bold text-xs px-3 py-2 rounded-xl transition cursor-pointer';
+                    if (soundAlertsEnabled) playNotificationChime();
+                };
+
+                [fields.teacherName, fields.teacherMobile].forEach(el => el.addEventListener('input', () => {
+                    sessionStorage.setItem(S_TEACHER, JSON.stringify({ teacherName: fields.teacherName.value, teacherMobile: fields.teacherMobile.value }));
+                }));
+                fields.studentClass.addEventListener('change', updatePreview);
+                [fields.dobYear, fields.dobMonth, fields.dobDay].forEach(s => s.addEventListener('change', () => { updateDob(true); updatePreview(); }));
+
+                $('openCameraBtn').onclick = openCam;
+                $('choosePhotoBtn').onclick = () => $('galleryInput').click();
+                $('nativeCameraInput').onchange = e => e.target.files[0] && onFilePicked(e.target.files[0]);
+                $('galleryInput').onchange = e => e.target.files[0] && onFilePicked(e.target.files[0]);
+                $('removePhotoBtn').onclick = () => { $('nativeCameraInput').value = ''; $('galleryInput').value = ''; setPhoto(''); };
+                $('closeCameraModalBtn').onclick = stopCam; $('cancelCameraBtn').onclick = stopCam;
+                $('fallbackPhoneCamBtn').onclick = () => { stopCam(); $('nativeCameraInput').click(); };
+                $('captureSnapBtn').onclick = () => {
+                    const v = $('webcamVideo'); if (!v.videoWidth) return;
+                    setPhoto(crop3x4(v, v.videoWidth, v.videoHeight)); stopCam(); showToast('Photo captured!', 'success');
+                };
+
+                $('studentForm').onsubmit = submitStudent;
+                $('clearStudentBtn').onclick = resetStudent;
+
+                // Admin Controls
+                $('tabDataBtn').onclick = () => switchAdminTab('data');
+                $('tabManagerBtn').onclick = () => switchAdminTab('manager');
+                $('tabAlertsBtn').onclick = () => switchAdminTab('alerts');
+                $('bannerAddSchoolBtn').onclick = () => switchAdminTab('manager', true);
+                $('quickAddSchoolLink').onclick = () => switchAdminTab('manager', true);
+                $('openAllSchoolsTableBtn').onclick = () => openSchoolView('ALL');
+                $('todayKpiCard').onclick = () => openSchoolView('TODAY');
+                $('viewTodayRecordsBtn').onclick = () => openSchoolView('TODAY');
+                $('backToSchoolsBtn').onclick = () => switchAdminTab('data');
+                $('adminRefreshBtn').onclick = () => syncCloud(true);
+
+                $('downloadTodayExcelBtn').onclick = () => exportExcel(todaysRecs(), `Today_${todayISO()}`);
+                $('downloadTodayZipBtn').onclick = () => exportZip(todaysRecs(), `Today_${todayISO()}`);
+                $('bannerExportExcelBtn').onclick = () => exportExcel(allRecords, 'Vidhyarthi_All_Schools');
+                $('bannerExportZipBtn').onclick = () => exportZip(allRecords, 'Vidhyarthi_All_Schools');
+
+                $('selectedSchoolExcelBtn').onclick = () => {
+                    const s = allSchools.find(x => x.id === selectedSchoolViewId);
+                    exportExcel(getFilteredRecs(), selectedSchoolViewId === 'TODAY' ? `Today_${todayISO()}` : (s ? s.schoolName : 'All_Schools'));
+                };
+                $('selectedSchoolZipBtn').onclick = () => {
+                    const s = allSchools.find(x => x.id === selectedSchoolViewId);
+                    exportZip(getFilteredRecs(), selectedSchoolViewId === 'TODAY' ? `Today_${todayISO()}` : (s ? s.schoolName : 'All_Schools'));
+                };
+                $('selectedSchoolClearBtn').onclick = () => { const s = allSchools.find(x => x.id === selectedSchoolViewId); if (s) confirmClearSchool(s); };
+
+                $('bannerBackupJsonBtn').onclick = () => {
+                    const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), schools: allSchools, records: allRecords })], { type: 'application/json' });
+                    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `VBD_Backup_${todayISO()}.json`; a.click();
+                    showToast('Full JSON Backup downloaded!', 'success');
+                };
+                $('bannerRestoreJsonBtn').onclick = () => $('restoreBackupInput').click();
+                $('restoreBackupInput').onchange = e => {
+                    const f = e.target.files[0]; if (!f) return; e.target.value = '';
+                    const fr = new FileReader();
+                    fr.onload = async ev => {
+                        try {
+                            const p = JSON.parse(ev.target.result);
+                            const sc = Array.isArray(p.schools) ? p.schools : [], rc = Array.isArray(p.records) ? p.records : [];
+                            allSchools = mergeById(sc, allSchools); allRecords = mergeById(rc, allRecords);
+                            await saveLocal(K_SCHOOLS, allSchools); await saveLocal(K_RECORDS, allRecords);
+                            try { await cloudPost({ action: 'bulkRestore', schools: sc, records: rc }); } catch (_) {}
+                            renderAdmin(); showToast(`Restored ${sc.length} schools & ${rc.length} students!`, 'success');
+                        } catch (_) { showToast('Invalid JSON backup file.', 'error'); }
+                    };
+                    fr.readAsText(f);
+                };
+
+                $('adminFullscreenBtn').onclick = async () => {
+                    try {
+                        if (!document.fullscreenElement) { await document.documentElement.requestFullscreen(); $('adminFullscreenLabel').innerHTML = '&#x2715; Exit Full'; }
+                        else { await document.exitFullscreen(); $('adminFullscreenLabel').innerHTML = '&#x26F6; Full Screen'; }
+                    } catch (_) { showToast('Fullscreen restricted by container.', 'info'); }
+                };
+
+                $('schoolCardsGrid').onclick = e => {
+                    const btn = e.target.closest('button[data-sa]'); if (!btn) return;
+                    const s = allSchools.find(x => x.id === btn.dataset.sid); if (!s) return;
+                    if (btn.dataset.sa === 'view') openSchoolView(s.id);
+                    else if (btn.dataset.sa === 'excel') exportExcel(recsForSchool(s), s.schoolName);
+                    else if (btn.dataset.sa === 'zip') exportZip(recsForSchool(s), s.schoolName);
+                    else if (btn.dataset.sa === 'clear') confirmClearSchool(s);
+                };
+
+                $('adminSchoolFilter').onchange = e => { selectedSchoolViewId = e.target.value; updateViewHeader(); renderAdminTable(); };
+                $('adminClassFilter').onchange = renderAdminTable;
+                $('adminSearchInput').oninput = renderAdminTable;
+
+                $('adminRecordsBody').onclick = e => {
+                    const btn = e.target.closest('button[data-ra]'); if (!btn) return;
+                    const rec = allRecords.find(r => r.id === btn.dataset.rid); if (!rec) return;
+                    if (btn.dataset.ra === 'photo') {
+                        currentLightboxPhoto = { url: rec.photo, filename: photoName(rec) };
+                        $('viewerTitle').textContent = rec.studentName;
+                        $('viewerSubtitle').textContent = `Class: ${normalizeClass(rec.studentClass)} • Roll: ${rec.rollNo} • ${rec.schoolName}`;
+                        $('viewerImg').src = rec.photo;
+                        $('viewerMeta').innerHTML = `<div><strong>Father:</strong> ${esc(rec.fatherName)}</div><div><strong>Mother:</strong> ${esc(rec.motherName)}</div><div><strong>DOB:</strong> ${esc(fmtDate(rec.dob))}</div><div><strong>Mobile:</strong> ${esc(rec.parentMobile)}</div><div><strong>File:</strong> <span class="font-mono text-[11px]">${esc(currentLightboxPhoto.filename)}</span></div>`;
+                        $('photoViewerModal').classList.remove('hidden');
+                    } else if (btn.dataset.ra === 'del') {
+                        openConfirm('Delete Student', `Permanently delete "${rec.studentName}" from Cloud & Drive?`, async () => {
+                            allRecords = allRecords.filter(x => x.id !== rec.id); await saveLocal(K_RECORDS, allRecords);
+                            try { await cloudPost({ action: 'deleteRecord', id: rec.id }); } catch (_) { await enqueue({ action: 'deleteRecord', id: rec.id }); }
+                            renderAdmin(); showToast('Student deleted.', 'info');
+                        });
+                    }
+                };
+
+                $('autoGenCodeBtn').onclick = () => {
+                    const p = ($('newSchoolName').value.trim().toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3) || 'SCH').padEnd(3, 'X');
+                    $('newSchoolCode').value = p + Math.floor(1000 + Math.random() * 9000);
+                };
+
+                $('addSchoolForm').onsubmit = async e => {
+                    e.preventDefault();
+                    const name = $('newSchoolName').value.trim(), code = $('newSchoolCode').value.trim().toUpperCase().replace(/\s+/g, '');
+                    if (!name || !code) return showToast('Enter School Name & Access Code.', 'error');
+                    if (allSchools.some(s => String(s.accessCode || '').toUpperCase() === code)) return showToast('Access Code already exists!', 'error');
+                    const btn = $('addSchoolSubmitBtn'); btn.disabled = true; btn.textContent = 'Creating Folder...';
+                    const sch = { id: 'sch_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), schoolName: name, accessCode: code, active: true, createdAt: Date.now() };
+                    allSchools = [sch, ...allSchools]; await saveLocal(K_SCHOOLS, allSchools);
+                    try { await cloudPost({ action: 'saveSchool', school: sch }); } catch (_) { await enqueue({ action: 'saveSchool', school: sch }); }
+                    btn.disabled = false; btn.textContent = '+ Save School & Folder';
+                    $('newSchoolName').value = ''; $('newSchoolCode').value = '';
+                    renderAdmin(); showToast(`School & Drive folder created! Code: ${code}`, 'success');
+                };
+
+                $('manageSchoolsBody').onclick = async e => {
+                    const btn = e.target.closest('button[data-ma]'); if (!btn) return;
+                    const s = allSchools.find(x => x.id === btn.dataset.sid); if (!s) return;
+                    const a = btn.dataset.ma;
+                    if (a === 'invite') {
+                        const appLink = window.location.href.split('#')[0];
+                        const txt = `*Vidhyarthi Book Depot — School ID Card App*\n\nSchool: *${s.schoolName}*\nAccess Code: *${s.accessCode}*\nApp Link: ${appLink}\n\nOpen the link in Chrome, tap "Install App", enter your School Access Code, and submit student details & photos.\nHelpline: 087267 07145`;
+                        showToast(copyClip(txt) ? 'WhatsApp invite (with App Link) copied!' : `Code: ${s.accessCode}`, 'success');
+                    } else if (a === 'toggle') {
+                        const u = { ...s, active: s.active === false };
+                        allSchools = allSchools.map(x => x.id === u.id ? u : x); await saveLocal(K_SCHOOLS, allSchools);
+                        try { await cloudPost({ action: 'saveSchool', school: u }); } catch (_) { await enqueue({ action: 'saveSchool', school: u }); }
+                        renderAdmin(); showToast(`School ${u.active ? 'enabled' : 'disabled'}.`, 'info');
+                    } else if (a === 'excel') exportExcel(recsForSchool(s), s.schoolName);
+                    else if (a === 'zip') exportZip(recsForSchool(s), s.schoolName);
+                    else if (a === 'clear') confirmClearSchool(s);
+                    else if (a === 'del') {
+                        openConfirm('Delete School', `Remove "${s.schoolName}" (${s.accessCode}) from registry?`, async () => {
+                            allSchools = allSchools.filter(x => x.id !== s.id); await saveLocal(K_SCHOOLS, allSchools);
+                            try { await cloudPost({ action: 'deleteSchool', id: s.id }); } catch (_) { await enqueue({ action: 'deleteSchool', id: s.id }); }
+                            renderAdmin(); showToast('School removed.', 'info');
+                        });
+                    }
+                };
+
+                $('genNtfyTopicBtn').onclick = () => {
+                    const rand = Math.floor(1000 + Math.random() * 9000);
+                    $('settingNtfyTopic').value = `vbd_alert_8726707145_${rand}`;
+                    showToast('Secret ntfy topic generated! Click Save Alert Settings.', 'info');
+                };
+
+                $('notificationSettingsForm').onsubmit = async e => {
+                    e.preventDefault();
+                    const btn = $('saveSettingsBtn'); btn.disabled = true; btn.innerHTML = '<span>⏳ Saving...</span>';
+                    const newSet = {
+                        notifyEmail: $('settingNotifyEmail').value.trim(),
+                        ntfyTopic: $('settingNtfyTopic').value.trim().replace(/\s+/g, ''),
+                        whatsappNumber: $('settingWhatsappNumber').value.trim().replace(/\D/g, '') || OWNER_WHATSAPP_DEFAULT,
+                        callmebotApiKey: $('settingCallmebotKey').value.trim(),
+                        telegramBotToken: $('settingTelegramToken').value.trim(),
+                        telegramChatId: $('settingTelegramChatId').value.trim()
+                    };
+                    portalSettings = newSet;
+                    try {
+                        await cloudPost({ action: 'saveSettings', settings: newSet });
+                        showToast('4-Channel Alert Settings saved to Cloud!', 'success');
+                    } catch (_) {
+                        showToast('Could not save settings. Check internet.', 'error');
+                    }
+                    btn.disabled = false; btn.innerHTML = '<span>&#x1F4BE; Save Alert Settings</span>';
+                };
+
+                $('sendTestAlertBtn').onclick = async () => {
+                    const btn = $('sendTestAlertBtn');
+                    const reportBox = $('testAlertReportBox');
+                    btn.disabled = true; btn.innerHTML = '<span>⏳ Sending Test Alerts...</span>';
+                    reportBox.classList.add('hidden');
+                    try {
+                        const res = await cloudPost({
+                            action: 'notifyTeacherActivity',
+                            eventType: 'TEST_ALERT',
+                            schoolName: 'Test School',
+                            schoolCode: 'TEST',
+                            teacherName: 'Owner Test',
+                            teacherMobile: '8726707145'
+                        });
+                        const sent = Array.isArray(res.channels) ? res.channels : [];
+                        const summary = sent.length ? sent.join(', ') : 'No active channels configured';
+                        reportBox.className = 'rounded-2xl p-4 text-xs sm:text-sm font-semibold border bg-emerald-50 border-emerald-300 text-emerald-950';
+                        reportBox.innerHTML = `<div class="font-extrabold mb-1">✅ Test Alert Sent Successfully!</div><div>Delivered Channels: <strong>${esc(summary)}</strong></div>`;
+                        reportBox.classList.remove('hidden');
+                        playNotificationChime();
+                        showToast(`Test Alert Sent! Channels: ${summary}`, 'success');
+                        syncCloud(false);
+                    } catch (_) {
+                        reportBox.className = 'rounded-2xl p-4 text-xs sm:text-sm font-semibold border bg-rose-50 border-rose-300 text-rose-900';
+                        reportBox.textContent = '⚠️ Could not dispatch test alert. Please check internet connection and Apps Script deployment.';
+                        reportBox.classList.remove('hidden');
+                        showToast('Test Alert failed.', 'error');
+                    }
+                    btn.disabled = false; btn.innerHTML = '<span>&#x1F514; Send Test Alert Now</span>';
+                };
+
+                $('closeViewerBtn').onclick = () => $('photoViewerModal').classList.add('hidden');
+                $('photoViewerModal').onclick = e => { if (e.target.id === 'photoViewerModal') $('photoViewerModal').classList.add('hidden'); };
+                $('viewerDownloadBtn').onclick = () => { const a = document.createElement('a'); a.href = currentLightboxPhoto.url; a.download = currentLightboxPhoto.filename; a.click(); };
+                $('confirmCancelBtn').onclick = closeConfirm;
+                $('confirmOkBtn').onclick = async () => { const fn = pendingConfirmFn; closeConfirm(); if (fn) await fn(); };
+                window.addEventListener('online', () => flushQueue().then(() => syncCloud(false)));
+            }
+
+            async function init() {
+                updateDob(false); bind();
+                pendingQueue = await loadLocal(K_QUEUE);
+                await syncCloud(false);
+                if (sessionStorage.getItem(S_ADMIN) === 'true') return openAdmin();
+                try {
+                    const s = JSON.parse(sessionStorage.getItem(S_SCHOOL) || 'null');
+                    if (s) {
+                        const m = allSchools.find(x => x.accessCode === s.accessCode && x.active !== false);
+                        if (m) return openSchool(m, false);
+                    }
+                } catch (_) {}
+                setLoginTab(false);
+            }
+
+            document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', init) : init();
+        })();
+    </script>
+<!-- MOBILE BOTTOM APP TAB BAR -->
+    <nav class="vbd-bottom-tabbar" aria-label="Mobile App Tabs">
+      <a href="./index.html" class="vbd-tab-item "><span class="vbd-tab-ico">🏠</span><span>Home</span></a>
+<a href="./services.html" class="vbd-tab-item "><span class="vbd-tab-ico">🛠️</span><span>Services</span></a>
+<a href="./offer.html" class="vbd-tab-item "><span class="vbd-tab-ico">🎁</span><span>Offer</span></a>
+<a href="./feedback.html" class="vbd-tab-item "><span class="vbd-tab-ico">⭐</span><span>Reviews</span></a>
+<a href="./idcard.html" class="vbd-tab-item active"><span class="vbd-tab-ico">🪪</span><span>ID Card</span></a>
+    </nav>
+
+    <!-- INSTALL GUIDE MODAL -->
+    <div id="vbd-install-help-modal" role="dialog" aria-modal="true">
+      <div style="background:#FFFFFF;border-radius:24px;max-width:390px;width:100%;padding:22px;border:2px solid #FBBF24;box-shadow:0 20px 45px rgba(0,0,0,0.35);color:#1E1B4B;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="./icon-512.png" alt="Logo" style="width:42px;height:42px;border-radius:50%;border:2px solid #EA580C;object-fit:cover;">
+            <div>
+              <div style="font-weight:800;font-size:15px;color:#1E1B4B;">Vidhyarthi Book Depot App</div>
+              <div style="font-size:11px;color:#EA580C;font-weight:700;">100% Free • No Ads • Fast Access</div>
+            </div>
+          </div>
+          <button type="button" onclick="document.getElementById('vbd-install-help-modal').classList.remove('open')" style="background:#F1F5F9;border:none;width:30px;height:30px;border-radius:50%;font-weight:800;cursor:pointer;">✕</button>
+        </div>
+        <div style="font-size:13px;line-height:1.6;color:#334155;background:#FAF7F2;padding:12px 14px;border-radius:14px;border:1px solid #FDE68A;margin-bottom:14px;">
+          <p style="margin:0 0 8px 0;"><strong>Android (Chrome):</strong> Upar right kone me <strong>⋮ (3 dots)</strong> par tap karein aur <strong>"Install app"</strong> ya <strong>"Add to Home screen"</strong> chunein.</p>
+          <p style="margin:0;"><strong>iPhone (Safari):</strong> Niche <strong>Share (⬆️)</strong> button par tap karein aur <strong>"Add to Home Screen"</strong> par tap karein.</p>
+        </div>
+        <button type="button" onclick="document.getElementById('vbd-install-help-modal').classList.remove('open')" style="width:100%;padding:11px;border-radius:12px;border:none;background:linear-gradient(135deg,#1E1B4B,#5B14E5);color:#FBBF24;font-weight:800;font-size:13px;cursor:pointer;">
+          ठीक है, समझ गया ✓
+        </button>
+      </div>
+    </div>
+
+    <script id="vbd-unified-pwa-script">
+      (function() {
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('load', function() {
+            navigator.serviceWorker.register('./sw.js').catch(function() {});
+          });
+        }
+        var deferredPrompt = null;
+        window.addEventListener('beforeinstallprompt', function(e) {
+          e.preventDefault();
+          deferredPrompt = e;
+          var btn = document.getElementById('vbdUnifiedInstallBtn');
+          if (btn) btn.innerHTML = '<span>📲 Install App Now</span>';
+        });
+        var installBtn = document.getElementById('vbdUnifiedInstallBtn');
+        if (installBtn) {
+          installBtn.addEventListener('click', async function() {
+            if (deferredPrompt) {
+              deferredPrompt.prompt();
+              try { await deferredPrompt.userChoice; } catch (_) {}
+              deferredPrompt = null;
+            } else {
+              var modal = document.getElementById('vbd-install-help-modal');
+              if (modal) modal.classList.add('open');
+            }
+          });
+        }
+      })();
+    </script>
+
+</body>
+</html>

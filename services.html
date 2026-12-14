@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>हमारी सेवाएं - Vidhyarthi Book Depot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(180deg, #F0F5FA 0%, #FFFFFF 100%);
+      color: #212121;
+      line-height: 1.65;
+      padding-bottom: 120px;
+    }
+    .container { max-width: 1160px; margin: 20px auto 0 auto; padding: 0 16px; }
+    .page-header {
+      background: linear-gradient(135deg, #0D223A 0%, #1E6C93 65%, #0D223A 100%);
+      color: #FFFFFF;
+      text-align: center;
+      padding: 40px 20px;
+      border-radius: 18px;
+      border-bottom: 5px solid #C5A059;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 28px rgba(13, 34, 58, 0.18);
+    }
+    .badge-top {
+      display: inline-block;
+      background: rgba(197, 160, 89, 0.2);
+      border: 1px solid #C5A059;
+      color: #FFD97D;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 16px;
+      border-radius: 30px;
+      margin-bottom: 12px;
+    }
+    .page-header h1 { color: #FFFFFF; font-size: 2.1rem; font-weight: 800; margin-bottom: 10px; }
+    .page-header p { color: #E8F1F8; font-weight: 600; font-size: 1.05rem; }
+    .filter-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 30px; }
+    .filter-btn {
+      background: #FFFFFF; color: #0D223A; border: 2px solid #D5E2EE;
+      padding: 8px 18px; border-radius: 25px; font-family: inherit;
+      font-size: 0.92rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: #0D223A; color: #FFFFFF; border-color: #C5A059;
+      box-shadow: 0 4px 12px rgba(13, 34, 58, 0.15);
+    }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 26px; margin-bottom: 45px;
+    }
+    .service-card {
+      background-color: #FFFFFF; border-radius: 16px; overflow: hidden;
+      box-shadow: 0 6px 18px rgba(13, 34, 58, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex; flex-direction: column; border-top: 6px solid var(--accent, #1E6C93);
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 14px 28px rgba(13, 34, 58, 0.15); }
+    .service-img-wrap { width: 100%; height: 185px; overflow: hidden; position: relative; background-color: #EEF3F8; }
+    .service-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+    .service-card:hover .service-img { transform: scale(1.05); }
+    .service-content { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .service-content h2 { color: #0D223A; font-size: 1.22rem; font-weight: 800; margin-bottom: 8px; }
+    .service-content p { font-size: 0.94rem; color: #444444; margin-bottom: 16px; }
+    .card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; padding-top: 12px; border-top: 1px dashed #E2E8F0;
+    }
+    .service-tag {
+      display: inline-block; font-size: 0.8rem; font-weight: 700;
+      color: var(--accent, #0D223A); background-color: var(--tag-bg, #F0F5FA);
+      padding: 4px 10px; border-radius: 6px;
+    }
+    .wa-mini {
+      text-decoration: none; font-size: 0.82rem; font-weight: 700;
+      color: #FFFFFF; background-color: #25D366; padding: 5px 12px; border-radius: 20px; transition: background 0.2s;
+    }
+    .wa-mini:hover { background-color: #1DA851; }
+    .id-mini {
+      text-decoration: none; font-size: 0.82rem; font-weight: 700;
+      color: #FBBF24; background-color: #1E1B4B; padding: 5px 12px; border-radius: 20px;
+    }
+    .c-blue { --accent: #1E6C93; --tag-bg: #E6F3F9; }
+    .c-gold { --accent: #B8860B; --tag-bg: #FDF6E3; }
+    .c-green { --accent: #1B8A5A; --tag-bg: #E7F7EF; }
+    .c-pink { --accent: #D81B60; --tag-bg: #FCE4EC; }
+    .c-indigo { --accent: #3949AB; --tag-bg: #E8EAF6; }
+    .c-teal { --accent: #00897B; --tag-bg: #E0F2F1; }
+    .c-orange { --accent: #E65100; --tag-bg: #FFF3E0; }
+    .c-purple { --accent: #7B1FA2; --tag-bg: #F3E5F5; }
+    .c-cyan { --accent: #0277BD; --tag-bg: #E1F5FE; }
+    .c-red { --accent: #C62828; --tag-bg: #FFEBEE; }
+    .c-navy { --accent: #0D223A; --tag-bg: #E8EEF5; }
+    .cta-box {
+      background: linear-gradient(135deg, #0D223A 0%, #163A5F 100%);
+      color: #FFFFFF; border: 2px solid #C5A059; border-radius: 16px;
+      padding: 35px 25px; text-align: center; box-shadow: 0 10px 25px rgba(13, 34, 58, 0.16);
+    }
+    .cta-box h2 { color: #FFD97D; font-size: 1.75rem; margin-bottom: 10px; }
+    .cta-box p { max-width: 720px; margin: 0 auto 22px auto; color: #F2F2F2; font-size: 1rem; }
+    .cta-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-bottom: 22px; }
+    .btn { padding: 12px 26px; border-radius: 30px; text-decoration: none; font-weight: 700; font-size: 1rem; transition: transform 0.2s ease, opacity 0.2s ease; }
+    .btn:hover { transform: translateY(-2px); opacity: 0.95; }
+    .btn-primary { background-color: #25D366; color: #FFFFFF; }
+    .btn-secondary { background-color: #C5A059; color: #0D223A; }
+    .footer-info {
+      border-top: 1px solid rgba(197, 160, 89, 0.35); padding-top: 16px; font-size: 0.92rem;
+      color: #E0E0E0; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px;
+    }
+    .footer-info strong { color: #FFD97D; }
+    .sticky-contact-bar {
+      position: fixed; bottom: 56px; left: 0; right: 0;
+      background: linear-gradient(90deg, #0D223A 0%, #163A5F 100%);
+      border-top: 2px solid #C5A059; color: #FFFFFF; padding: 8px 14px;
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px;
+      z-index: 9990; box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.2);
+    }
+    @media (min-width: 900px) {
+      .sticky-contact-bar { bottom: 0; }
+    }
+    .sticky-number { font-size: 0.95rem; font-weight: 800; color: #FFD97D; }
+    .sticky-actions { display: flex; gap: 8px; }
+    .sticky-btn { text-decoration: none; font-size: 0.82rem; font-weight: 700; padding: 6px 14px; border-radius: 25px; display: inline-flex; align-items: center; gap: 5px; }
+    .sticky-call { background-color: #C5A059; color: #0D223A; }
+    .sticky-wa { background-color: #25D366; color: #FFFFFF; }
+  </style>
+
+    <!-- Unified PWA App Manifest & Icons -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#1E1B4B">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Vidhyarthi App">
+    <link rel="icon" type="image/png" href="./icon-192.png">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+    <style id="vbd-unified-app-shell-css">
+      .vbd-app-topbar {
+        background: linear-gradient(90deg, #1E1B4B 0%, #2E2870 50%, #1E1B4B 100%);
+        color: #FFFFFF;
+        border-bottom: 2px solid #FBBF24;
+        font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+        position: relative;
+        z-index: 99997;
+      }
+      .vbd-app-topbar-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 8px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .vbd-app-brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        text-decoration: none;
+        color: #FFFFFF;
+        font-weight: 800;
+        font-size: 13px;
+        letter-spacing: 0.2px;
+        white-space: nowrap;
+      }
+      .vbd-app-brand img {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 1.5px solid #FBBF24;
+        object-fit: cover;
+        background: #FFF8E1;
+      }
+      .vbd-app-navlinks {
+        display: none;
+        align-items: center;
+        gap: 6px;
+      }
+      @media (min-width: 900px) {
+        .vbd-app-navlinks {
+          display: flex;
+        }
+      }
+      .vbd-app-pill {
+        text-decoration: none;
+        color: #E0E7FF;
+        font-size: 12.5px;
+        font-weight: 700;
+        padding: 6px 13px;
+        border-radius: 9999px;
+        border: 1px solid rgba(255,255,255,0.14);
+        background: rgba(255,255,255,0.06);
+        transition: all 0.2s ease;
+        white-space: nowrap;
+      }
+      .vbd-app-pill:hover {
+        background: rgba(255,255,255,0.16);
+        color: #FFFFFF;
+      }
+      .vbd-app-pill.active {
+        background: linear-gradient(135deg, #FBBF24 0%, #EA580C 100%);
+        color: #1E1B4B;
+        font-weight: 800;
+        border-color: #FDE68A;
+        box-shadow: 0 3px 10px rgba(234, 88, 12, 0.35);
+      }
+      .vbd-install-trigger {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: linear-gradient(135deg, #EA580C 0%, #F59E0B 100%);
+        color: #FFFFFF;
+        border: 1.5px solid #FDE68A;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 800;
+        padding: 6px 13px;
+        border-radius: 9999px;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(234, 88, 12, 0.35);
+        white-space: nowrap;
+        transition: transform 0.15s ease;
+      }
+      .vbd-install-trigger:hover {
+        transform: scale(1.03);
+      }
+      .vbd-bottom-tabbar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 99998;
+        background: #1E1B4B;
+        border-top: 2px solid #FBBF24;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        padding: 5px 4px calc(6px + env(safe-area-inset-bottom, 0px)) 4px;
+        box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.28);
+        font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+      }
+      @media (min-width: 900px) {
+        .vbd-bottom-tabbar {
+          display: none;
+        }
+      }
+      .vbd-tab-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        text-decoration: none;
+        color: #CBD5E1;
+        font-size: 10.5px;
+        font-weight: 700;
+        padding: 4px 2px;
+        border-radius: 10px;
+        transition: all 0.15s ease;
+      }
+      .vbd-tab-item .vbd-tab-ico {
+        font-size: 16px;
+        line-height: 1.1;
+      }
+      .vbd-tab-item.active {
+        color: #FBBF24;
+        background: rgba(251, 191, 36, 0.14);
+        font-weight: 800;
+      }
+      @media (max-width: 899px) {
+        body {
+          padding-bottom: 76px !important;
+        }
+      }
+      #vbd-install-help-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 100001;
+        background: rgba(15, 23, 42, 0.72);
+        backdrop-filter: blur(4px);
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+      }
+      #vbd-install-help-modal.open {
+        display: flex;
+      }
+    </style>
+
+</head>
+<body>
+
+    <!-- UNIFIED VIDHYARTHI APP TOP BAR -->
+    <div class="vbd-app-topbar" role="navigation" aria-label="App Navigation">
+      <div class="vbd-app-topbar-inner">
+        <a href="./index.html" class="vbd-app-brand">
+          <img src="./icon-512.png" alt="VBD" onerror="this.style.display='none'">
+          <span>Vidhyarthi App</span>
+        </a>
+        <div class="vbd-app-navlinks">
+          <a href="./index.html" class="vbd-app-pill ">🏠 Home</a>
+<a href="./services.html" class="vbd-app-pill active">🛠️ Services</a>
+<a href="./offer.html" class="vbd-app-pill ">🎁 ₹299 Offer</a>
+<a href="./feedback.html" class="vbd-app-pill ">⭐ Reviews</a>
+<a href="./idcard.html" class="vbd-app-pill ">🪪 ID Card</a>
+        </div>
+        <button type="button" id="vbdUnifiedInstallBtn" class="vbd-install-trigger">
+          <span>📲 Install App</span>
+        </button>
+      </div>
+    </div>
+
+    
+  <div class="container">
+    <div class="page-header">
+      <span class="badge-top">✨ विद्यार्थी बुक डिपो • सुरियावां, भदोही</span>
+      <h1>हमारी प्रमुख सेवाएं एवं उत्पाद</h1>
+      <p>1985 से शिक्षा और डिजिटल सेवाओं में आपका विश्वसनीय साथी</p>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterCards('all', this)">सभी सेवाएं (11)</button>
+      <button class="filter-btn" onclick="filterCards('edu', this)">📚 किताबें व स्टेशनरी</button>
+      <button class="filter-btn" onclick="filterCards('digital', this)">💻 CSC व प्रिंटिंग</button>
+      <button class="filter-btn" onclick="filterCards('custom', this)">🎁 गिफ्ट्स, स्टाम्प व LIC</button>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card c-blue" data-cat="edu">
+        <div class="service-img-wrap">
+          <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=600&q=80" alt="पुस्तकें और स्टडी मटेरियल" class="service-img">
+        </div>
+        <div class="service-content">
+          <div>
+            <h2>पुस्तकें एवं स्टडी मटेरियल</h2>
+            <p>NCERT, UP Board, और CBSE की कक्षा 1 से 12 तक की सभी पाठ्यपुस्तकें, गाइड्स तथा SSC, बैंकिंग, रेलवे, पुलिस और TET/CTET जैसी प्रतियोगी परीक्षाओं की किताबें।</p>
+          </div>
+          <div class="card-footer">
+            <span class="service-tag">सभी बोर्ड एवं परीक्षाएं</span>
+            <a href="https://wa.me/918726707145?text=नमस्ते, मुझे किताबों के बारे में जानकारी चाहिए।" target="_blank" class="wa-mini">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card c-gold" data-cat="edu">
+        <div class="service-img-wrap">
+          <img src="https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=600&q=80" alt="नोटबुक्स और स्पाइरल रजिस्टर" class="service-img">
+        </div>
+        <div class="service-content">
+          <div>
+            <h2>नोटबुक्स एवं स्पाइरल रजिस्टर्स</h2>
+            <p>सुरियावां के हमारे अपने ब्रांड की बेहतरीन पेपर क्वालिटी वाली नोटबुक्स, लंबे समय तक चलने वाले रजिस्टर्स और विद्यार्थियों के लिए विशेष स्पाइरल नोटबुक्स किफायती दामों पर।</p>
+          </div>
+          <div class="card-footer">
+            <span class="service-tag">सुरियावां का अपना ब्रांड</span>
+            <a href="./offer.html" class="id-mini">₹299 Offer</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card c-green" data-cat="edu">
+        <div class="service-img-wrap">
+          <img src="https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=600&q=80" alt="स्कूल और ऑफिस स्टेशनरी" class="service-img">
+        </div>
+        <div class="service-content">
+          <div>
+            <h2>स्कूल एवं ऑफिस स्टेशनरी</h2>
+            <p>पेन, पेंसिल, ज्योमेट्री बॉक्स, ऑफिस फाइल्स, फोल्डर्स, कैलकुलेटर और रोज़मर्रा के उपयोग में आने वाली सभी स्टेशनरी वस्तुओं का संपूर्ण संग्रह।</p>
+          </div>
+          <div class="card-footer">
+            <span class="service-tag">संपूर्ण स्टेशनरी रेंज</span>
+            <a href="https://wa.me/918726707145?text=नमस्ते, मुझे स्टेशनरी के बारे में जानकारी चाहिए।" target="_blank" class="wa-mini">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card c-pink" data-cat="edu">
+        <div class="service-img-wrap">
+          <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80" alt="आर्ट एंड क्राफ्ट" class="service-img">
+        </div>
+        <div class="service-content">
+          <div>
+            <h2>आर्ट एंड क्राफ्ट सामग्री</h2>
+            <p>स्कूल प्रोजेक्ट्स, ड्राइंग और पेंटिंग के लिए सभी प्रकार के रंग (Colours), ब्रश, चार्ट पेपर, क्राफ्ट शीट्स और सजावटी सामग्री उपलब्ध हैं।</p>
+          </div>
+          <div class="card-footer">
+            <span class="service-tag">प्रोजेक्ट एवं क्रिएटिव वर्क</span>
+            <a href="https://wa.me/918726707145?text=नमस्ते, मुझे आर्ट एंड क्राफ्ट सामान चाहिए।" target="_blank" class="wa-mini">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card c-indigo" data-cat="digital">
+        <div class="service-img-wrap">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80" alt="सीएससी सेंटर" class="service-img">
+        </div>
+        <div class="service-content">
+          <div>
+            <h2>सीएससी सेंटर (जन सेवा केंद्र)</h2>
+            <p>सभी सरकारी व गैर-सरकारी ऑनलाइन फॉर्म, आय/जाति/निवास प्रमाण पत्र, पैन कार्ड, पासपोर्ट आवेदन, छात्रवृत्ति फॉर्म और अन्य डिजिटल सेवाएं।</p>
+          </div>
+          <div class="card-footer">
+            <span class="service-tag">डिजिटल इंडिया सेवा</span>
+            <a href="https://wa.me/918726707145?text=नमस्ते, मुझे ऑनलाइन फॉर्म/CSC सेवा के बारे में पूछना है।" target="_blank" class="wa-mini">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card c-teal" data-cat="digital">
+        <div class="service-img-wrap">
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80" alt="आधार से कैश निकासी" class="service-img">
+        </div>
+        <div class="service-content">
+          <div>
+            <h2>आधार से कैश निकासी (AEPS)</h2>
+            <p>बिना बैंक या एटीएम की लाइन में लगे अपने आधार कार्ड और अंगूठे के निशान (Biometric) के माध्यम से किसी भी बैंक खाते से सुरक्षित कैश निकासी और बैलेंस जांच।</p>
+          </div>
+          <div class="card-footer">
+            <span class="service-tag">तुरंत और सुरक्षित निकासी</span>
+            <a href="https://wa.me/918726707145?text=नमस्ते, मुझे आधार से कैश निकासी के बारे में पूछना है।" target="_blank" class="wa-mini">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card c-orange" data-cat="digital">
+        <div class="service-img-wrap">
+          <img src="https://images.unsplash.com/photo-1562564055-71e051d33c19?auto=format&fit=crop&w=600&q=80" alt="प्रिंटिंग हब और बुक प्रिंटिंग" class="service-img">
+        </div>
+        <div class="service-content">
+          <div>
+            <h2>प्रिंटिंग हब एवं बुक प्रिंटिंग</h2>
+            <p>हाई-स्पीड ब्लैक एंड व्हाइट और कलर प्रिंटआउट, फोटोकॉपी (Xerox), कोचिंग नोट्स, किताबों की छपाई (Book Printing), स्पाइरल बाइंडिंग और लेमिनेशन की सुविधा।</p>
+          </div>
+          <div class="card-footer">
+            <span class="service-tag">उच्च गुणवत्ता प्रिंटिंग</span>
+            <a href="https://wa.me/918726707145?text=नमस्ते, मुझे प्रिंटिंग/बुक प्रिंटिंग करवानी है।" target="_blank" class="wa-mini">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card c-purple" data-cat="custom">
+        <div class="service-img-wrap">
+          <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80" alt="स्टाम्प व मुहर" class="service-img">
+        </div>
+        <div class="service-content">
+          <div>
+            <h2>स्टाम्प व मुहर निर्माण</h2>
+            <p>दुकानों, स्कूलों, ऑफिस, डॉक्टरों और व्यक्तिगत उपयोग के लिए सेल्फ-इंक (Self-Ink) और सामान्य रबर स्टाम्प व मुहर तुरंत तैयार किए जाते हैं।</p>
+          </div>
+          <div class="card-footer">
+            <span class="service-tag">कस्टम मुहर एवं स्टाम्प</span>
+            <a href="https://wa.me/918726707145?text=नमस्ते, मुझे स्टाम्प/मुहर बनवानी है।" target="_blank" class="wa-mini">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card c-cyan" data-cat="digital">
+        <div class="service-img-wrap" style="background: linear-gradient(135deg, #0D223A 0%, #0277BD 100%); display:flex; align-items:center; justify-content:center; padding:12px;">
+          <svg viewBox="0 0 360 180" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ID Card aur PVC Smart Card">
+            <path d="M85 0 L102 32 M125 0 L108 32" stroke="#FFD97D" stroke-width="5" stroke-linecap="round"/>
+            <rect x="97" y="26" width="16" height="10" rx="3" fill="#C5A059"/>
+            <rect x="48" y="34" width="114" height="134" rx="10" fill="#FFFFFF" stroke="#E1F5FE" stroke-width="2"/>
+            <path d="M48 44 Q48 34 58 34 L152 34 Q162 34 162 44 L162 62 L48 62 Z" fill="#0277BD"/>
+            <text x="105" y="52" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="bold" font-family="sans-serif">IDENTITY CARD</text>
+            <circle cx="105" cy="92" r="18" fill="#E1F5FE" stroke="#0277BD" stroke-width="2"/>
+            <circle cx="105" cy="87" r="6" fill="#0277BD"/>
+            <path d="M93 105 Q105 95 117 105" fill="#0277BD"/>
+            <rect x="70" y="120" width="70" height="7" rx="3.5" fill="#0D223A"/>
+            <rect x="80" y="133" width="50" height="5" rx="2.5" fill="#90A4AE"/>
+            <rect x="74" y="146" width="62" height="10" rx="2" fill="#ECEFF1"/>
+            <rect x="180" y="52" width="145" height="92" rx="10" fill="#F8FAFC" stroke="#FFD97D" stroke-width="2.5"/>
+            <path d="M180 62 Q180 52 190 52 L315 52 Q325 52 325 62 L325 74 L180 74 Z" fill="#FF9933"/>
+            <rect x="180" y="74" width="145" height="4" fill="#138808"/>
+            <text x="252" y="67" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="bold" font-family="sans-serif">PVC SMART CARD</text>
+            <rect x="194" y="88" width="24" height="18" rx="3" fill="#FFD97D" stroke="#B8860B" stroke-width="1.5"/>
+            <line x1="194" y1="97" x2="218" y2="97" stroke="#B8860B" stroke-width="1"/>
+            <line x1="206" y1="88" x2="206" y2="106" stroke="#B8860B" stroke-width="1"/>
+            <rect x="228" y="90" width="80" height="7" rx="3.5" fill="#0D223A"/>
+            <rect x="228" y="103" width="60" height="5" rx="2.5" fill="#78909C"/>
+            <rect x="194" y="120" width="114" height="8" rx="3" fill="#CFD8DC"/>
+          </svg>
+        </div>
+        <div class="service-content">
+          <div>
+            <h2>आईडी कार्ड एवं पीवीसी (PVC) कार्ड</h2>
+            <p>स्कूल, कॉलेज और ऑफिस के लिए मजबूत डोरी (Lanyard) वाले आईडी कार्ड तथा आधार, पैन, आयुष्मान या वोटर कार्ड की वॉटरप्रूफ पीवीसी स्मार्ट कार्ड प्रिंटिंग।</p>
+          </div>
+          <div class="card-footer">
+            <a href="./idcard.html" class="id-mini">🪪 ID Portal खोलें</a>
+            <a href="https://wa.me/918726707145?text=नमस्ते, मुझे ID कार्ड / PVC कार्ड बनवाना है।" target="_blank" class="wa-mini">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card c-red" data-cat="custom">
+        <div class="service-img-wrap">
+          <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=80" alt="फोटो फ्रेमिंग और कस्टम गिफ्ट्स" class="service-img">
+        </div>
+        <div class="service-content">
+          <div>
+            <h2>फोटो फ्रेमिंग, गिफ्ट्स एवं की-चेन</h2>
+            <p>यादगार तस्वीरों के लिए सुंदर फोटो फ्रेमिंग, जन्मदिन व सालगिरह के लिए फोटो प्रिंटेड मग, कस्टम की-चेन (Keychains) और पर्सनलाइज्ड उपहार।</p>
+          </div>
+          <div class="card-footer">
+            <span class="service-tag">पर्सनलाइज्ड गिफ्टिंग</span>
+            <a href="https://wa.me/918726707145?text=नमस्ते, मुझे फोटो फ्रेम/कस्टम गिफ्ट के बारे में पूछना है।" target="_blank" class="wa-mini">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card c-navy" data-cat="custom">
+        <div class="service-img-wrap">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80" alt="एलआईसी और निवेश सलाह" class="service-img">
+        </div>
+        <div class="service-content">
+          <div>
+            <h2>एलआईसी (LIC) एवं निवेश सलाह</h2>
+            <p>परिवार की सुरक्षा, बच्चों की उच्च शिक्षा, विवाह और पेंशन के लिए भरोसेमंद LIC जीवन बीमा पॉलिसी और सुरक्षित निवेश योजनाएं।</p>
+          </div>
+          <div class="card-footer">
+            <span class="service-tag">सुरक्षित भविष्य योजना</span>
+            <a href="https://wa.me/918726707145?text=नमस्ते, मुझे LIC पॉलिसी के बारे में जानकारी चाहिए।" target="_blank" class="wa-mini">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <h2>किसी भी सेवा या ऑर्डर के लिए संपर्क करें!</h2>
+      <p>किताबों की लिस्ट भेजनी हो, ऑनलाइन फॉर्म भरवाना हो, स्टाम्प बनवाना हो या आधार से कैश निकालना हो—सीधे व्हाट्सएप करें या हमारी दुकान पर पधारें।</p>
+      <div class="cta-buttons">
+        <a href="https://wa.me/918726707145" target="_blank" class="btn btn-primary">💬 व्हाट्सएप करें: +91 87267 07145</a>
+        <a href="tel:+918726707145" class="btn btn-secondary">📞 अभी कॉल करें</a>
+      </div>
+      <div class="footer-info">
+        <span><strong>पता:</strong> रामबाग, सुरियावां, भदोही, उ.प्र. - 221404</span>
+        <span><strong>समय:</strong> प्रतिदिन सुबह 06:00 से रात 09:30 बजे तक</span>
+        <span><strong>भुगतान सुविधा:</strong> नकद (Cash), Google Pay / UPI, NFC</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sticky-contact-bar">
+    <span class="sticky-number">📞 +91 87267 07145</span>
+    <div class="sticky-actions">
+      <a href="tel:+918726707145" class="sticky-btn sticky-call">कॉल करें</a>
+      <a href="https://wa.me/918726707145" target="_blank" class="sticky-btn sticky-wa">💬 WhatsApp</a>
+    </div>
+  </div>
+
+  <script>
+    function filterCards(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.service-card').forEach(card => {
+        if (cat === 'all' || card.getAttribute('data-cat') === cat) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+<!-- MOBILE BOTTOM APP TAB BAR -->
+    <nav class="vbd-bottom-tabbar" aria-label="Mobile App Tabs">
+      <a href="./index.html" class="vbd-tab-item "><span class="vbd-tab-ico">🏠</span><span>Home</span></a>
+<a href="./services.html" class="vbd-tab-item active"><span class="vbd-tab-ico">🛠️</span><span>Services</span></a>
+<a href="./offer.html" class="vbd-tab-item "><span class="vbd-tab-ico">🎁</span><span>Offer</span></a>
+<a href="./feedback.html" class="vbd-tab-item "><span class="vbd-tab-ico">⭐</span><span>Reviews</span></a>
+<a href="./idcard.html" class="vbd-tab-item "><span class="vbd-tab-ico">🪪</span><span>ID Card</span></a>
+    </nav>
+
+    <!-- INSTALL GUIDE MODAL -->
+    <div id="vbd-install-help-modal" role="dialog" aria-modal="true">
+      <div style="background:#FFFFFF;border-radius:24px;max-width:390px;width:100%;padding:22px;border:2px solid #FBBF24;box-shadow:0 20px 45px rgba(0,0,0,0.35);color:#1E1B4B;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="./icon-512.png" alt="Logo" style="width:42px;height:42px;border-radius:50%;border:2px solid #EA580C;object-fit:cover;">
+            <div>
+              <div style="font-weight:800;font-size:15px;color:#1E1B4B;">Vidhyarthi Book Depot App</div>
+              <div style="font-size:11px;color:#EA580C;font-weight:700;">100% Free • No Ads • Fast Access</div>
+            </div>
+          </div>
+          <button type="button" onclick="document.getElementById('vbd-install-help-modal').classList.remove('open')" style="background:#F1F5F9;border:none;width:30px;height:30px;border-radius:50%;font-weight:800;cursor:pointer;">✕</button>
+        </div>
+        <div style="font-size:13px;line-height:1.6;color:#334155;background:#FAF7F2;padding:12px 14px;border-radius:14px;border:1px solid #FDE68A;margin-bottom:14px;">
+          <p style="margin:0 0 8px 0;"><strong>Android (Chrome):</strong> Upar right kone me <strong>⋮ (3 dots)</strong> par tap karein aur <strong>"Install app"</strong> ya <strong>"Add to Home screen"</strong> chunein.</p>
+          <p style="margin:0;"><strong>iPhone (Safari):</strong> Niche <strong>Share (⬆️)</strong> button par tap karein aur <strong>"Add to Home Screen"</strong> par tap karein.</p>
+        </div>
+        <button type="button" onclick="document.getElementById('vbd-install-help-modal').classList.remove('open')" style="width:100%;padding:11px;border-radius:12px;border:none;background:linear-gradient(135deg,#1E1B4B,#5B14E5);color:#FBBF24;font-weight:800;font-size:13px;cursor:pointer;">
+          ठीक है, समझ गया ✓
+        </button>
+      </div>
+    </div>
+
+    <script id="vbd-unified-pwa-script">
+      (function() {
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('load', function() {
+            navigator.serviceWorker.register('./sw.js').catch(function() {});
+          });
+        }
+        var deferredPrompt = null;
+        window.addEventListener('beforeinstallprompt', function(e) {
+          e.preventDefault();
+          deferredPrompt = e;
+          var btn = document.getElementById('vbdUnifiedInstallBtn');
+          if (btn) btn.innerHTML = '<span>📲 Install App Now</span>';
+        });
+        var installBtn = document.getElementById('vbdUnifiedInstallBtn');
+        if (installBtn) {
+          installBtn.addEventListener('click', async function() {
+            if (deferredPrompt) {
+              deferredPrompt.prompt();
+              try { await deferredPrompt.userChoice; } catch (_) {}
+              deferredPrompt = null;
+            } else {
+              var modal = document.getElementById('vbd-install-help-modal');
+              if (modal) modal.classList.add('open');
+            }
+          });
+        }
+      })();
+    </script>
+
+</body>
+</html>

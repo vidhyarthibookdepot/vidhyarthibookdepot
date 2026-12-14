@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Review Us | Vidhyarthi Book Depot, Suriyawan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cobalt: '#007BBF',
+            royal: '#3367D6',
+            navy: '#0B2239',
+            gold: '#C5A059',
+            softgray: '#F0F0F0',
+            charcoal: '#212121',
+          },
+          fontFamily: {
+            heading: ['Montserrat', 'sans-serif'],
+            body: ['Bitter', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>html { scroll-behavior: smooth; }</style>
+
+    <!-- Unified PWA App Manifest & Icons -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#1E1B4B">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Vidhyarthi App">
+    <link rel="icon" type="image/png" href="./icon-192.png">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+    <style id="vbd-unified-app-shell-css">
+      .vbd-app-topbar {
+        background: linear-gradient(90deg, #1E1B4B 0%, #2E2870 50%, #1E1B4B 100%);
+        color: #FFFFFF;
+        border-bottom: 2px solid #FBBF24;
+        font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+        position: relative;
+        z-index: 99997;
+      }
+      .vbd-app-topbar-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 8px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .vbd-app-brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        text-decoration: none;
+        color: #FFFFFF;
+        font-weight: 800;
+        font-size: 13px;
+        letter-spacing: 0.2px;
+        white-space: nowrap;
+      }
+      .vbd-app-brand img {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 1.5px solid #FBBF24;
+        object-fit: cover;
+        background: #FFF8E1;
+      }
+      .vbd-app-navlinks {
+        display: none;
+        align-items: center;
+        gap: 6px;
+      }
+      @media (min-width: 900px) {
+        .vbd-app-navlinks {
+          display: flex;
+        }
+      }
+      .vbd-app-pill {
+        text-decoration: none;
+        color: #E0E7FF;
+        font-size: 12.5px;
+        font-weight: 700;
+        padding: 6px 13px;
+        border-radius: 9999px;
+        border: 1px solid rgba(255,255,255,0.14);
+        background: rgba(255,255,255,0.06);
+        transition: all 0.2s ease;
+        white-space: nowrap;
+      }
+      .vbd-app-pill:hover {
+        background: rgba(255,255,255,0.16);
+        color: #FFFFFF;
+      }
+      .vbd-app-pill.active {
+        background: linear-gradient(135deg, #FBBF24 0%, #EA580C 100%);
+        color: #1E1B4B;
+        font-weight: 800;
+        border-color: #FDE68A;
+        box-shadow: 0 3px 10px rgba(234, 88, 12, 0.35);
+      }
+      .vbd-install-trigger {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: linear-gradient(135deg, #EA580C 0%, #F59E0B 100%);
+        color: #FFFFFF;
+        border: 1.5px solid #FDE68A;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 800;
+        padding: 6px 13px;
+        border-radius: 9999px;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(234, 88, 12, 0.35);
+        white-space: nowrap;
+        transition: transform 0.15s ease;
+      }
+      .vbd-install-trigger:hover {
+        transform: scale(1.03);
+      }
+      .vbd-bottom-tabbar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 99998;
+        background: #1E1B4B;
+        border-top: 2px solid #FBBF24;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        padding: 5px 4px calc(6px + env(safe-area-inset-bottom, 0px)) 4px;
+        box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.28);
+        font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+      }
+      @media (min-width: 900px) {
+        .vbd-bottom-tabbar {
+          display: none;
+        }
+      }
+      .vbd-tab-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        text-decoration: none;
+        color: #CBD5E1;
+        font-size: 10.5px;
+        font-weight: 700;
+        padding: 4px 2px;
+        border-radius: 10px;
+        transition: all 0.15s ease;
+      }
+      .vbd-tab-item .vbd-tab-ico {
+        font-size: 16px;
+        line-height: 1.1;
+      }
+      .vbd-tab-item.active {
+        color: #FBBF24;
+        background: rgba(251, 191, 36, 0.14);
+        font-weight: 800;
+      }
+      @media (max-width: 899px) {
+        body {
+          padding-bottom: 76px !important;
+        }
+      }
+      #vbd-install-help-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 100001;
+        background: rgba(15, 23, 42, 0.72);
+        backdrop-filter: blur(4px);
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+      }
+      #vbd-install-help-modal.open {
+        display: flex;
+      }
+    </style>
+
+</head>
+<body class="bg-softgray text-charcoal font-body antialiased min-h-screen flex flex-col">
+
+    <!-- UNIFIED VIDHYARTHI APP TOP BAR -->
+    <div class="vbd-app-topbar" role="navigation" aria-label="App Navigation">
+      <div class="vbd-app-topbar-inner">
+        <a href="./index.html" class="vbd-app-brand">
+          <img src="./icon-512.png" alt="VBD" onerror="this.style.display='none'">
+          <span>Vidhyarthi App</span>
+        </a>
+        <div class="vbd-app-navlinks">
+          <a href="./index.html" class="vbd-app-pill ">🏠 Home</a>
+<a href="./services.html" class="vbd-app-pill ">🛠️ Services</a>
+<a href="./offer.html" class="vbd-app-pill ">🎁 ₹299 Offer</a>
+<a href="./feedback.html" class="vbd-app-pill active">⭐ Reviews</a>
+<a href="./idcard.html" class="vbd-app-pill ">🪪 ID Card</a>
+        </div>
+        <button type="button" id="vbdUnifiedInstallBtn" class="vbd-install-trigger">
+          <span>📲 Install App</span>
+        </button>
+      </div>
+    </div>
+
+    
+
+  <header class="bg-gradient-to-br from-navy via-cobalt to-royal text-white border-b-4 border-gold shadow-lg">
+    <div class="max-w-5xl mx-auto px-4 py-8 sm:py-10 text-center">
+      <div class="inline-flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-navy border-2 border-gold shadow-lg ring-4 ring-gold/25 mb-4 overflow-hidden">
+        <img src="./icon-512.png" alt="Vidhyarthi Book Depot Logo" class="w-full h-full object-cover">
+      </div>
+      <h1 class="font-heading text-2xl sm:text-4xl font-bold tracking-tight text-white">Vidhyarthi Book Depot</h1>
+      <p class="font-heading text-xs sm:text-sm font-semibold uppercase tracking-wider text-gold mt-1.5">
+        Empowering Education &bull; Since 1985 &bull; Suriyawan, Bhadohi
+      </p>
+
+      <div class="mt-6 max-w-3xl mx-auto bg-navy/45 backdrop-blur-sm border border-gold/40 rounded-2xl p-4 sm:p-5">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left sm:text-center">
+          <div class="flex sm:flex-col items-center gap-3 sm:gap-1.5 bg-white/10 rounded-xl px-3.5 py-2.5">
+            <span class="w-7 h-7 rounded-full bg-gold text-navy font-heading text-xs font-bold flex items-center justify-center shrink-0">1</span>
+            <p class="font-heading text-xs sm:text-sm font-semibold text-white">Choose or Edit Review</p>
+          </div>
+          <div class="flex sm:flex-col items-center gap-3 sm:gap-1.5 bg-white/10 rounded-xl px-3.5 py-2.5">
+            <span class="w-7 h-7 rounded-full bg-gold text-navy font-heading text-xs font-bold flex items-center justify-center shrink-0">2</span>
+            <p class="font-heading text-xs sm:text-sm font-semibold text-white">Tap &lsquo;Copy &amp; Post on Google&rsquo;</p>
+          </div>
+          <div class="flex sm:flex-col items-center gap-3 sm:gap-1.5 bg-white/10 rounded-xl px-3.5 py-2.5">
+            <span class="w-7 h-7 rounded-full bg-gold text-navy font-heading text-xs font-bold flex items-center justify-center shrink-0">3</span>
+            <p class="font-heading text-xs sm:text-sm font-semibold text-white">Paste &amp; Submit 5 Stars</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+    <section class="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 sm:p-5 mb-6" aria-label="Filter Reviews">
+      <div class="mb-4">
+        <span class="block font-heading text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Language / Bhasha</span>
+        <div id="languageFilters" class="flex flex-wrap gap-2"></div>
+      </div>
+      <div class="pt-3 border-t border-gray-100">
+        <span class="block font-heading text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Category / Vishay</span>
+        <div id="categoryFilters" class="flex flex-wrap gap-2"></div>
+      </div>
+    </section>
+
+    <div class="flex items-center justify-between mb-4 px-1">
+      <p id="resultsCount" class="font-heading text-xs sm:text-sm font-semibold text-gray-600">Showing 12 reviews</p>
+      <button id="resetFiltersBtn" type="button" class="hidden font-heading text-xs font-semibold text-cobalt hover:text-royal underline">Reset Filters</button>
+    </div>
+
+    <section id="reviewsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5" aria-live="polite"></section>
+
+    <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl border border-gray-200">
+      <p class="font-heading text-base font-bold text-navy">No matching reviews found</p>
+      <p class="font-body text-sm text-gray-500 mt-1">Kripya dusra language ya category filter chunein.</p>
+      <button id="emptyResetBtn" type="button" class="mt-4 font-heading text-sm font-semibold bg-cobalt text-white px-5 py-2.5 rounded-xl hover:bg-royal transition">Show All Reviews</button>
+    </div>
+  </main>
+
+  <footer class="bg-navy text-white border-t-4 border-gold mt-10">
+    <div class="max-w-5xl mx-auto px-4 py-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+        <div>
+          <h2 class="font-heading text-lg font-bold text-white">Vidhyarthi Book Depot</h2>
+          <p class="font-heading text-xs uppercase tracking-wider text-gold mt-0.5">Empowering Education &bull; Since 1985</p>
+          <div class="mt-3 space-y-1.5 text-sm text-blue-100">
+            <p class="flex items-start gap-2"><span>📍</span><span>Rambag, Suriyawan-Katwar Road, Bhadohi, UP 221404</span></p>
+            <p class="flex items-center gap-2"><span>⏰</span><span>6:00 AM – 9:30 PM daily</span></p>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row flex-wrap gap-2.5 md:justify-end">
+          <button id="footerGoogleBtn" type="button" class="inline-flex items-center justify-center gap-2 font-heading text-xs sm:text-sm font-bold bg-gold hover:bg-[#b58f48] text-navy px-4 py-3 rounded-xl shadow transition">
+            <span>★ Write Your Own Review on Google</span>
+          </button>
+          <a href="https://wa.me/918726707145" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 font-heading text-xs sm:text-sm font-bold bg-[#25D366] hover:bg-[#1ebe5d] text-white px-4 py-3 rounded-xl shadow transition">WhatsApp</a>
+          <a href="tel:+918726707145" class="inline-flex items-center justify-center gap-2 font-heading text-xs sm:text-sm font-bold bg-cobalt hover:bg-royal text-white px-4 py-3 rounded-xl shadow transition">087267 07145</a>
+        </div>
+      </div>
+      <div class="mt-6 pt-5 border-t border-white/15 text-center text-xs font-heading text-blue-200/80">
+        &copy; <span id="currentYear"></span> Vidhyarthi Book Depot, Suriyawan. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <div id="editModal" class="fixed inset-0 z-[100000] hidden items-center justify-center bg-navy/70 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-gray-200">
+      <div class="bg-navy text-white px-5 py-4 flex items-center justify-between border-b-2 border-gold">
+        <h3 id="modalTitle" class="font-heading text-base font-bold">Customize Your Review</h3>
+        <button id="closeModalBtn" type="button" class="text-blue-200 hover:text-white p-1.5 rounded-lg transition" aria-label="Close modal">✕</button>
+      </div>
+      <div class="p-5">
+        <p class="font-heading text-xs text-gray-500 mb-2">Aap apne hisaab se review mein badlaav kar sakte hain:</p>
+        <textarea id="editTextarea" rows="5" class="w-full rounded-xl border border-gray-300 focus:border-cobalt focus:ring-2 focus:ring-cobalt/20 p-3.5 font-body text-sm sm:text-base text-charcoal leading-relaxed outline-none resize-y"></textarea>
+        <div class="mt-4 flex flex-col sm:flex-row gap-2.5">
+          <button id="modalCopyBtn" type="button" class="flex-1 inline-flex items-center justify-center gap-2 font-heading text-sm font-bold bg-softgray hover:bg-gray-200 text-navy border border-gray-300 px-4 py-3 rounded-xl transition">Copy Review</button>
+          <button id="modalCopyPostBtn" type="button" class="flex-1 inline-flex items-center justify-center gap-2 font-heading text-sm font-bold bg-cobalt hover:bg-royal text-white px-4 py-3 rounded-xl shadow transition">Copy &amp; Post on Google</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3 max-w-[92vw]">
+    <div class="bg-navy text-white border border-gold px-5 py-3 rounded-full shadow-xl flex items-center gap-2 font-heading text-xs sm:text-sm font-semibold text-center">
+      <span class="text-gold shrink-0">✓</span>
+      <span id="toastMessage">Review copied! Opening Google...</span>
+    </div>
+  </div>
+
+  <script>
+    const GOOGLE_REVIEW_URL = "https://g.page/r/CdvjKGeBApMPEBM/review";
+    const REVIEWS = [
+      { id: 1, language: "English", category: "NCERT & School Books", text: "Vidhyarthi Book Depot on Suriyawan-Katwar Road is the most reliable shop for NCERT, CBSE, and UP Board books for all classes. We always get complete book sets at genuine, student-friendly prices. Trusted since 1985!" },
+      { id: 2, language: "Hindi", category: "NCERT & School Books", text: "सुरियावां में NCERT, UP Board और CBSE की सभी कक्षाओं की किताबों के लिए विद्यार्थी बुक डिपो सबसे भरोसेमंद दुकान है। 1985 से लगातार सही दाम और बेहतरीन सेवा के साथ असली किताबें यहाँ आसानी से मिल जाती हैं।" },
+      { id: 3, language: "Hinglish", category: "NCERT & School Books", text: "Suriyawan mein NCERT, UP Board aur CBSE ki sabhi classes ki books ke liye sabse bharosemand book shop hai! Rambag, Suriyawan-Katwar Road par located hai aur student-friendly discount bhi milta hai." },
+      { id: 4, language: "English", category: "Notebooks & Registers", text: "Their locally manufactured Suriyawan branded notebooks and registers are outstanding! The paper is thick, bright, and smooth to write on, yet much more affordable than expensive brands. Best choice for students." },
+      { id: 5, language: "Hindi", category: "Notebooks & Registers", text: "इनके अपने सुरियावां के स्थानीय ब्रांड की नोटबुक्स और रजिस्टर्स की पेपर क्वालिटी वाकई लाजवाब है। मोटे और सफेद पन्ने हैं और कीमत भी बहुत किफायती है। विद्यार्थियों के लिए बेहतरीन विकल्प!" },
+      { id: 6, language: "Hinglish", category: "Notebooks & Registers", text: "Vidhyarthi Book Depot ke khud ke Suriyawan brand ki notebooks aur registers bohot hi badhiya hain. Paper quality ekdum smooth hai aur price bhi kaafi affordable hai. Har student ko zaroor try karni chahiye!" },
+      { id: 7, language: "English", category: "Competitive Exams", text: "Excellent collection of competitive exam preparation books, guides, and practice sets for government and entrance exams. No need to travel outside Suriyawan when Vidhyarthi Book Depot keeps all the latest editions in stock." },
+      { id: 8, language: "Hindi", category: "Competitive Exams", text: "प्रतियोगी परीक्षाओं की तैयारी के लिए यहाँ सभी नई किताबें, गाइड्स और प्रैक्टिस सेट आसानी से मिल जाते हैं। अब किताबों के लिए बाहर शहर जाने की ज़रूरत नहीं पड़ती। बहुत बढ़िया कलेक्शन और विनम्र सेवा!" },
+      { id: 9, language: "Hinglish", category: "Competitive Exams", text: "Competitive exams ki preparation ke liye latest edition books aur practice sets sab yahin mil jaate hain. Staff ka behaviour bohot polite hai aur zaroorat padne par special books order par bhi mangwa dete hain." },
+      { id: 10, language: "English", category: "Stationery & Service", text: "One-stop destination in Rambag, Suriyawan for complete school and office stationery—pens, geometry boxes, art supplies, and files. Polite staff, student-friendly discounts, and quick UPI / Google Pay checkout!" },
+      { id: 11, language: "Hindi", category: "Stationery & Service", text: "स्कूल और ऑफिस स्टेशनरी का पूरा सामान एक ही छत के नीचे मिल जाता है। दुकान सुबह 6 बजे से रात 9:30 बजे तक खुली रहती है और UPI / Google Pay से आसान पेमेंट की सुविधा भी है। 1985 से सबसे विश्वसनीय सेवा!" },
+      { id: 12, language: "Hinglish", category: "Stationery & Service", text: "School ho ya office stationery, sab kuch ek hi jagah par mil jaata hai. Polite service, reasonable rates aur easy UPI / Google Pay payment option ki wajah se shopping bohot aasaan ho jaati hai. Highly recommended!" }
+    ];
+    const LANGUAGES = ["All", "English", "Hindi", "Hinglish"];
+    const CATEGORIES = ["All", "NCERT & School Books", "Notebooks & Registers", "Competitive Exams", "Stationery & Service"];
+    let selectedLanguage = "All", selectedCategory = "All", toastTimer = null;
+
+    const languageFiltersEl = document.getElementById("languageFilters");
+    const categoryFiltersEl = document.getElementById("categoryFilters");
+    const reviewsGridEl = document.getElementById("reviewsGrid");
+    const resultsCountEl = document.getElementById("resultsCount");
+    const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+    const emptyStateEl = document.getElementById("emptyState");
+    const emptyResetBtn = document.getElementById("emptyResetBtn");
+    const footerGoogleBtn = document.getElementById("footerGoogleBtn");
+    const toastEl = document.getElementById("toast");
+    const toastMessageEl = document.getElementById("toastMessage");
+    const editModalEl = document.getElementById("editModal");
+    const editTextareaEl = document.getElementById("editTextarea");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const modalCopyBtn = document.getElementById("modalCopyBtn");
+    const modalCopyPostBtn = document.getElementById("modalCopyPostBtn");
+
+    function copyTextToClipboard(text) {
+      let copied = false;
+      try {
+        const tempTextarea = document.createElement("textarea");
+        tempTextarea.value = text;
+        tempTextarea.setAttribute("readonly", "");
+        tempTextarea.style.position = "fixed";
+        tempTextarea.style.top = "-9999px";
+        document.body.appendChild(tempTextarea);
+        tempTextarea.focus();
+        tempTextarea.select();
+        copied = document.execCommand("copy");
+        document.body.removeChild(tempTextarea);
+      } catch (err) { copied = false; }
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      return copied;
+    }
+
+    function copyAndOpenGoogleReview(text) {
+      copyTextToClipboard(text);
+      showToast("Review copied! Opening Google...");
+      window.open(GOOGLE_REVIEW_URL, "_blank", "noopener,noreferrer");
+    }
+
+    function showToast(message) {
+      toastMessageEl.textContent = message;
+      toastEl.classList.remove("opacity-0", "translate-y-3");
+      toastEl.classList.add("opacity-100", "translate-y-0");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("opacity-100", "translate-y-0");
+        toastEl.classList.add("opacity-0", "translate-y-3");
+      }, 2800);
+    }
+
+    function renderFilters() {
+      languageFiltersEl.innerHTML = LANGUAGES.map((lang) => {
+        const isActive = selectedLanguage === lang;
+        const classes = isActive ? "bg-navy text-white border-navy shadow-sm" : "bg-softgray text-charcoal border-gray-200 hover:border-cobalt hover:text-cobalt";
+        return `<button type="button" data-lang="${lang}" class="lang-pill font-heading text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-full border transition ${classes}">${lang}</button>`;
+      }).join("");
+
+      categoryFiltersEl.innerHTML = CATEGORIES.map((cat) => {
+        const isActive = selectedCategory === cat;
+        const classes = isActive ? "bg-cobalt text-white border-cobalt shadow-sm" : "bg-softgray text-charcoal border-gray-200 hover:border-cobalt hover:text-cobalt";
+        return `<button type="button" data-cat="${cat}" class="cat-pill font-heading text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-full border transition ${classes}">${cat}</button>`;
+      }).join("");
+
+      document.querySelectorAll(".lang-pill").forEach((btn) => {
+        btn.addEventListener("click", () => { selectedLanguage = btn.getAttribute("data-lang"); renderFilters(); renderReviews(); });
+      });
+      document.querySelectorAll(".cat-pill").forEach((btn) => {
+        btn.addEventListener("click", () => { selectedCategory = btn.getAttribute("data-cat"); renderFilters(); renderReviews(); });
+      });
+    }
+
+    function renderReviews() {
+      const filtered = REVIEWS.filter((r) => (selectedLanguage === "All" || r.language === selectedLanguage) && (selectedCategory === "All" || r.category === selectedCategory));
+      resultsCountEl.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "review" : "reviews"}`;
+      resetFiltersBtn.classList.toggle("hidden", selectedLanguage === "All" && selectedCategory === "All");
+
+      if (filtered.length === 0) {
+        reviewsGridEl.innerHTML = "";
+        emptyStateEl.classList.remove("hidden");
+        return;
+      }
+      emptyStateEl.classList.add("hidden");
+
+      reviewsGridEl.innerHTML = filtered.map((review) => {
+        const langBadgeColor = review.language === "Hindi" ? "bg-amber-50 text-amber-900 border-gold/60" : (review.language === "Hinglish" ? "bg-blue-50 text-royal border-royal/30" : "bg-slate-100 text-navy border-navy/20");
+        return `
+          <article class="bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-md transition flex flex-col justify-between p-4 sm:p-5">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="inline-flex items-center gap-0.5 font-heading text-[11px] font-bold px-2.5 py-1 rounded-full bg-navy text-gold border border-gold/60">★★★★★</span>
+                  <span class="font-heading text-[11px] font-bold px-2.5 py-1 rounded-full border ${langBadgeColor}">${review.language}</span>
+                  <span class="font-heading text-[11px] font-semibold px-2.5 py-1 rounded-full bg-softgray text-gray-700 border border-gray-200">${review.category}</span>
+                </div>
+                <button type="button" data-edit-id="${review.id}" class="edit-btn inline-flex items-center gap-1 font-heading text-xs font-semibold text-gray-600 hover:text-cobalt bg-softgray hover:bg-blue-50 px-2.5 py-1.5 rounded-lg transition shrink-0">Edit</button>
+              </div>
+              <div class="bg-softgray/80 border border-gray-200/70 rounded-xl p-3.5 mb-4">
+                <p class="font-body text-sm sm:text-[15px] text-charcoal leading-relaxed">&ldquo;${review.text}&rdquo;</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+              <button type="button" data-copy-id="${review.id}" class="copy-btn inline-flex items-center justify-center gap-1.5 font-heading text-xs sm:text-sm font-bold bg-white hover:bg-softgray text-navy border-2 border-navy/20 hover:border-cobalt px-3.5 py-2.5 rounded-xl transition">Copy Review</button>
+              <button type="button" data-post-id="${review.id}" class="post-btn inline-flex items-center justify-center gap-1.5 font-heading text-xs sm:text-sm font-bold bg-cobalt hover:bg-royal text-white px-3.5 py-2.5 rounded-xl shadow-sm transition">Copy &amp; Post on Google</button>
+            </div>
+          </article>`;
+      }).join("");
+
+      document.querySelectorAll(".copy-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const review = REVIEWS.find((r) => r.id === Number(btn.getAttribute("data-copy-id")));
+          if (!review) return;
+          copyTextToClipboard(review.text);
+          showToast("Review copied! Ab Google par paste karein.");
+        });
+      });
+      document.querySelectorAll(".post-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const review = REVIEWS.find((r) => r.id === Number(btn.getAttribute("data-post-id")));
+          if (review) copyAndOpenGoogleReview(review.text);
+        });
+      });
+      document.querySelectorAll(".edit-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const review = REVIEWS.find((r) => r.id === Number(btn.getAttribute("data-edit-id")));
+          if (!review) return;
+          editTextareaEl.value = review.text;
+          editModalEl.classList.remove("hidden");
+          editModalEl.classList.add("flex");
+        });
+      });
+    }
+
+    function closeModal() { editModalEl.classList.add("hidden"); editModalEl.classList.remove("flex"); }
+    closeModalBtn.addEventListener("click", closeModal);
+    editModalEl.addEventListener("click", (e) => { if (e.target === editModalEl) closeModal(); });
+    modalCopyBtn.addEventListener("click", () => {
+      const customText = editTextareaEl.value.trim();
+      if (!customText) return;
+      copyTextToClipboard(customText);
+      showToast("Custom review copied! ✓");
+      closeModal();
+    });
+    modalCopyPostBtn.addEventListener("click", () => {
+      const customText = editTextareaEl.value.trim();
+      if (!customText) return;
+      closeModal();
+      copyAndOpenGoogleReview(customText);
+    });
+    footerGoogleBtn.addEventListener("click", () => { showToast("Opening Google Review box..."); window.open(GOOGLE_REVIEW_URL, "_blank", "noopener,noreferrer"); });
+    function resetFilters() { selectedLanguage = "All"; selectedCategory = "All"; renderFilters(); renderReviews(); }
+    resetFiltersBtn.addEventListener("click", resetFilters);
+    emptyResetBtn.addEventListener("click", resetFilters);
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+    renderFilters();
+    renderReviews();
+  </script>
+<!-- MOBILE BOTTOM APP TAB BAR -->
+    <nav class="vbd-bottom-tabbar" aria-label="Mobile App Tabs">
+      <a href="./index.html" class="vbd-tab-item "><span class="vbd-tab-ico">🏠</span><span>Home</span></a>
+<a href="./services.html" class="vbd-tab-item "><span class="vbd-tab-ico">🛠️</span><span>Services</span></a>
+<a href="./offer.html" class="vbd-tab-item "><span class="vbd-tab-ico">🎁</span><span>Offer</span></a>
+<a href="./feedback.html" class="vbd-tab-item active"><span class="vbd-tab-ico">⭐</span><span>Reviews</span></a>
+<a href="./idcard.html" class="vbd-tab-item "><span class="vbd-tab-ico">🪪</span><span>ID Card</span></a>
+    </nav>
+
+    <!-- INSTALL GUIDE MODAL -->
+    <div id="vbd-install-help-modal" role="dialog" aria-modal="true">
+      <div style="background:#FFFFFF;border-radius:24px;max-width:390px;width:100%;padding:22px;border:2px solid #FBBF24;box-shadow:0 20px 45px rgba(0,0,0,0.35);color:#1E1B4B;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="./icon-512.png" alt="Logo" style="width:42px;height:42px;border-radius:50%;border:2px solid #EA580C;object-fit:cover;">
+            <div>
+              <div style="font-weight:800;font-size:15px;color:#1E1B4B;">Vidhyarthi Book Depot App</div>
+              <div style="font-size:11px;color:#EA580C;font-weight:700;">100% Free • No Ads • Fast Access</div>
+            </div>
+          </div>
+          <button type="button" onclick="document.getElementById('vbd-install-help-modal').classList.remove('open')" style="background:#F1F5F9;border:none;width:30px;height:30px;border-radius:50%;font-weight:800;cursor:pointer;">✕</button>
+        </div>
+        <div style="font-size:13px;line-height:1.6;color:#334155;background:#FAF7F2;padding:12px 14px;border-radius:14px;border:1px solid #FDE68A;margin-bottom:14px;">
+          <p style="margin:0 0 8px 0;"><strong>Android (Chrome):</strong> Upar right kone me <strong>⋮ (3 dots)</strong> par tap karein aur <strong>"Install app"</strong> ya <strong>"Add to Home screen"</strong> chunein.</p>
+          <p style="margin:0;"><strong>iPhone (Safari):</strong> Niche <strong>Share (⬆️)</strong> button par tap karein aur <strong>"Add to Home Screen"</strong> par tap karein.</p>
+        </div>
+        <button type="button" onclick="document.getElementById('vbd-install-help-modal').classList.remove('open')" style="width:100%;padding:11px;border-radius:12px;border:none;background:linear-gradient(135deg,#1E1B4B,#5B14E5);color:#FBBF24;font-weight:800;font-size:13px;cursor:pointer;">
+          ठीक है, समझ गया ✓
+        </button>
+      </div>
+    </div>
+
+    <script id="vbd-unified-pwa-script">
+      (function() {
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('load', function() {
+            navigator.serviceWorker.register('./sw.js').catch(function() {});
+          });
+        }
+        var deferredPrompt = null;
+        window.addEventListener('beforeinstallprompt', function(e) {
+          e.preventDefault();
+          deferredPrompt = e;
+          var btn = document.getElementById('vbdUnifiedInstallBtn');
+          if (btn) btn.innerHTML = '<span>📲 Install App Now</span>';
+        });
+        var installBtn = document.getElementById('vbdUnifiedInstallBtn');
+        if (installBtn) {
+          installBtn.addEventListener('click', async function() {
+            if (deferredPrompt) {
+              deferredPrompt.prompt();
+              try { await deferredPrompt.userChoice; } catch (_) {}
+              deferredPrompt = null;
+            } else {
+              var modal = document.getElementById('vbd-install-help-modal');
+              if (modal) modal.classList.add('open');
+            }
+          });
+        }
+      })();
+    </script>
+
+</body>
+</html>

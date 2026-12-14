@@ -1,0 +1,32 @@
+{
+  "name": "Vidhyarthi Book Depot — Books, Services, Offer & ID App",
+  "short_name": "Vidhyarthi App",
+  "description": "Vidhyarthi Book Depot, Suriyawan (Bhadohi) Est. 1985 — Books, Notebooks, CSC Services, ₹299 Student Offer, Google Reviews & Smart School ID Card Studio.",
+  "id": "./index.html",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1E1B4B",
+  "theme_color": "#1E1B4B",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
